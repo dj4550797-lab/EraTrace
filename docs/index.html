@@ -61,7 +61,7 @@
 <header>
   <div class="wrap">
     <div class="brand-row">
-      <img src="../assets/brand/icon.png" alt="EraTrace logo" />
+      <img src="gallery/brand/icon.png" alt="EraTrace logo" />
       <div>
         <h1>EraTrace Visual Studio Gallery</h1>
         <p class="sub">by <strong>Flixora</strong> — Original open-source AI video production skill. Every <em>Verified</em> card below links to a genuinely rendered local MP4 demo, animated preview, and QA contact sheet. Strictly zero paid APIs required.</p>
@@ -109,7 +109,7 @@
 
 <footer>
   <strong>EraTrace</strong> by <strong>Flixora</strong> • MIT License for original code • Strict Free Local Engine •
-  <a href="INSTALL.md">Install Guide</a> • <a href="ARCHITECTURE.md">Architecture</a> • <a href="../THIRD_PARTY_NOTICES.md">Third-Party Notices</a>
+  <a href="https://github.com/dj4550797-lab/EraTrace/blob/main/docs/INSTALL.md">Install Guide</a> • <a href="https://github.com/dj4550797-lab/EraTrace/blob/main/docs/ARCHITECTURE.md">Architecture</a> • <a href="https://github.com/dj4550797-lab/EraTrace/blob/main/THIRD_PARTY_NOTICES.md">Third-Party Notices</a>
 </footer>
 
 <script>
@@ -209,7 +209,7 @@ function closeModal() {
 
 async function init() {
   try { STYLES = await (await fetch('gallery/data/gallery_index.json')).json(); } catch(e) { STYLES = []; }
-  try { MATRIX = await (await fetch('../presets/coverage_matrix.json')).json(); } catch(e) { MATRIX = null; }
+  try { MATRIX = await (await fetch('gallery/data/coverage_matrix.json')).json(); } catch(e) { MATRIX = null; }
   renderStats(); renderPills(); renderGrid();
   if (MATRIX) {
     document.getElementById('matrixBody').innerHTML = MATRIX.families.map(f => `

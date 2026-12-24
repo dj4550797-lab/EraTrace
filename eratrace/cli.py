@@ -16,6 +16,8 @@ from .brand import generate_brand_assets
 from .capabilities import detect_capabilities
 from .channel import ChannelProfile, TopicHistory, audit_channel, build_topic_menu
 from .director import estimate_render_budget, scaffold_project, validate_project
+from .engines.adapters import adapter_status
+from .engines.studio import STUDIO_ENGINES, list_studio_engines, run_studio_render
 from .presets import (
     VERIFIED_MANIFEST_PATH,
     list_presets,
@@ -48,7 +50,9 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     print(f"  Cairo / NumPy   : {'OK' if caps.has_cairo else 'MISSING'} / {'OK' if caps.has_numpy else 'MISSING'}")
     print(f"  Pillow / RAQM   : {'OK' if caps.has_pillow else 'MISSING'} / {'OK' if caps.has_raqm else 'MISSING'}")
     print(f"  SciPy / eSpeak  : {'OK' if caps.has_scipy else 'MISSING'} / {'OK' if caps.espeak_ng else 'MISSING'}")
+    ad = adapter_status()
     print(f"  Node / Chrome   : {'OK' if caps.node else 'MISSING'} / {'OK' if caps.chrome else 'MISSING'}")
+    print(f"  Blender / Manim : {'OK' if ad['blender_installed'] else 'MISSING'} / {'OK' if ad['manim_installed'] else 'MISSING'}")
     print(f"  Supported modes : {', '.join(caps.supported_modes)}")
     print(f"  Max rec. target : {caps.recommended_max_resolution}")
     if caps.notes:
@@ -225,6 +229,50 @@ def cmd_seo(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_studio(args: argparse.Namespace) -> int:
+    if args.list:
+        info = list_studio_engines()
+        if args.json:
+            _print_json(info)
+            return 0
+        print(f"EraTrace v{__version__} — Studio Engines & Local Availability")
+        for eng, meta in info["engines"].items():
+            print(f"  [{eng:11s}] {meta['description']}")
+            print(f"     styles: {', '.join(meta['styles'])}")
+        print("  Local runtime status:")
+        for k, v in info["availability"].items():
+            flag = "OK" if v.get("available") else "NOT INSTALLED"
+            print(f"    - {k:22s}: {flag} ({v.get('license', 'external')})")
+        return 0
+    if not args.engine or not args.out:
+        print("error: --engine and --out are required unless --list is passed", file=sys.stderr)
+        return 2
+    default_style = STUDIO_ENGINES[args.engine]["styles"][0]
+    res = run_studio_render(
+        engine=args.engine,
+        style=args.style or default_style,
+        out_mp4=args.out,
+        width=args.width,
+        height=args.height,
+        fps=args.fps,
+        duration_s=args.duration,
+        profile=args.profile,
+        engine_mode=args.engine_mode,
+        allow_optional_ai=args.allow_optional_ai,
+        fx_preset=args.fx,
+        sfx_name=args.sfx,
+        samples=args.samples,
+        manim_quality=args.quality,
+        title=args.title,
+        thumb_png=args.thumb,
+        gif_path=args.gif,
+        contact_sheet_jpg=args.qa,
+        blender_engine=args.blender_engine,
+    )
+    _print_json(res)
+    return 0 if res.get("ok") else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="eratrace", description="EraTrace — Universal Open-Source AI Video Production Studio (by Flixora)")
     sub = p.add_subparsers(dest="command", required=True)
@@ -314,6 +362,30 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--thumbnail")
     sp.add_argument("--thumb-at", type=float, default=1.0)
     sp.set_defaults(func=cmd_seo)
+
+    sp = sub.add_parser("studio", help="Run any EraTrace Studio engine (web2d, web3d, batch2, midcentury, papercut, documentary, three3d, blender, manim)")
+    sp.add_argument("--list", action="store_true", help="List all engines, styles, and honest local availability")
+    sp.add_argument("--json", action="store_true")
+    sp.add_argument("--engine", choices=list(STUDIO_ENGINES.keys()))
+    sp.add_argument("--style")
+    sp.add_argument("--out")
+    sp.add_argument("--width", type=int)
+    sp.add_argument("--height", type=int)
+    sp.add_argument("--fps", type=int)
+    sp.add_argument("--duration", type=float, default=10.0)
+    sp.add_argument("--profile", default="cpu", choices=["cpu", "gpu", "lightweight"])
+    sp.add_argument("--engine-mode", default="pure_code", choices=["pure_code", "ai_assisted", "hybrid_code_ai"])
+    sp.add_argument("--allow-optional-ai", action="store_true")
+    sp.add_argument("--fx", choices=["clean", "film_35mm", "vhs_analog", "noir_silver", "warm_cinema", "crt_bloom"])
+    sp.add_argument("--sfx", choices=["whoosh", "paper_rustle", "footstep", "rain_ambience", "wind_ambience", "impact", "chime", "riser", "heartbeat"])
+    sp.add_argument("--samples", type=int, default=12, help="Blender Cycles sample count")
+    sp.add_argument("--blender-engine", default="CYCLES", choices=["CYCLES", "BLENDER_EEVEE"])
+    sp.add_argument("--quality", default="h", choices=["l", "m", "h"], help="Manim quality flag")
+    sp.add_argument("--title", default="EraTrace Studio Demo")
+    sp.add_argument("--thumb")
+    sp.add_argument("--gif")
+    sp.add_argument("--qa")
+    sp.set_defaults(func=cmd_studio)
 
     return p
 

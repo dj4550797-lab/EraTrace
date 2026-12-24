@@ -78,19 +78,34 @@ Host: Linux x86_64, 4 vCPUs, 15.64 GB RAM, CPU-only (SwiftShader software WebGL2
 | `04_documentary_3min.mp4` | `1280×720 @ 12 fps` | **180.0 s (3:00)** | 2,160 | 160.0 s | 16.88 MB | **0.0 s** | **0** |
 
 > **Honest Known Polish Notes Found During Visual QA:**
-> - On `02_papercut_v2_1080p.mp4` Act III (`wave` while holding a lantern), Maya's raised wrist overlaps eyebrow height slightly.
+> - On `02_papercut_v2_1080p.mp4` Act III (`wave` while holding a lantern), the original render overlapped Maya's raised wrist; this has been fixed in [`studio_character.py`](eratrace/renderer/studio_character.py) and re-verified via [`verify_papercut_act3.png`](assets/previews/verify_papercut_act3.png).
 > - On `04_documentary_3min.mp4`, the initial `archive_dossier` render clipped the last 2 letters of *"Navigation Dossier"*; this has been fixed in [`documentary_v2.py`](eratrace/renderer/documentary_v2.py) and re-verified via [`sample_dossier_fixed.png`](assets/previews/sample_dossier_fixed.png).
+> - All 4 Studio v2 benchmark films now ship compact web-streamable H.264 MP4 copies inside [`docs/gallery/media/`](docs/gallery/media/) so every gallery card plays directly in the browser on GitHub Pages.
 > - Three.js 1080p renders run at ~0.55 fps on CPU-only SwiftShader; hardware GPUs run substantially faster (not benchmarked here).
 
 ---
 
-## Batch 1 — Complete Visual Studio Expansion (13 New Playable Demos)
+## Batch 2 — 16 Upgraded & New Verified Studio Demos (Blender Cycles, Manim & 1080p/720p Styles)
 
-In addition to the 4 Studio v2 benchmark films above, **Batch 1** adds **13 genuinely distinct rendering styles** across **Three.js WebGL2 3D**, **HTML5 Canvas 2D shaders**, and **FFmpeg analog post-FX** — every single panel below has a **real 10-second playable MP4 demo, animated GIF, thumbnail, 8-frame QA contact sheet, editable source, and measured metrics** in the searchable mobile-friendly gallery ([`docs/index.html`](docs/index.html)):
+**Batch 2** integrates every local renderer directly into the unified **`python3 -m eratrace studio`** CLI, executes **real headless Blender 4.0 Cycles CPU** and **Manim Community v0.22.1** renders, upgrades 4 Batch 1 styles (`arch_daylight`, `globe_satellite`, `watercolor_botanical`, `manga_action`), and adds **10 new distinct verified demos** — bringing the live searchable mobile gallery to **29 playable MP4 videos** (`23.52 MB` total, largest `4.33 MB`):
+
+![EraTrace Studio Batch 2 — 16 Upgraded & New Verified Demos](assets/previews/batch2_showcase_board.png)
+
+> **Live Gallery (GitHub Pages):** https://dj4550797-lab.github.io/EraTrace/
+>
+> **Visual QA Loop Fixes Applied in Batch 2:**
+> - **Blender Cycles (`blender_cycles_studio`)**: disabled `OpenImageDenoiser` (`scene.cycles.use_denoising = False`) for compatibility with Ubuntu Blender 4.0 builds, and adjusted orbit camera framing in [`adapters.py`](eratrace/engines/adapters.py).
+> - **Manim (`manim_harmonics`)**: switched `MathTex` labels to Unicode `Text` so mathematical animations render cleanly without a multi-GB LaTeX install.
+> - **Architectural Pavilion (`arch_daylight`)**: replaced dotted shimmer spots with flowing sunlit caustic ripple webbing and subtle submerged tile grid.
+> - **Watercolor (`watercolor_botanical`)**: anchored twigs to exact cubic Bézier bough points so nothing floats detached during growth.
+> - **Manga (`manga_action`)**: upgraded hero bust to three-quarter inked illustration with curved hair locks, expressive eyes, draped haori, billowing scarf, and crescent slash (cutting 1080p@24fps file size from `11.27 MB` → `2.82 MB`).
+> - **Pixel RPG (`pixel_rpg_town`) & Stickman (`stickman_narrative`)**: rebuilt `pixel_rpg_town` into a `256×144` twilight village with chimneys, smoke, lantern, moon reflection, and articulated walking hero sprite; shifted the stickman idea burst clear of the leaping hand.
+
+---
+
+## Batch 1 — Initial Visual Studio Expansion (13 Playable Demos)
 
 ![EraTrace Batch 1 — 13 Distinct Real Rendered Studio Styles](assets/previews/batch1_13_styles_board.png)
-
-> **Visual QA Loop Verified:** Inspection caught and fixed 3 defects before publishing Batch 1: clipped `newsroom_broadcast` scrolling ticker behind the `BRIEFING` badge, shifted `vhs_archive` `PLAY ▶` OSD below the top pill, and softened the `globe_satellite` Fresnel atmosphere halo.
 
 ---
 
@@ -98,16 +113,16 @@ In addition to the 4 Studio v2 benchmark films above, **Batch 1** adds **13 genu
 
 | Metric | Value | Notes |
 | --- | --- | --- |
-| Inventoried Reference Capabilities | **267** | Mapped privately at capability level in [`presets/coverage_matrix.json`](presets/coverage_matrix.json) (zero competitor links in public gallery) |
-| Verified Playable Video Demos | **17** | 4 Studio v2 films (1080p 2D, 1080p Paper-Cutout, 1080p 3D, 3:00 Doc) + 13 Batch 1 MP4 demos in [`docs/gallery/`](docs/gallery/) |
+| Inventoried Reference Capabilities | **267** | Capability-level summary in [`presets/coverage_matrix.json`](presets/coverage_matrix.json) (private per-entry mapping kept outside repo; zero competitor links in public gallery) |
+| Verified Playable MP4 Demos | **29** | 4 Studio v2 films + 13 Batch 1 + 10 Batch 2 + 1 real Manim + 1 real Blender Cycles in [`docs/gallery/`](docs/gallery/) (`23.52 MB` total) |
+| Production CLI Engines | **9** | `web3d`, `web2d`, `batch2`, `midcentury`, `papercut`, `documentary`, `three3d`, `blender`, `manim` via `python3 -m eratrace studio` |
 | Production Engine Modes | **3** | `pure_code` (default free local), `ai_assisted` (opt-in external), `hybrid_code_ai` |
-| Hardware Profiles | **3** | `cpu`, `gpu`, `lightweight` + Blender & Manim script adapters |
+| Hardware Profiles | **3** | `cpu`, `gpu`, `lightweight` + real Blender & Manim subprocess runners |
 | Core Executable Preset Library | **57** | 19 categories, 19 hero frames render-verified in [`presets/verified_manifest.json`](presets/verified_manifest.json) |
 | Programmatic Camera Moves | **24** | [`eratrace/camera.py`](eratrace/camera.py) |
 | Phoneme Lip-Sync Visemes | **10 + REST** | Local `espeak-ng` IPA + energy alignment in [`eratrace/phonemes.py`](eratrace/phonemes.py) |
 | Procedural SFX / Foley Types | **9** | Pure Python/NumPy in [`eratrace/audio.py`](eratrace/audio.py) |
-| Automated Pytest Suite | **33 passed** | Verified locally via `python3 -m pytest -v` |
-| Expansion Status | **Batch 1 Complete** | Additional style families (stickman 10–30s films, horror film, ink/woodcut/risograph, pixel RPG film, Manim & Blender executions) queued for resumable next batches — **no stable `v1.0.0` release published yet**. |
+| Expansion Status | **Batch 2 Complete** | Remaining researched style variations queued in resumable future batches — **no stable `v1.0.0` release published yet**. |
 
 ---
 

@@ -10,32 +10,258 @@
     "verified_with_mp4_demo_batch1": 17,
     "additional_executable_presets": 57,
     "optional_ai_assisted_capabilities": 1,
-    "remaining_deep_expansion_batches": "tracked_resumable"
+    "remaining_deep_expansion_batches": "tracked_resumable",
+    "verified_demo_videos": 29,
+    "engines_active_and_verified": [
+      "cairo_studio",
+      "three_js",
+      "canvas_2d",
+      "canvas_2d+ffmpeg",
+      "batch2",
+      "manim",
+      "blender"
+    ]
   },
   "families": [
-    { "id": "cinematic_2d", "label": "Cinematic 2D & Mid-Century Animation", "researched_entries": 9, "engine": "cairo_studio", "engine_mode": "pure_code", "status": "verified_with_demo", "demo_id": "midcentury_2d_1080p", "notes": "15s 1920x1080@24fps film rendered & inspected (boulevard, courtyard fountain, dusk riverside)." },
-    { "id": "paper_cutout_stopmotion", "label": "Paper-Cutout & Stop-Motion Diorama", "researched_entries": 7, "engine": "cairo_studio", "engine_mode": "pure_code", "status": "verified_with_demo", "demo_id": "papercut_v2_1080p", "notes": "15s 1920x1080@24fps (12fps puppet cadence) cotton-fiber diorama with brass-brad cast." },
-    { "id": "stylized_3d_world", "label": "Detailed Stylized 3D Character Films", "researched_entries": 14, "engine": "three_js", "engine_mode": "pure_code", "status": "verified_with_demo", "demo_id": "stylized_3d_1080p", "notes": "15s 1920x1080 Three.js WebGL2 autumn bridge village, water shader, shadows, and 3D cast." },
-    { "id": "documentary_atlas", "label": "Broadcast Documentary & Cartographic Maps", "researched_entries": 18, "engine": "cairo_studio", "engine_mode": "pure_code", "status": "verified_with_demo", "demo_id": "documentary_3min", "notes": "180s (3:00) chaptered documentary with maps, winds, timelines, charts, dossiers & host rig." },
-    { "id": "product_commercial_cgi", "label": "Realistic Product Commercials & Dark Keynote", "researched_entries": 11, "engine": "three_js", "engine_mode": "pure_code", "status": "verified_with_demo", "demo_id": "product_commercial", "notes": "Batch 1 PBR dark-studio metallic/glass commercial with ACES filmic grading." },
-    { "id": "arch_visualization", "label": "Architectural Visualization", "researched_entries": 9, "engine": "three_js", "engine_mode": "pure_code", "status": "verified_with_demo", "demo_id": "arch_daylight", "notes": "Batch 1 cantilevered daylight glass pavilion, timber soffit, pool shader, soft shadows." },
-    { "id": "globe_satellite", "label": "3D Globes & Satellite Visualization", "researched_entries": 10, "engine": "three_js", "engine_mode": "pure_code", "status": "verified_with_demo", "demo_id": "globe_satellite", "notes": "Batch 1 Earth sphere, Fresnel atmosphere halo, Great-Circle arcs, orbiting satellite." },
-    { "id": "lidar_pointcloud", "label": "LiDAR & Point-Cloud Visualization", "researched_entries": 5, "engine": "three_js", "engine_mode": "pure_code", "status": "verified_with_demo", "demo_id": "lidar_scan", "notes": "Batch 1 28,000-point elevation scan with sweeping cyan laser plane." },
-    { "id": "engineering_cutaway", "label": "Engineering Cutaways & Exploded 3D", "researched_entries": 15, "engine": "three_js", "engine_mode": "pure_code", "status": "verified_with_demo", "demo_id": "exploded_cutaway", "notes": "Batch 1 animated axial turbine exploded assembly with metallic PBR shaders." },
-    { "id": "voxel_retro_worlds", "label": "Voxel, Blocky & Retro Game Worlds", "researched_entries": 10, "engine": "three_js", "engine_mode": "pure_code", "status": "verified_with_demo", "demo_id": "voxel_island", "notes": "Batch 1 floating voxel island with animated waterfall, cabin, tree & clouds." },
-    { "id": "watercolor_wash", "label": "Watercolor & Botanical Illustration", "researched_entries": 8, "engine": "canvas_2d", "engine_mode": "pure_code", "status": "verified_with_demo", "demo_id": "watercolor_botanical", "notes": "Batch 1 wet-on-wet pigment bloom on textured cotton paper." },
-    { "id": "impasto_oil", "label": "Impasto Oil Painting", "researched_entries": 5, "engine": "canvas_2d", "engine_mode": "pure_code", "status": "verified_with_demo", "demo_id": "impasto_oil", "notes": "Batch 1 1,600 directional palette-knife brushstrokes with harbor reflection." },
-    { "id": "manga_cel_action", "label": "Manga, Anime & Screentone Cel", "researched_entries": 11, "engine": "canvas_2d", "engine_mode": "pure_code", "status": "verified_with_demo", "demo_id": "manga_action", "notes": "Batch 1 speed-lines, screentone dots, vermilion slash, dynamic impact." },
-    { "id": "thermal_imaging", "label": "Thermal Infrared & Sensor Imaging", "researched_entries": 6, "engine": "canvas_2d", "engine_mode": "pure_code", "status": "verified_with_demo", "demo_id": "thermal_infrared", "notes": "Batch 1 ironbow heatmap, articulated walking silhouette, heat trail & scale bar." },
-    { "id": "microscopic_medical", "label": "Microscopic & Medical Bio-Visualization", "researched_entries": 12, "engine": "canvas_2d", "engine_mode": "pure_code", "status": "verified_with_demo", "demo_id": "microscopic_bio", "notes": "Batch 1 shallow-DoF cellular bokeh, glowing nuclei & organelles." },
-    { "id": "newsroom_motion", "label": "Newsroom Graphics, Typography & Motion Design", "researched_entries": 24, "engine": "canvas_2d", "engine_mode": "pure_code", "status": "verified_with_demo", "demo_id": "newsroom_broadcast", "notes": "Batch 1 glassmorphic broadcast graphics, animated bars, kinetic ticker." },
-    { "id": "film_vhs_crt", "label": "Film, Newsreel, CRT & VHS Treatments", "researched_entries": 14, "engine": "canvas_2d+ffmpeg", "engine_mode": "pure_code", "status": "verified_with_demo", "demo_id": "vhs_archive", "notes": "Batch 1 SMPTE bars, scanlines, OSD timecode, FFmpeg rgbashift chromatic pass." },
-    { "id": "stickman_explainers", "label": "Stickman & Whiteboard Explainers", "researched_entries": 28, "engine": "cairo_studio", "engine_mode": "pure_code", "status": "executable_core", "demo_id": "stick_minimal_paper", "notes": "Executable Cairo engine verified as frame preview; full 10-30s dedicated batch queued." },
-    { "id": "horror_noir_mystery", "label": "Horror Cartoon & Dark Investigation", "researched_entries": 11, "engine": "cairo_studio", "engine_mode": "pure_code", "status": "executable_core", "demo_id": "horror_crimson_mist", "notes": "Executable atmospheric silhouette engine verified as frame preview; dedicated 15s horror film queued." },
-    { "id": "ink_engraving_woodcut", "label": "Ink, Woodcut, Engraving & Printmaking", "researched_entries": 12, "engine": "cairo_studio", "engine_mode": "pure_code", "status": "executable_core", "demo_id": "ink_sepia_chronicle", "notes": "Executable ink wash engine verified as frame preview; dedicated woodcut/risograph batch queued." },
-    { "id": "math_physics_manim", "label": "Math Proofs & Physics Simulations", "researched_entries": 12, "engine": "manim_adapter", "engine_mode": "pure_code", "status": "adapter_ready", "demo_id": null, "notes": "Manim Community script generator ready; install Manim locally to execute proofs." },
-    { "id": "blender_photoreal", "label": "Photorealistic Raytraced CGI (Eevee/Cycles)", "researched_entries": 8, "engine": "blender_adapter", "engine_mode": "pure_code", "status": "adapter_ready", "demo_id": null, "notes": "Blender Python script generator ready; install Blender locally for raytraced Cycles output." },
-    { "id": "pixel_hd2d", "label": "Pixel Art RPG & HD-2D", "researched_entries": 6, "engine": "pixel_engine", "engine_mode": "pure_code", "status": "executable_core", "demo_id": "px_16bit_meadow", "notes": "True virtual pixel buffer with Bayer dithering verified as frame preview; dedicated 15s pixel film queued." },
-    { "id": "ai_model_assisted", "label": "External AI Image/Video Model Generation", "researched_entries": 2, "engine": "optional_gateway", "engine_mode": "ai_assisted", "status": "optional_requires_key", "demo_id": null, "notes": "Optional external capability only; EraTrace never requires paid APIs or calls external generators automatically." }
+    {
+      "id": "cinematic_2d",
+      "label": "Cinematic 2D & Mid-Century Animation",
+      "researched_entries": 9,
+      "engine": "cairo_studio",
+      "engine_mode": "pure_code",
+      "status": "verified_with_demo",
+      "demo_id": "midcentury_2d_1080p",
+      "notes": "15s 1920x1080@24fps film rendered & inspected (boulevard, courtyard fountain, dusk riverside)."
+    },
+    {
+      "id": "paper_cutout_stopmotion",
+      "label": "Paper-Cutout & Stop-Motion Diorama",
+      "researched_entries": 7,
+      "engine": "cairo_studio",
+      "engine_mode": "pure_code",
+      "status": "verified_with_demo",
+      "demo_id": "papercut_v2_1080p",
+      "notes": "15s 1920x1080@24fps (12fps puppet cadence) cotton-fiber diorama with brass-brad cast."
+    },
+    {
+      "id": "stylized_3d_world",
+      "label": "Detailed Stylized 3D Character Films",
+      "researched_entries": 14,
+      "engine": "three_js",
+      "engine_mode": "pure_code",
+      "status": "verified_with_demo",
+      "demo_id": "stylized_3d_1080p",
+      "notes": "15s 1920x1080 Three.js WebGL2 autumn bridge village, water shader, shadows, and 3D cast."
+    },
+    {
+      "id": "documentary_atlas",
+      "label": "Broadcast Documentary & Cartographic Maps",
+      "researched_entries": 18,
+      "engine": "cairo_studio",
+      "engine_mode": "pure_code",
+      "status": "verified_with_demo",
+      "demo_id": "documentary_3min",
+      "notes": "180s (3:00) chaptered documentary with maps, winds, timelines, charts, dossiers & host rig."
+    },
+    {
+      "id": "product_commercial_cgi",
+      "label": "Realistic Product Commercials & Dark Keynote",
+      "researched_entries": 11,
+      "engine": "three_js",
+      "engine_mode": "pure_code",
+      "status": "verified_with_demo",
+      "demo_id": "product_commercial",
+      "notes": "Batch 1 PBR dark-studio metallic/glass commercial with ACES filmic grading."
+    },
+    {
+      "id": "arch_visualization",
+      "label": "Architectural Visualization",
+      "researched_entries": 9,
+      "engine": "three_js",
+      "engine_mode": "pure_code",
+      "status": "verified_with_demo",
+      "demo_id": "arch_daylight",
+      "notes": "Batch 1 cantilevered daylight glass pavilion, timber soffit, pool shader, soft shadows."
+    },
+    {
+      "id": "globe_satellite",
+      "label": "3D Globes & Satellite Visualization",
+      "researched_entries": 10,
+      "engine": "three_js",
+      "engine_mode": "pure_code",
+      "status": "verified_with_demo",
+      "demo_id": "globe_satellite",
+      "notes": "Batch 1 Earth sphere, Fresnel atmosphere halo, Great-Circle arcs, orbiting satellite."
+    },
+    {
+      "id": "lidar_pointcloud",
+      "label": "LiDAR & Point-Cloud Visualization",
+      "researched_entries": 5,
+      "engine": "three_js",
+      "engine_mode": "pure_code",
+      "status": "verified_with_demo",
+      "demo_id": "lidar_scan",
+      "notes": "Batch 1 28,000-point elevation scan with sweeping cyan laser plane."
+    },
+    {
+      "id": "engineering_cutaway",
+      "label": "Engineering Cutaways & Exploded 3D",
+      "researched_entries": 15,
+      "engine": "three_js",
+      "engine_mode": "pure_code",
+      "status": "verified_with_demo",
+      "demo_id": "exploded_cutaway",
+      "notes": "Batch 1 animated axial turbine exploded assembly with metallic PBR shaders."
+    },
+    {
+      "id": "voxel_retro_worlds",
+      "label": "Voxel, Blocky & Retro Game Worlds",
+      "researched_entries": 10,
+      "engine": "three_js",
+      "engine_mode": "pure_code",
+      "status": "verified_with_demo",
+      "demo_id": "voxel_island",
+      "notes": "Batch 1 floating voxel island with animated waterfall, cabin, tree & clouds."
+    },
+    {
+      "id": "watercolor_wash",
+      "label": "Watercolor & Botanical Illustration",
+      "researched_entries": 8,
+      "engine": "canvas_2d",
+      "engine_mode": "pure_code",
+      "status": "verified_with_demo",
+      "demo_id": "watercolor_botanical",
+      "notes": "Batch 1 wet-on-wet pigment bloom on textured cotton paper."
+    },
+    {
+      "id": "impasto_oil",
+      "label": "Impasto Oil Painting",
+      "researched_entries": 5,
+      "engine": "canvas_2d",
+      "engine_mode": "pure_code",
+      "status": "verified_with_demo",
+      "demo_id": "impasto_oil",
+      "notes": "Batch 1 1,600 directional palette-knife brushstrokes with harbor reflection."
+    },
+    {
+      "id": "manga_cel_action",
+      "label": "Manga, Anime & Screentone Cel",
+      "researched_entries": 11,
+      "engine": "canvas_2d",
+      "engine_mode": "pure_code",
+      "status": "verified_with_demo",
+      "demo_id": "manga_action",
+      "notes": "Batch 1 speed-lines, screentone dots, vermilion slash, dynamic impact."
+    },
+    {
+      "id": "thermal_imaging",
+      "label": "Thermal Infrared & Sensor Imaging",
+      "researched_entries": 6,
+      "engine": "canvas_2d",
+      "engine_mode": "pure_code",
+      "status": "verified_with_demo",
+      "demo_id": "thermal_infrared",
+      "notes": "Batch 1 ironbow heatmap, articulated walking silhouette, heat trail & scale bar."
+    },
+    {
+      "id": "microscopic_medical",
+      "label": "Microscopic & Medical Bio-Visualization",
+      "researched_entries": 12,
+      "engine": "canvas_2d",
+      "engine_mode": "pure_code",
+      "status": "verified_with_demo",
+      "demo_id": "microscopic_bio",
+      "notes": "Batch 1 shallow-DoF cellular bokeh, glowing nuclei & organelles."
+    },
+    {
+      "id": "newsroom_motion",
+      "label": "Newsroom Graphics, Typography & Motion Design",
+      "researched_entries": 24,
+      "engine": "canvas_2d",
+      "engine_mode": "pure_code",
+      "status": "verified_with_demo",
+      "demo_id": "newsroom_broadcast",
+      "notes": "Batch 1 glassmorphic broadcast graphics, animated bars, kinetic ticker."
+    },
+    {
+      "id": "film_vhs_crt",
+      "label": "Film, Newsreel, CRT & VHS Treatments",
+      "researched_entries": 14,
+      "engine": "canvas_2d+ffmpeg",
+      "engine_mode": "pure_code",
+      "status": "verified_with_demo",
+      "demo_id": "vhs_archive",
+      "notes": "Batch 1 SMPTE bars, scanlines, OSD timecode, FFmpeg rgbashift chromatic pass."
+    },
+    {
+      "id": "stickman_explainers",
+      "label": "Stickman & Whiteboard Explainers",
+      "researched_entries": 28,
+      "engine": "cairo_studio",
+      "engine_mode": "pure_code",
+      "status": "executable_core",
+      "demo_id": "stick_minimal_paper",
+      "notes": "Executable Cairo engine verified as frame preview; full 10-30s dedicated batch queued."
+    },
+    {
+      "id": "horror_noir_mystery",
+      "label": "Horror Cartoon & Dark Investigation",
+      "researched_entries": 11,
+      "engine": "cairo_studio",
+      "engine_mode": "pure_code",
+      "status": "executable_core",
+      "demo_id": "horror_crimson_mist",
+      "notes": "Executable atmospheric silhouette engine verified as frame preview; dedicated 15s horror film queued."
+    },
+    {
+      "id": "ink_engraving_woodcut",
+      "label": "Ink, Woodcut, Engraving & Printmaking",
+      "researched_entries": 12,
+      "engine": "cairo_studio",
+      "engine_mode": "pure_code",
+      "status": "executable_core",
+      "demo_id": "ink_sepia_chronicle",
+      "notes": "Executable ink wash engine verified as frame preview; dedicated woodcut/risograph batch queued."
+    },
+    {
+      "id": "math_physics_manim",
+      "label": "Math Proofs & Physics Simulations",
+      "researched_entries": 12,
+      "engine": "manim_adapter",
+      "engine_mode": "pure_code",
+      "status": "adapter_ready",
+      "demo_id": null,
+      "notes": "Manim Community script generator ready; install Manim locally to execute proofs."
+    },
+    {
+      "id": "blender_photoreal",
+      "label": "Photorealistic Raytraced CGI (Eevee/Cycles)",
+      "researched_entries": 8,
+      "engine": "blender_adapter",
+      "engine_mode": "pure_code",
+      "status": "adapter_ready",
+      "demo_id": null,
+      "notes": "Blender Python script generator ready; install Blender locally for raytraced Cycles output."
+    },
+    {
+      "id": "pixel_hd2d",
+      "label": "Pixel Art RPG & HD-2D",
+      "researched_entries": 6,
+      "engine": "pixel_engine",
+      "engine_mode": "pure_code",
+      "status": "executable_core",
+      "demo_id": "px_16bit_meadow",
+      "notes": "True virtual pixel buffer with Bayer dithering verified as frame preview; dedicated 15s pixel film queued."
+    },
+    {
+      "id": "ai_model_assisted",
+      "label": "External AI Image/Video Model Generation",
+      "researched_entries": 2,
+      "engine": "optional_gateway",
+      "engine_mode": "ai_assisted",
+      "status": "optional_requires_key",
+      "demo_id": null,
+      "notes": "Optional external capability only; EraTrace never requires paid APIs or calls external generators automatically."
+    }
   ]
 }

@@ -25,6 +25,8 @@ EraTrace does **not** bundle proprietary assets, paid templates, or third-party 
 | **Cairo** (`libcairo2`) | LGPL-2.1-only OR MPL-1.1 | Vector graphics library used by `pycairo` | Dynamically linked system library. |
 | **Chromium / Playwright** | BSD-3-Clause / Apache-2.0 | Optional headless WebGL2 / HTML5 stage rendering | Not required for core CPU 2D pipeline; enables high-detail 3D rendering when present. |
 | **Three.js** (`three`) | MIT | Optional procedural WebGL2 3D rendering library | Installed locally under `eratrace/web/` for stylized 3D environments; pure-CPU fallback remains available. |
+| **Blender** (`blender`) | GPL-2.0+ | Optional headless Cycles/Eevee physically-based 3D renderer | Invoked strictly as an external subprocess (`shell=False`) via `eratrace/engines/adapters.py`. Not bundled with EraTrace. |
+| **Manim Community** (`manim`) | MIT | Optional programmatic mathematical animation engine | Invoked strictly as an external subprocess (`shell=False`) via `eratrace/engines/adapters.py`. Not bundled with EraTrace. |
 
 ## System Fonts (Used Locally, Not Bundled)
 

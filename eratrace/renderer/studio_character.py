@@ -284,8 +284,13 @@ def draw_studio_character(
             l_hand_off = (-(sh_hw + 11 * s), 48.0 * s + sw * 0.6)
             r_hand_off = (sh_hw + 11 * s, 48.0 * s - sw * 0.6)
     elif act == "wave":
-        r_hand_off = (f * (sh_hw + 22 * s + 7 * s * math.sin(t_sec * 8.0)), -26.0 * s)
-        l_hand_off = (-f * (sh_hw + 8 * s), 52.0 * s)
+        if prop:
+            # Keep prop-holding wrist cleanly beside shoulder so it never hides face/brows
+            r_hand_off = (f * (sh_hw + 24 * s + 5 * s * math.sin(t_sec * 5.0)), 14.0 * s)
+            l_hand_off = (-f * (sh_hw + 20 * s + 6 * s * math.sin(t_sec * 8.0)), -18.0 * s)
+        else:
+            r_hand_off = (f * (sh_hw + 22 * s + 7 * s * math.sin(t_sec * 8.0)), -20.0 * s)
+            l_hand_off = (-f * (sh_hw + 8 * s), 52.0 * s)
     elif act == "point":
         r_hand_off = (f * (sh_hw + 40 * s), 12.0 * s)
         l_hand_off = (-f * (sh_hw + 8 * s), 52.0 * s)

@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>EraTrace Studio 2D & Batch 2 Pack</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #0c1018; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const params = new URLSearchParams(window.location.search);
+const STYLE = params.get('style') || 'manga_action';
+const W = parseInt(params.get('w') || '1920', 10);
+const H = parseInt(params.get('h') || '1080', 10);
+const SF = W / 960.0;
+
+const canvas = document.getElementById('c');
+canvas.width = W; canvas.height = H;
+const ctx = canvas.getContext('2d');
+
+let s = 9001;
+function rnd() { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }
+
+function drawBadge(label, caption, bg='rgba(12,16,26,0.82)', accent='#f2a541', fg='#f8fafc') {
+  ctx.save();
+  const fs = Math.round(13 * SF);
+  ctx.font = `700 ${fs}px "DejaVu Sans Mono", monospace`;
+  const padX = Math.round(16 * SF), bh = Math.round(30 * SF);
+  const bw = ctx.measureText(label).width + padX * 2;
+  ctx.fillStyle = bg; ctx.strokeStyle = accent; ctx.lineWidth = 1.6 * SF;
+  ctx.beginPath(); ctx.roundRect(24 * SF, 22 * SF, bw, bh, 5 * SF); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = accent; ctx.fillRect(24 * SF, 22 * SF, 4 * SF, bh);
+  ctx.fillStyle = fg; ctx.fillText(label, 24 * SF + padX, 22 * SF + bh * 0.66);
+
+  if (caption) {
+    const cfs = Math.round(19 * SF);
+    ctx.font = `700 ${cfs}px "DejaVu Sans", sans-serif`;
+    const cpad = Math.round(22 * SF), ch = Math.round(40 * SF);
+    const cw = ctx.measureText(caption).width + cpad * 2;
+    const cx = (W - cw) / 2, cy = H - ch - 20 * SF;
+    ctx.fillStyle = bg; ctx.strokeStyle = accent; ctx.lineWidth = 1.5 * SF;
+    ctx.beginPath(); ctx.roundRect(cx, cy, cw, ch, 9 * SF); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = fg; ctx.fillText(caption, cx + cpad, cy + ch * 0.66);
+  }
+  ctx.restore();
+}
+
+// High-detail cold-press paper texture tile
+const paperTile = document.createElement('canvas'); paperTile.width = 256; paperTile.height = 256;
+const ptg = paperTile.getContext('2d');
+const pimg = ptg.createImageData(256, 256);
+for (let i = 0; i < pimg.data.length; i += 4) {
+  const n = 228 + Math.floor((rnd() - 0.5) * 38);
+  pimg.data[i] = n; pimg.data[i+1] = n - 4; pimg.data[i+2] = n - 12; pimg.data[i+3] = 32;
+}
+ptg.putImageData(pimg, 0, 0);
+const paperPattern = ctx.createPattern(paperTile, 'repeat');
+
+// === UPGRADED WATERCOLOR BOTANICAL ===
+function organicWashBlob(cx, cy, rx, ry, color, alpha, seedOff) {
+  ctx.save(); ctx.translate(cx, cy);
+  ctx.beginPath();
+  const steps = 42;
+  for (let i = 0; i <= steps; i++) {
+    const a = (i / steps) * Math.PI * 2;
+    const wobble = 1.0 + 0.16 * Math.sin(a * 3 + seedOff) + 0.09 * Math.cos(a * 5 - seedOff * 1.7) + 0.05 * Math.sin(a * 8 + seedOff);
+    const x = Math.cos(a) * rx * wobble, y = Math.sin(a) * ry * wobble;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  const g = ctx.createRadialGradient(-rx*0.1, -ry*0.1, rx*0.1, 0, 0, Math.max(rx, ry)*1.18);
+  g.addColorStop(0, `rgba(${color}, ${alpha * 0.45})`);
+  g.addColorStop(0.76, `rgba(${color}, ${alpha * 0.85})`);
+  g.addColorStop(0.95, `rgba(${color}, ${alpha * 1.35})`); // wet-edge pigment backrun ring!
+  g.addColorStop(1, `rgba(${color}, 0)`);
+  ctx.fillStyle = g; ctx.fill();
+  ctx.restore();
+}
+
+function renderWatercolor(t, p) {
+  ctx.fillStyle = '#f5ede0'; ctx.fillRect(0, 0, W, H);
+  // Layered soft misty horizon sky & mountain watercolor washes
+  organicWashBlob(W*0.30, H*0.24, W*0.42, H*0.26, '118,176,198', 0.24, 1.1);
+  organicWashBlob(W*0.76, H*0.20, W*0.36, H*0.24, '236,162,126', 0.26, 2.4);
+  organicWashBlob(W*0.52, H*0.34, W*0.46, H*0.18, '242,208,158', 0.22, 3.8);
+  // Soft distant watercolor hill ridges
+  ctx.fillStyle = 'rgba(84,116,132,0.22)';
+  ctx.beginPath(); ctx.moveTo(0, H); for (let x = 0; x <= W; x += 24 * SF) ctx.lineTo(x, H*0.64 - Math.sin(x*0.004)*64*SF - Math.cos(x*0.009)*22*SF); ctx.lineTo(W, H); ctx.fill();
+  ctx.fillStyle = 'rgba(72,118,96,0.24)';
+  ctx.beginPath(); ctx.moveTo(0, H); for (let x = 0; x <= W; x += 24 * SF) ctx.lineTo(x, H*0.74 - Math.cos(x*0.005+1.2)*48*SF); ctx.lineTo(W, H); ctx.fill();
+
+  // Gnarled calligraphic ink & sepia cherry branch with twigs strictly anchored to main bough
+  const p0 = [-20 * SF, H * 0.82], p1 = [W * 0.22, H * 0.62], p2 = [W * 0.42, H * 0.50], p3 = [W * 0.72, H * 0.30];
+  function cubicPt(u) {
+    const m = 1 - u;
+    return [
+      m*m*m*p0[0] + 3*m*m*u*p1[0] + 3*m*u*u*p2[0] + u*u*u*p3[0],
+      m*m*m*p0[1] + 3*m*m*u*p1[1] + 3*m*u*u*p2[1] + u*u*u*p3[1],
+    ];
+  }
+  const g1 = Math.min(1, p * 1.45);
+  ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(54,36,28,0.88)';
+  ctx.beginPath();
+  const segs = 36;
+  for (let i = 0; i <= segs; i++) {
+    const u = (i / segs) * g1;
+    const [bx, by] = cubicPt(u);
+    if (i === 0) ctx.moveTo(bx, by); else ctx.lineTo(bx, by);
+  }
+  ctx.lineWidth = 14 * SF; ctx.stroke();
+
+  // Secondary twig 1 grows out of main bough at u=0.38
+  if (g1 > 0.38) {
+    const t1 = Math.min(1, (g1 - 0.38) / 0.35);
+    const a1 = cubicPt(0.38);
+    ctx.lineWidth = 7 * SF;
+    ctx.beginPath(); ctx.moveTo(a1[0], a1[1]);
+    ctx.quadraticCurveTo(a1[0] + (W*0.36 - a1[0])*t1, a1[1] + (H*0.38 - a1[1])*t1, a1[0] + (W*0.46 - a1[0])*t1, a1[1] + (H*0.28 - a1[1])*t1);
+    ctx.stroke();
+  }
+  // Secondary twig 2 grows out of main bough at u=0.68
+  if (g1 > 0.68) {
+    const t2 = Math.min(1, (g1 - 0.68) / 0.32);
+    const a2 = cubicPt(0.68);
+    ctx.lineWidth = 6 * SF;
+    ctx.beginPath(); ctx.moveTo(a2[0], a2[1]);
+    ctx.quadraticCurveTo(a2[0] + (W*0.60 - a2[0])*t2, a2[1] + (H*0.47 - a2[1])*t2, a2[0] + (W*0.74 - a2[0])*t2, a2[1] + (H*0.42 - a2[1])*t2);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Detailed multi-petal blossoms with delicate veins & golden stamen bursts
+  const blooms = [[0.28,0.57,1.0],[0.38,0.44,1.15],[0.46,0.29,0.95],[0.54,0.39,1.25],[0.64,0.33,1.10],[0.71,0.42,0.85],[0.44,0.50,0.80]];
+  blooms.forEach(([bx, by, sc], idx) => {
+    const bl = Math.max(0.05, Math.min(1.0, (p * 1.65 - idx * 0.11)));
+    const cx = bx * W + Math.sin(t * 1.2 + idx) * 3 * SF, cy = by * H;
+    const rad = 26 * SF * sc * bl;
+    organicWashBlob(cx, cy, rad * 1.5, rad * 1.4, '228,128,142', 0.22, idx * 2.1);
+    for (let k = 0; k < 5; k++) {
+      const a = (k / 5) * Math.PI * 2 + idx * 0.4 + Math.sin(t + idx) * 0.05;
+      ctx.save(); ctx.translate(cx + Math.cos(a) * rad * 0.72, cy + Math.sin(a) * rad * 0.72); ctx.rotate(a);
+      const pg = ctx.createRadialGradient(-rad*0.18, 0, 1, 0, 0, rad*0.95);
+      pg.addColorStop(0, 'rgba(255,244,242,0.92)'); pg.addColorStop(0.55, 'rgba(232,126,144,0.82)'); pg.addColorStop(1, 'rgba(182,58,82,0.72)');
+      ctx.fillStyle = pg;
+      ctx.beginPath(); ctx.moveTo(-rad*0.35, 0); ctx.bezierCurveTo(0, -rad*0.56, rad*0.85, -rad*0.44, rad*0.92, 0); ctx.bezierCurveTo(rad*0.85, rad*0.44, 0, rad*0.56, -rad*0.35, 0); ctx.fill();
+      ctx.restore();
+    }
+    for (let st = 0; st < 6; st++) {
+      const a = st * 1.05; ctx.strokeStyle = 'rgba(140,62,48,0.65)'; ctx.lineWidth = 1.2 * SF;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a)*rad*0.52, cy + Math.sin(a)*rad*0.52); ctx.stroke();
+      ctx.fillStyle = '#e5a934'; ctx.beginPath(); ctx.arc(cx + Math.cos(a)*rad*0.52, cy + Math.sin(a)*rad*0.52, 2.8*SF*bl, 0, Math.PI*2); ctx.fill();
+    }
+  });
+  // Drifting translucent petals
+  for (let i = 0; i < 24; i++) {
+    const px = ((i * 97 + t * 48) % (W + 60)) - 30;
+    const py = ((i * 61 + t * 32 + Math.sin(t * 2 + i) * 20) % H);
+    ctx.save(); ctx.translate(px, py); ctx.rotate(t * 1.6 + i);
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(232,118,136,0.62)' : 'rgba(248,186,184,0.68)';
+    ctx.beginPath(); ctx.ellipse(0, 0, 9*SF, 4.5*SF, 0, 0, Math.PI*2); ctx.fill(); ctx.restore();
+  }
+  ctx.fillStyle = paperPattern; ctx.fillRect(0, 0, W, H);
+  drawBadge('WATERCOLOR BOTANICAL', 'Layered wet-edge washes, ink bough & blooming petals', 'rgba(250,244,232,0.90)', '#b84a58', '#2c221e');
+}
+
+// === UPGRADED MANGA / CEL ACTION HERO (Three-Quarter Inked Illustration) ===
+function renderManga(t, p) {
+  ctx.fillStyle = '#f5f0e6'; ctx.fillRect(0, 0, W, H);
+  // Subtle warm-to-ink corner halftone screentone
+  ctx.fillStyle = '#18181f';
+  const step = 14 * SF;
+  for (let y = 0; y < H; y += step) {
+    for (let x = 0; x < W; x += step) {
+      const d = Math.hypot((x - W*0.50)/W, (y - H*0.48)/H);
+      if (d > 0.34) {
+        const r = Math.min(4.2*SF, (d - 0.32) * 12.5 * SF);
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  }
+  // Clean radial calligraphic focus lines (gentle drift for crisp compression)
+  const vx = W * 0.50, vy = H * 0.44;
+  ctx.fillStyle = '#131318';
+  for (let i = 0; i < 56; i++) {
+    const a = (i / 56) * Math.PI * 2 + Math.sin(t * 0.8 + i) * 0.008;
+    const r0 = (210 + (i % 4) * 32 + Math.sin(i * 3.1 + t * 2.2) * 14) * SF;
+    const spread = (i % 3 === 0 ? 0.013 : 0.0055);
+    ctx.beginPath();
+    ctx.moveTo(vx + Math.cos(a) * r0, vy + Math.sin(a) * r0);
+    ctx.lineTo(vx + Math.cos(a - spread) * W * 0.9, vy + Math.sin(a - spread) * W * 0.9);
+    ctx.lineTo(vx + Math.cos(a + spread) * W * 0.9, vy + Math.sin(a + spread) * W * 0.9);
+    ctx.closePath(); ctx.fill();
+  }
+
+  // Sweeping diagonal crescent energy arc behind shoulders
+  const slashProg = Math.min(1, p * 1.9);
+  ctx.save(); ctx.translate(vx, vy + 24*SF); ctx.rotate(-0.22);
+  ctx.beginPath();
+  ctx.moveTo(-W*0.52, 85*SF);
+  ctx.quadraticCurveTo(-40*SF, -145*SF, -W*0.52 + W*1.04*slashProg, -55*SF);
+  ctx.quadraticCurveTo(-20*SF, -100*SF, -W*0.52, 85*SF);
+  ctx.closePath();
+  ctx.fillStyle = '#d92638'; ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(-W*0.48, 70*SF);
+  ctx.quadraticCurveTo(-36*SF, -125*SF, -W*0.48 + W*0.96*slashProg, -48*SF);
+  ctx.quadraticCurveTo(-24*SF, -105*SF, -W*0.48, 70*SF);
+  ctx.closePath();
+  ctx.fillStyle = '#fff5f5'; ctx.fill();
+  ctx.restore();
+
+  const hx = vx - 8*SF, hy = vy - 8*SF + Math.sin(t * 2.8) * 5 * SF;
+  const wave = Math.sin(t * 4.5) * 18 * SF;
+
+  // Flowing crimson scarf sweeping left behind collar (curved organic ribbons)
+  ctx.save();
+  ctx.fillStyle = '#d42235'; ctx.strokeStyle = '#111116'; ctx.lineWidth = 3.5 * SF; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(hx - 28*SF, hy + 74*SF);
+  ctx.bezierCurveTo(hx - 135*SF, hy + 52*SF + wave*0.6, hx - 220*SF, hy + 112*SF + wave, hx - 320*SF, hy + 68*SF + wave*0.8);
+  ctx.quadraticCurveTo(hx - 285*SF, hy + 104*SF + wave*0.7, hx - 255*SF, hy + 122*SF + wave*0.8);
+  ctx.bezierCurveTo(hx - 175*SF, hy + 138*SF + wave*0.5, hx - 100*SF, hy + 92*SF, hx - 18*SF, hy + 112*SF);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  // Second narrower tail
+  ctx.fillStyle = '#a61728';
+  ctx.beginPath();
+  ctx.moveTo(hx - 30*SF, hy + 92*SF);
+  ctx.bezierCurveTo(hx - 115*SF, hy + 108*SF + wave*0.4, hx - 190*SF, hy + 168*SF + wave*0.7, hx - 268*SF, hy + 150*SF + wave*0.9);
+  ctx.lineTo(hx - 242*SF, hy + 178*SF + wave*0.7);
+  ctx.bezierCurveTo(hx - 165*SF, hy + 188*SF + wave*0.5, hx - 95*SF, hy + 136*SF, hx - 18*SF, hy + 118*SF);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.restore();
+
+  // Dynamic high-collar haori / trench coat shoulders with curved drape folds
+  ctx.fillStyle = '#181922'; ctx.strokeStyle = '#0d0d12'; ctx.lineWidth = 4 * SF;
+  ctx.beginPath();
+  ctx.moveTo(hx - 198*SF, H);
+  ctx.bezierCurveTo(hx - 182*SF, hy + 180*SF, hx - 148*SF, hy + 110*SF, hx - 66*SF, hy + 72*SF);
+  ctx.lineTo(hx - 54*SF, hy + 50*SF); ctx.lineTo(hx + 46*SF, hy + 48*SF); ctx.lineTo(hx + 68*SF, hy + 76*SF);
+  ctx.bezierCurveTo(hx + 152*SF, hy + 108*SF, hx + 188*SF, hy + 175*SF, hx + 206*SF, H);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  // Crisp inner white shirt collar & lapel shading
+  ctx.fillStyle = '#ede7dc'; ctx.strokeStyle = '#111116'; ctx.lineWidth = 3 * SF;
+  ctx.beginPath(); ctx.moveTo(hx - 34*SF, hy + 74*SF); ctx.lineTo(hx + 4*SF, hy + 165*SF); ctx.lineTo(hx + 42*SF, hy + 74*SF); ctx.closePath(); ctx.fill(); ctx.stroke();
+  // Scarf wrap around neck
+  ctx.fillStyle = '#d42235'; ctx.strokeStyle = '#111116'; ctx.lineWidth = 3.5 * SF;
+  ctx.beginPath();
+  ctx.moveTo(hx - 58*SF, hy + 68*SF);
+  ctx.quadraticCurveTo(hx + 4*SF, hy + 92*SF, hx + 62*SF, hy + 66*SF);
+  ctx.lineTo(hx + 56*SF, hy + 104*SF);
+  ctx.quadraticCurveTo(hx + 4*SF, hy + 128*SF, hx - 54*SF, hy + 104*SF);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  // Coat specular rim & fold ink lines
+  ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = 2.5 * SF;
+  ctx.beginPath(); ctx.moveTo(hx + 72*SF, hy + 84*SF); ctx.bezierCurveTo(hx + 132*SF, hy + 114*SF, hx + 162*SF, hy + 176*SF, hx + 178*SF, hy + 245*SF); ctx.stroke();
+  ctx.strokeStyle = '#3b3d52'; ctx.lineWidth = 2.2 * SF;
+  ctx.beginPath(); ctx.moveTo(hx - 94*SF, hy + 126*SF); ctx.quadraticCurveTo(hx - 118*SF, hy + 188*SF, hx - 102*SF, H); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(hx + 88*SF, hy + 132*SF); ctx.quadraticCurveTo(hx + 104*SF, hy + 195*SF, hx + 86*SF, H); ctx.stroke();
+
+  // Neck + cast shadow
+  ctx.fillStyle = '#f2e6d8'; ctx.strokeStyle = '#111116'; ctx.lineWidth = 3.5 * SF;
+  ctx.beginPath(); ctx.rect(hx - 20*SF, hy + 46*SF, 42*SF, 36*SF); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = 'rgba(24,22,30,0.34)';
+  ctx.beginPath(); ctx.moveTo(hx - 20*SF, hy + 46*SF); ctx.lineTo(hx + 22*SF, hy + 46*SF); ctx.lineTo(hx + 14*SF, hy + 68*SF); ctx.lineTo(hx - 18*SF, hy + 72*SF); ctx.closePath(); ctx.fill();
+
+  // Back silhouette of swept-back layered hair
+  ctx.fillStyle = '#14151c';
+  ctx.beginPath();
+  ctx.moveTo(hx - 54*SF, hy - 14*SF);
+  ctx.bezierCurveTo(hx - 82*SF, hy - 48*SF, hx - 74*SF, hy - 106*SF, hx - 22*SF, hy - 118*SF);
+  ctx.bezierCurveTo(hx + 34*SF, hy - 128*SF, hx + 86*SF, hy - 96*SF, hx + 72*SF, hy - 22*SF);
+  ctx.bezierCurveTo(hx + 88*SF, hy - 14*SF, hx + 96*SF, hy - 2*SF, hx + 64*SF, hy + 8*SF);
+  ctx.lineTo(hx - 48*SF, hy + 20*SF);
+  ctx.closePath(); ctx.fill();
+
+  // Three-quarter sculpted angular jawline & left ear
+  ctx.fillStyle = '#f7ede0'; ctx.strokeStyle = '#111116'; ctx.lineWidth = 3.6 * SF;
+  ctx.beginPath();
+  ctx.moveTo(hx - 44*SF, hy - 28*SF);
+  ctx.bezierCurveTo(hx - 48*SF, hy + 8*SF, hx - 42*SF, hy + 26*SF, hx - 16*SF, hy + 48*SF);
+  ctx.quadraticCurveTo(hx + 6*SF, hy + 66*SF, hx + 16*SF, hy + 60*SF); // chin
+  ctx.bezierCurveTo(hx + 40*SF, hy + 42*SF, hx + 48*SF, hy + 18*SF, hx + 48*SF, hy - 26*SF);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  // Ear
+  ctx.beginPath(); ctx.ellipse(hx - 48*SF, hy + 4*SF, 9*SF, 16*SF, -0.15, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  // Subtle dramatic cheek & temple cel shadow with fine ink hatching
+  ctx.fillStyle = 'rgba(30,26,38,0.16)';
+  ctx.beginPath();
+  ctx.moveTo(hx - 44*SF, hy - 28*SF); ctx.lineTo(hx - 20*SF, hy - 28*SF);
+  ctx.quadraticCurveTo(hx - 28*SF, hy + 18*SF, hx + 6*SF, hy + 60*SF);
+  ctx.lineTo(hx - 16*SF, hy + 48*SF); ctx.bezierCurveTo(hx - 42*SF, hy + 26*SF, hx - 48*SF, hy + 8*SF, hx - 44*SF, hy - 28*SF);
+  ctx.closePath(); ctx.fill();
+
+  // Expressive inked manga eyes (upper curved lash, crisp iris, catchlight, angled brows)
+  function drawEye(ex, ey, ew, eh, tilt) {
+    ctx.save(); ctx.translate(ex, ey); ctx.rotate(tilt);
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(0, 0, ew*0.85, eh*0.72, 0, 0, Math.PI*2); ctx.fill();
+    // Iris gradient
+    const ig = ctx.createLinearGradient(0, -eh, 0, eh);
+    ig.addColorStop(0, '#1e1018'); ig.addColorStop(0.55, '#c91f34'); ig.addColorStop(1, '#f47b60');
+    ctx.fillStyle = ig; ctx.beginPath(); ctx.ellipse(ew*0.08, eh*0.04, eh*0.62, eh*0.70, 0, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#0d0d12'; ctx.beginPath(); ctx.arc(ew*0.08, eh*0.04, eh*0.30, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(ew*0.08 - eh*0.24, -eh*0.22, eh*0.22, 0, Math.PI*2); ctx.fill();
+    // Bold curved upper eyelid ink stroke
+    ctx.strokeStyle = '#0d0d12'; ctx.lineWidth = 4.5 * SF; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-ew, eh*0.1); ctx.quadraticCurveTo(0, -eh*0.95, ew*1.05, -eh*0.18); ctx.stroke();
+    ctx.lineWidth = 1.8 * SF;
+    ctx.beginPath(); ctx.moveTo(-ew*0.6, eh*0.66); ctx.quadraticCurveTo(0, eh*0.82, ew*0.65, eh*0.58); ctx.stroke();
+    ctx.restore();
+  }
+  drawEye(hx - 12*SF, hy + 4*SF, 16*SF, 10*SF, 0.08);
+  drawEye(hx + 27*SF, hy + 2*SF, 14*SF, 9.5*SF, -0.05);
+  // Sharp furrowed brows
+  ctx.strokeStyle = '#0d0d12'; ctx.lineWidth = 3.8 * SF; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(hx - 32*SF, hy - 14*SF); ctx.quadraticCurveTo(hx - 14*SF, hy - 10*SF, hx + 2*SF, hy - 4*SF); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(hx + 16*SF, hy - 5*SF); ctx.quadraticCurveTo(hx + 28*SF, hy - 11*SF, hx + 44*SF, hy - 14*SF); ctx.stroke();
+  // Clean nose ridge shadow & confident mouth line
+  ctx.lineWidth = 2.4 * SF;
+  ctx.beginPath(); ctx.moveTo(hx + 14*SF, hy + 8*SF); ctx.lineTo(hx + 17*SF, hy + 26*SF); ctx.lineTo(hx + 11*SF, hy + 28*SF); ctx.stroke();
+  ctx.lineWidth = 2.8 * SF;
+  ctx.beginPath(); ctx.moveTo(hx - 2*SF, hy + 42*SF); ctx.quadraticCurveTo(hx + 12*SF, hy + 40*SF, hx + 24*SF, hy + 36*SF); ctx.stroke();
+
+  // Flowing curved asymmetric swept bangs & wind-tossed locks
+  const locks = [
+    [[-46,-26],[-96,-48],[-102,-22],[-58,-12]],
+    [[-44,-44],[-112,-86],[-90,-98],[-32,-56]],
+    [[-22,-66],[-64,-128],[-32,-130],[2,-72]],
+    [[4,-74],[18,-136],[46,-116],[28,-62]],
+    [[26,-62],[74,-114],[94,-84],[46,-40]],
+    [[42,-36],[104,-66],[96,-34],[48,-12]],
+    // Foreground sweeping bangs partially framing brow
+    [[-44,-34],[-38,2],[-20,-26]],
+    [[-16,-40],[6,10],[12,-34]],
+    [[14,-38],[36,-2],[38,-38]],
+  ];
+  ctx.fillStyle = '#14151c'; ctx.strokeStyle = '#0c0c10'; ctx.lineWidth = 2.2 * SF;
+  for (const [a, b, c, d] of locks) {
+    ctx.beginPath(); ctx.moveTo(hx + a[0]*SF, hy + a[1]*SF);
+    if (d) {
+      ctx.quadraticCurveTo(hx + b[0]*SF, hy + b[1]*SF, hx + c[0]*SF, hy + c[1]*SF);
+      ctx.quadraticCurveTo(hx + (c[0]+d[0])*0.5*SF, hy + (c[1]+d[1])*0.5*SF, hx + d[0]*SF, hy + d[1]*SF);
+    } else {
+      ctx.quadraticCurveTo(hx + (a[0]+b[0])*0.5*SF, hy + b[1]*SF, hx + b[0]*SF, hy + b[1]*SF);
+      ctx.quadraticCurveTo(hx + c[0]*SF, hy + (b[1]+c[1])*0.5*SF, hx + c[0]*SF, hy + c[1]*SF);
+    }
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+  // Glossy white manga hair highlight arc
+  ctx.strokeStyle = 'rgba(255,255,255,0.88)'; ctx.lineWidth = 3.2 * SF; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(hx - 28*SF, hy - 58*SF); ctx.quadraticCurveTo(hx + 8*SF, hy - 74*SF, hx + 46*SF, hy - 48*SF); ctx.stroke();
+
+  // Foreground dynamic slash whisper (bottom-right)
+  ctx.strokeStyle = '#111116'; ctx.lineWidth = 10 * SF; ctx.strokeRect(10*SF, 10*SF, W-20*SF, H-20*SF);
+  drawBadge('MANGA CEL ACTION', 'Inked 3/4 hero, swept locks, scarf & crescent slash', 'rgba(18,18,22,0.92)', '#d92638', '#ffffff');
+}
+
+// === BATCH 2 NEW DISTINCT STYLES ===
+function renderStickman(t, p) {
+  ctx.fillStyle = '#faf6ee'; ctx.fillRect(0, 0, W, H);
+  // Subtle spotlight cone
+  const sg = ctx.createRadialGradient(W*0.5, H*0.42, 40*SF, W*0.5, H*0.5, W*0.48);
+  sg.addColorStop(0, 'rgba(255,244,210,0.65)'); sg.addColorStop(1, 'rgba(232,222,202,0.2)');
+  ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#1b1d24'; ctx.lineWidth = 4 * SF; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(W*0.08, H*0.78); ctx.lineTo(W*0.92, H*0.78); ctx.stroke();
+  // Expressive animated stickman jumping over a giant floating question block!
+  const cx = W*(0.24 + p*0.36), jump = Math.abs(Math.sin(t*3.2))*72*SF, gy = H*0.78 - jump;
+  const wib = (n) => Math.sin(Math.floor(t*10)*2.1 + n)*2.2*SF;
+  ctx.strokeStyle = '#1a1c24'; ctx.lineWidth = 8 * SF;
+  // Legs
+  ctx.beginPath(); ctx.moveTo(cx, gy - 88*SF); ctx.lineTo(cx - 26*SF, gy - 42*SF); ctx.lineTo(cx - 18*SF, gy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx, gy - 88*SF); ctx.lineTo(cx + 28*SF, gy - 46*SF); ctx.lineTo(cx + 38*SF, gy); ctx.stroke();
+  // Torso & arms
+  ctx.beginPath(); ctx.moveTo(cx, gy - 88*SF); ctx.lineTo(cx + 8*SF, gy - 164*SF); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx + 6*SF, gy - 150*SF); ctx.lineTo(cx - 42*SF, gy - 188*SF + wib(1)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx + 6*SF, gy - 150*SF); ctx.lineTo(cx + 58*SF, gy - 196*SF + wib(2)); ctx.stroke();
+  // Head + bright orange scarf + expressive face
+  ctx.fillStyle = '#fffdf8'; ctx.beginPath(); ctx.arc(cx + 10*SF, gy - 194*SF, 30*SF, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#e05a3a'; ctx.lineWidth = 10 * SF;
+  ctx.beginPath(); ctx.moveTo(cx - 4*SF, gy - 162*SF); ctx.lineTo(cx + 24*SF, gy - 162*SF); ctx.lineTo(cx - 26*SF, gy - 144*SF + wib(3)); ctx.stroke();
+  ctx.fillStyle = '#1a1c24';
+  ctx.beginPath(); ctx.arc(cx + 2*SF, gy - 198*SF, 4*SF, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx + 18*SF, gy - 198*SF, 4*SF, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#1a1c24'; ctx.lineWidth = 4 * SF;
+  ctx.beginPath(); ctx.arc(cx + 10*SF, gy - 186*SF, 9*SF, 0.15*Math.PI, 0.85*Math.PI); ctx.stroke();
+  // Floating idea lightbulb (clear of leaping path)
+  const bx = W*0.80, by = H*0.24 + Math.sin(t*3)*8*SF;
+  ctx.fillStyle = '#ffd166'; ctx.strokeStyle = '#1a1c24'; ctx.lineWidth = 4*SF;
+  ctx.beginPath(); ctx.arc(bx, by, 34*SF, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  for (let i = 0; i < 8; i++) { const a = i*Math.PI/4 + t*0.5; ctx.beginPath(); ctx.moveTo(bx+Math.cos(a)*44*SF, by+Math.sin(a)*44*SF); ctx.lineTo(bx+Math.cos(a)*58*SF, by+Math.sin(a)*58*SF); ctx.stroke(); }
+  ctx.fillStyle = paperPattern; ctx.fillRect(0, 0, W, H);
+  drawBadge('STICKMAN NARRATIVE', 'Expressive leaping explainer cast & idea glow', 'rgba(255,252,244,0.92)', '#e05a3a', '#1a1c24');
+}
+
+function renderWhiteboard(t, p) {
+  ctx.fillStyle = '#fbfcfd'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#e6edf4'; ctx.lineWidth = 1.5*SF;
+  for (let x = 0; x < W; x += 48*SF) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 48*SF) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+  // Progressive stroke draw: chart + arrow + circle
+  const drawProg = Math.min(1, p * 1.15);
+  let tipX = W*0.16, tipY = H*0.68;
+  ctx.strokeStyle = '#1b263b'; ctx.lineWidth = 6 * SF; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(W*0.16, H*0.26); ctx.lineTo(W*0.16, H*0.68); ctx.lineTo(W*0.16 + W*0.68*Math.min(1, drawProg*2.5), H*0.68); ctx.stroke();
+  if (drawProg > 0.3) {
+    const u = Math.min(1, (drawProg - 0.3) / 0.55);
+    ctx.strokeStyle = '#e63946'; ctx.lineWidth = 7 * SF;
+    ctx.beginPath();
+    for (let i = 0; i <= Math.floor(u * 48); i++) {
+      const k = i / 48; tipX = W*(0.18 + k*0.62); tipY = H*(0.64 - k*k*0.36 - Math.sin(k*10)*0.03);
+      if (i === 0) ctx.moveTo(tipX, tipY); else ctx.lineTo(tipX, tipY);
+    }
+    ctx.stroke();
+  }
+  if (drawProg > 0.72) {
+    ctx.strokeStyle = '#1d63dc'; ctx.lineWidth = 6 * SF;
+    ctx.beginPath(); ctx.arc(W*0.76, H*0.28, 46*SF, 0, Math.PI*2 * Math.min(1, (drawProg - 0.72)/0.28)); ctx.stroke();
+  }
+  // Animated dry-erase marker tip following stroke!
+  ctx.save(); ctx.translate(tipX, tipY); ctx.rotate(-0.6);
+  ctx.fillStyle = '#e63946'; ctx.fillRect(0, -8*SF, 58*SF, 16*SF);
+  ctx.fillStyle = '#1b263b'; ctx.beginPath(); ctx.moveTo(0, -6*SF); ctx.lineTo(-14*SF, 0); ctx.lineTo(0, 6*SF); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  ctx.font = `700 ${Math.round(32*SF)}px "DejaVu Sans", sans-serif`; ctx.fillStyle = '#1b263b';
+  ctx.fillText('Compound Growth Curve', W*0.18, H*0.19);
+  drawBadge('WHITEBOARD SCRIBE', 'Stroke-by-stroke marker reveal & animated curve', 'rgba(255,255,255,0.92)', '#1d63dc', '#1b263b');
+}
+
+function renderHorror(t, p) {
+  ctx.fillStyle = '#07080d'; ctx.fillRect(0, 0, W, H);
+  // Perspective haunted corridor walls
+  const vx = W*0.5, vy = H*0.44;
+  ctx.fillStyle = '#12151f';
+  ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(vx-110*SF, vy-120*SF); ctx.lineTo(vx-110*SF, vy+130*SF); ctx.lineTo(0,H); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(W,0); ctx.lineTo(vx+110*SF, vy-120*SF); ctx.lineTo(vx+110*SF, vy+130*SF); ctx.lineTo(W,H); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#0d0f17'; ctx.fillRect(vx-110*SF, vy-120*SF, 220*SF, 250*SF);
+  // Flickering swinging bare ceiling bulb!
+  const flick = (Math.sin(t*29)*Math.cos(t*13) > 0.72) ? 0.25 : 1.0;
+  const swing = Math.sin(t * 1.9) * 32 * SF;
+  const lx = vx + swing, ly = vy - 102 * SF;
+  const lg = ctx.createRadialGradient(lx, ly, 4*SF, lx, ly, 320*SF);
+  lg.addColorStop(0, `rgba(255,214,148,${0.85*flick})`); lg.addColorStop(0.35, `rgba(180,92,48,${0.25*flick})`); lg.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#1f232d'; ctx.lineWidth = 3*SF; ctx.beginPath(); ctx.moveTo(vx, 0); ctx.lineTo(lx, ly); ctx.stroke();
+  ctx.fillStyle = `rgba(255,238,196,${flick})`; ctx.beginPath(); ctx.arc(lx, ly, 8*SF, 0, Math.PI*2); ctx.fill();
+  // Lightning flash revealing eerie tall silhouette at end of hall!
+  const flash = Math.abs(Math.sin(t * 0.9)) > 0.96 ? 1.0 : 0.22;
+  ctx.fillStyle = `rgba(120,165,220,${0.18 * flash})`; ctx.fillRect(vx-42*SF, vy-80*SF, 84*SF, 150*SF);
+  ctx.fillStyle = '#05060a';
+  ctx.beginPath(); ctx.arc(vx, vy - 18*SF, 20*SF, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(vx - 34*SF, vy + 128*SF); ctx.lineTo(vx - 24*SF, vy + 4*SF); ctx.lineTo(vx + 24*SF, vy + 4*SF); ctx.lineTo(vx + 36*SF, vy + 128*SF); ctx.closePath(); ctx.fill();
+  // Glowing eerie eyes
+  ctx.fillStyle = '#ff4d6d';
+  ctx.beginPath(); ctx.arc(vx - 7*SF, vy - 20*SF, 3.2*SF, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(vx + 7*SF, vy - 20*SF, 3.2*SF, 0, Math.PI*2); ctx.fill();
+  // Creeping ground fog
+  const fg = ctx.createLinearGradient(0, H*0.64, 0, H);
+  fg.addColorStop(0, 'rgba(30,22,38,0)'); fg.addColorStop(1, 'rgba(82,26,42,0.58)');
+  ctx.fillStyle = fg; ctx.fillRect(0, H*0.64, W, H*0.36);
+  drawBadge('HORROR CORRIDOR', 'Swinging flickering bulb, lightning & eerie silhouette', 'rgba(10,6,12,0.90)', '#ff4d6d', '#ffe5e9');
+}
+
+function renderWoodcut(t, p) {
+  ctx.fillStyle = '#ebdcb9'; ctx.fillRect(0, 0, W, H);
+  // Engraved sky radial sun rays
+  const sx = W*0.5, sy = H*0.38;
+  ctx.strokeStyle = 'rgba(34,26,18,0.68)'; ctx.lineWidth = 2.0*SF;
+  for (let i = 0; i < 48; i++) {
+    const a = (i / 48) * Math.PI * 2 + t * 0.04;
+    ctx.beginPath(); ctx.moveTo(sx + Math.cos(a)*54*SF, sy + Math.sin(a)*54*SF); ctx.lineTo(sx + Math.cos(a)*W*0.7, sy + Math.sin(a)*W*0.7); ctx.stroke();
+  }
+  ctx.fillStyle = '#ebdcb9'; ctx.beginPath(); ctx.arc(sx, sy, 52*SF, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#211912'; ctx.lineWidth = 4*SF; ctx.stroke();
+  // Carved woodcut mountain layers with diagonal hatch
+  for (let lay = 0; lay < 3; lay++) {
+    const yb = H*(0.52 + lay*0.12);
+    ctx.fillStyle = lay === 2 ? '#231b13' : (lay === 1 ? '#4d3d2e' : '#856e54');
+    ctx.beginPath(); ctx.moveTo(0, H);
+    for (let x = 0; x <= W; x += 28*SF) ctx.lineTo(x, yb - Math.abs(Math.sin(x*0.004 + lay*1.4))*110*SF);
+    ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#ebdcb9'; ctx.lineWidth = 1.6*SF;
+    for (let hx = 0; hx < W; hx += 18*SF) { ctx.beginPath(); ctx.moveTo(hx, yb - 40*SF); ctx.lineTo(hx - 24*SF, yb + 70*SF); ctx.stroke(); }
+  }
+  ctx.strokeStyle = '#211912'; ctx.lineWidth = 8*SF; ctx.strokeRect(20*SF, 20*SF, W-40*SF, H-40*SF);
+  ctx.fillStyle = paperPattern; ctx.fillRect(0, 0, W, H);
+  drawBadge('INK & WOODCUT PRINT', 'Carved engraving rays, cross-hatching & parchment', 'rgba(35,27,19,0.92)', '#d9a05b', '#f8efe0');
+}
+
+function renderRiso(t, p) {
+  ctx.fillStyle = '#f6efe4'; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.globalCompositeOperation = 'multiply';
+  // 3-ink misregistered risograph layers (coral, teal, indigo)
+  ctx.fillStyle = '#ff5c6c';
+  ctx.beginPath(); ctx.arc(W*0.38 + Math.sin(t*1.2)*12*SF, H*0.44, 155*SF, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#00a896';
+  ctx.beginPath(); ctx.arc(W*0.58 - Math.sin(t*1.2)*12*SF, H*0.52, 145*SF, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#2b3a67';
+  ctx.fillRect(W*0.20, H*0.64, W*0.60*Math.min(1, p*1.8), 68*SF);
+  ctx.restore();
+  ctx.fillStyle = paperPattern; ctx.fillRect(0, 0, W, H);
+  drawBadge('RISOGRAPH OVERPRINT', 'Multiply 3-ink plates & organic misregistration', 'rgba(43,58,103,0.92)', '#ff5c6c', '#fffaf0');
+}
+
+function renderUkiyoe(t, p) {
+  ctx.fillStyle = '#efe2c4'; ctx.fillRect(0, 0, W, H);
+  // Stylized distant snow-capped volcanic peak
+  ctx.fillStyle = '#294866';
+  ctx.beginPath(); ctx.moveTo(W*0.42, H*0.72); ctx.quadraticCurveTo(W*0.64, H*0.44, W*0.70, H*0.32);
+  ctx.quadraticCurveTo(W*0.76, H*0.44, W*0.96, H*0.72); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#f8f2e4';
+  ctx.beginPath(); ctx.moveTo(W*0.62, H*0.46); ctx.lineTo(W*0.70, H*0.32); ctx.lineTo(W*0.78, H*0.46); ctx.lineTo(W*0.74, H*0.44); ctx.lineTo(W*0.70, H*0.48); ctx.lineTo(W*0.66, H*0.44); ctx.closePath(); ctx.fill();
+  // Great curling woodblock ocean wave layers
+  const sh = Math.sin(t * 1.4) * 16 * SF;
+  for (let i = 0; i < 3; i++) {
+    ctx.fillStyle = ['#102e4a','#1b4e75','#357399'][i];
+    ctx.beginPath(); ctx.moveTo(-20*SF, H);
+    ctx.bezierCurveTo(W*0.10, H*(0.30 + i*0.09) + sh, W*0.42, H*(0.16 + i*0.10) - sh, W*(0.52 - i*0.04), H*(0.40 + i*0.08));
+    ctx.bezierCurveTo(W*0.36, H*(0.34 + i*0.08), W*0.32, H*(0.62 + i*0.06), W*0.95, H*(0.68 + i*0.08));
+    ctx.lineTo(W + 20*SF, H); ctx.closePath(); ctx.fill();
+  }
+  // White carved foam crest claws
+  ctx.fillStyle = '#fbf4e4';
+  for (let k = 0; k < 7; k++) {
+    ctx.beginPath(); ctx.arc(W*0.46 + k*12*SF, H*0.37 + Math.sin(k + t*2)*8*SF, (14 - k)*SF, 0, Math.PI*2); ctx.fill();
+  }
+  // Vermilion studio seal stamp
+  ctx.fillStyle = '#b9382c'; ctx.fillRect(W - 88*SF, 42*SF, 44*SF, 44*SF);
+  ctx.fillStyle = '#efe2c4'; ctx.font = `700 ${Math.round(16*SF)}px "DejaVu Serif", serif`; ctx.fillText('ET', W - 78*SF, 71*SF);
+  ctx.fillStyle = paperPattern; ctx.fillRect(0, 0, W, H);
+  drawBadge('WOODBLOCK WAVE', 'Layered Prussian-blue crest & carved foam lines', 'rgba(16,46,74,0.92)', '#f2b880', '#fbf4e4');
+}
+
+function renderStainedGlass(t, p) {
+  ctx.fillStyle = '#0b0a12'; ctx.fillRect(0, 0, W, H);
+  const cx = W*0.5, cy = H*0.44, R = Math.min(W, H)*0.36;
+  const cols = ['#e63946','#f4a261','#2a9d8f','#457b9d','#9b5de5','#ffd166'];
+  // Volumetric colored rays streaming forward
+  cols.forEach((col, i) => {
+    const a = (i / cols.length) * Math.PI * 2 + t * 0.12;
+    ctx.save(); ctx.globalAlpha = 0.16; ctx.fillStyle = col;
+    ctx.beginPath(); ctx.moveTo(cx + Math.cos(a)*R*0.6, cy + Math.sin(a)*R*0.6);
+    ctx.lineTo(cx + Math.cos(a)*W, H*1.1); ctx.lineTo(cx + Math.cos(a+0.4)*W, H*1.1); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  });
+  // Rose window leaded glass petals
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2 + t * 0.08;
+    ctx.fillStyle = cols[i % cols.length]; ctx.strokeStyle = '#0a090e'; ctx.lineWidth = 6 * SF;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, a, a + Math.PI / 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+  ctx.fillStyle = '#ffd166'; ctx.strokeStyle = '#0a090e'; ctx.lineWidth = 8 * SF;
+  ctx.beginPath(); ctx.arc(cx, cy, R * 0.28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#0a090e'; ctx.lineWidth = 10 * SF; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+  drawBadge('STAINED GLASS ROSE', 'Leaded cathedral window & volumetric light shafts', 'rgba(11,10,18,0.88)', '#ffd166', '#fffaf0');
+}
+
+function renderBlueprint(t, p) {
+  ctx.fillStyle = '#0b3254'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(155,220,255,0.16)'; ctx.lineWidth = 1*SF;
+  for (let x = 0; x < W; x += 36*SF) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 36*SF) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+  // Central IC chip + PCB routing traces + animated glowing pulses
+  const cx = W*0.5, cy = H*0.48;
+  ctx.strokeStyle = '#7cd6ff'; ctx.lineWidth = 4 * SF;
+  ctx.strokeRect(cx - 88*SF, cy - 88*SF, 176*SF, 176*SF);
+  ctx.fillStyle = 'rgba(14,76,120,0.85)'; ctx.fillRect(cx - 84*SF, cy - 84*SF, 168*SF, 168*SF);
+  ctx.font = `700 ${Math.round(18*SF)}px "DejaVu Sans Mono", monospace`; ctx.fillStyle = '#eaf8ff'; ctx.fillText('ET-CORE', cx - 38*SF, cy + 6*SF);
+  for (let i = -3; i <= 3; i++) {
+    const oy = cy + i * 22 * SF;
+    const txL = W * 0.10, txR = W * 0.90;
+    ctx.strokeStyle = 'rgba(124,214,255,0.55)'; ctx.lineWidth = 3*SF;
+    ctx.beginPath(); ctx.moveTo(cx - 88*SF, oy); ctx.lineTo(txL, oy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + 88*SF, oy); ctx.lineTo(txR, oy); ctx.stroke();
+    // Glowing animated signal pulse packets!
+    const u = ((t * 0.8 + i * 0.17 + 10) % 1.0);
+    ctx.fillStyle = '#ffd166';
+    ctx.beginPath(); ctx.arc(cx - 88*SF - u*(cx - 88*SF - txL), oy, 6*SF, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + 88*SF + u*(txR - cx - 88*SF), oy, 6*SF, 0, Math.PI*2); ctx.fill();
+  }
+  drawBadge('BLUEPRINT & PCB TRACE', 'Precision schematic & animated signal pulses', 'rgba(8,34,58,0.92)', '#7cd6ff', '#eaf8ff');
+}
+
+function renderPixelRPG(t, p) {
+  const px = 5 * SF, vw = Math.floor(W / px), vh = Math.floor(H / px);
+  const off = document.createElement('canvas'); off.width = vw; off.height = vh;
+  const g = off.getContext('2d');
+  // Starry twilight gradient bands
+  g.fillStyle = '#0f1733'; g.fillRect(0, 0, vw, vh);
+  g.fillStyle = '#18254d'; g.fillRect(0, Math.floor(vh*0.18), vw, Math.floor(vh*0.22));
+  g.fillStyle = '#243663'; g.fillRect(0, Math.floor(vh*0.36), vw, Math.floor(vh*0.24));
+  // Crescent moon
+  g.fillStyle = '#fef3c7'; g.fillRect(vw - 38, 12, 12, 12); g.fillRect(vw - 36, 10, 8, 16); g.fillRect(vw - 40, 14, 16, 8);
+  g.fillStyle = '#0f1733'; g.fillRect(vw - 33, 12, 9, 10); g.fillRect(vw - 31, 10, 6, 12);
+  // Twinkling stars
+  for (let i = 0; i < 42; i++) {
+    const sx = (i * 23 + 7) % vw, sy = (i * 13 + 3) % Math.floor(vh * 0.42);
+    g.fillStyle = (i + Math.floor(t * 3.5)) % 6 === 0 ? '#ffd166' : (i % 3 === 0 ? '#cbd5e1' : '#e2e8f0');
+    g.fillRect(sx, sy, 1, 1);
+  }
+  // Distant mountain silhouette
+  const hor = Math.floor(vh * 0.56);
+  g.fillStyle = '#192942';
+  for (let x = 0; x < vw; x++) {
+    const mh = Math.floor(8 + Math.sin(x * 0.065) * 6 + Math.cos(x * 0.14) * 3);
+    g.fillRect(x, hor - mh, 1, mh + 6);
+  }
+  // Grass plateau, cobbled walking lane, & wooden fence
+  g.fillStyle = '#1a3833'; g.fillRect(0, hor, vw, vh - hor);
+  const laneY = hor + 13;
+  g.fillStyle = '#3c424f'; g.fillRect(0, laneY, vw, 10);
+  for (let x = 0; x < vw; x += 6) {
+    g.fillStyle = (x / 6) % 2 === 0 ? '#505869' : '#464d5c';
+    g.fillRect(x + 1, laneY + 1, 4, 3);
+    g.fillRect(x + 3, laneY + 5, 4, 3);
+  }
+  // Pine trees function
+  function drawPine(tx, ty, sc) {
+    g.fillStyle = '#3d2a1f'; g.fillRect(tx, ty - 4*sc, 2*sc, 5*sc);
+    const cols = ['#14453a', '#1d5c4c', '#26735d'];
+    for (let k = 0; k < 3; k++) {
+      g.fillStyle = cols[k];
+      const w = (10 - k * 2) * sc, y = ty - (6 + k * 4) * sc;
+      g.fillRect(tx - Math.floor(w/2) + sc, y, w, 4 * sc);
+      g.fillRect(tx - Math.floor(w/2) + 2*sc, y - 2*sc, Math.max(2, w - 2*sc), 2 * sc);
+    }
+  }
+  drawPine(12, hor + 10, 1); drawPine(24, hor + 9, 1);
+  drawPine(82, hor + 8, 1); drawPine(94, hor + 10, 1);
+  drawPine(162, hor + 9, 1); drawPine(176, hor + 10, 1);
+
+  // Cozy village inn helper (pitched tiled roof, chimney smoke, timber trim, glowing windows)
+  function drawInn(ix, iy, iw, ih, roofCol) {
+    // Ground contact shadow
+    g.fillStyle = 'rgba(8,16,20,0.45)'; g.fillRect(ix - 2, iy - 1, iw + 4, 3);
+    // Stone foundation + timber wall
+    g.fillStyle = '#47434a'; g.fillRect(ix, iy - 5, iw, 5);
+    g.fillStyle = '#73533d'; g.fillRect(ix, iy - ih, iw, ih - 5);
+    // Vertical timber posts
+    g.fillStyle = '#422d21';
+    g.fillRect(ix, iy - ih, 2, ih); g.fillRect(ix + iw - 2, iy - ih, 2, ih); g.fillRect(ix, iy - ih + 10, iw, 2);
+    // Door
+    const dx = ix + Math.floor(iw / 2) - 4;
+    g.fillStyle = '#362217'; g.fillRect(dx, iy - 12, 8, 12);
+    g.fillStyle = '#ffd166'; g.fillRect(dx + 6, iy - 6, 1, 1);
+    // Glowing mullioned windows
+    g.fillStyle = '#ffe082';
+    g.fillRect(ix + 5, iy - ih + 13, 6, 6); g.fillRect(ix + iw - 11, iy - ih + 13, 6, 6);
+    g.fillRect(ix + Math.floor(iw/2) - 3, iy - ih + 3, 6, 5);
+    g.fillStyle = '#b45309';
+    g.fillRect(ix + 8, iy - ih + 13, 1, 6); g.fillRect(ix + iw - 8, iy - ih + 13, 1, 6);
+    // Chimney + drifting smoke puffs
+    g.fillStyle = '#57535e'; g.fillRect(ix + iw - 10, iy - ih - 15, 5, 9);
+    for (let s = 0; s < 3; s++) {
+      const lift = Math.floor(((t * 4 + s * 4) % 12));
+      g.fillStyle = lift > 8 ? '#64748b' : '#94a3b8';
+      g.fillRect(ix + iw - 9 + Math.floor(Math.sin(t*2 + s)*2) + Math.floor(lift*0.3), iy - ih - 17 - lift, 3, 2);
+    }
+    // Pitched stepped tiled roof
+    for (let r = 0; r < 10; r++) {
+      g.fillStyle = r % 2 === 0 ? roofCol : '#752b26';
+      g.fillRect(ix - 5 + r, iy - ih - r, iw + 10 - r * 2, 2);
+    }
+    g.fillStyle = '#b84a3c'; g.fillRect(ix + 3, iy - ih - 10, iw - 6, 1);
+  }
+  drawInn(34, hor + 10, 38, 25, '#9c3d32');
+  drawInn(112, hor + 10, 34, 22, '#2d5a7b');
+
+  // Warm street lantern between inn & bridge
+  const lx = 90, ly = laneY + 1;
+  g.fillStyle = '#1e293b'; g.fillRect(lx, ly - 15, 2, 15); g.fillRect(lx - 1, ly - 16, 6, 2);
+  g.fillStyle = '#ffd166'; g.fillRect(lx + 3, ly - 14, 3, 4);
+  g.fillStyle = 'rgba(255,209,102,0.20)'; g.fillRect(lx - 1, ly - 17, 10, 10);
+
+  // Shimmering foreground river with moon reflection band
+  const rivY = laneY + 12;
+  g.fillStyle = '#14496e'; g.fillRect(0, rivY, vw, vh - rivY);
+  g.fillStyle = '#1d628c'; g.fillRect(0, rivY + 2, vw, 6);
+  for (let i = 0; i < 22; i++) {
+    g.fillStyle = i % 3 === 0 ? '#bae6fd' : '#7dd3fc';
+    g.fillRect((i * 15 + Math.floor(t * 7)) % vw, rivY + 3 + (i % 4) * 3, 5 + (i % 3) * 2, 1);
+  }
+  // Moon reflection streak
+  for (let r = 0; r < 6; r++) {
+    g.fillStyle = 'rgba(254,243,199,0.52)';
+    g.fillRect(vw - 36 + Math.floor(Math.sin(t*3 + r)*2), rivY + 2 + r * 3, 10 - r, 1);
+  }
+
+  // Articulated pixel-art hero adventurer walking along cobbled lane (zero occlusion!)
+  const hx = Math.floor(10 + p * (vw - 26));
+  const step = Math.floor(t * 7) % 2;
+  const hy = laneY + 6;
+  // Contact shadow
+  g.fillStyle = 'rgba(8,10,16,0.48)'; g.fillRect(hx - 1, hy + 1, 9, 2);
+  // Boots / animated stride legs
+  g.fillStyle = '#3b2820';
+  g.fillRect(hx + (step ? 0 : 1), hy - 3, 2, 4);
+  g.fillRect(hx + (step ? 5 : 4), hy - 3 - step, 2, 4);
+  // Cloak / tunic + belt + swinging arm
+  g.fillStyle = '#2563eb'; g.fillRect(hx + 1, hy - 9, 5, 6);
+  g.fillStyle = '#f59e0b'; g.fillRect(hx + 1, hy - 5, 5, 1);
+  g.fillStyle = '#e8ba93'; g.fillRect(hx + (step ? 6 : -1), hy - 8, 2, 4);
+  // Fluttering crimson scarf
+  g.fillStyle = '#dc2626'; g.fillRect(hx + 1, hy - 10, 5, 2); g.fillRect(hx - 2 - step, hy - 9, 3, 2);
+  // Head, hair & eye
+  g.fillStyle = '#f2c9a5'; g.fillRect(hx + 1, hy - 15, 5, 5);
+  g.fillStyle = '#1e293b'; g.fillRect(hx + 4, hy - 13, 1, 1);
+  g.fillStyle = '#5c3420'; g.fillRect(hx, hy - 17, 7, 3); g.fillRect(hx, hy - 15, 2, 3);
+
+  // Fireflies drifting over grass
+  for (let i = 0; i < 9; i++) {
+    g.fillStyle = (i + Math.floor(t * 5)) % 2 === 0 ? '#fef08a' : '#fde047';
+    g.fillRect(Math.floor((i * 25 + Math.sin(t * 1.8 + i) * 9) % vw), Math.floor(hor + 2 + Math.cos(t * 2.1 + i) * 6), 1, 1);
+  }
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(off, 0, 0, W, H);
+  ctx.imageSmoothingEnabled = true;
+  drawBadge('PIXEL RPG VILLAGE', 'Lantern village, chimney smoke & walking hero sprite', 'rgba(12,18,38,0.92)', '#ffd166', '#f8fafc');
+}
+
+function renderChartRace(t, p) {
+  ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, H);
+  ctx.font = `700 ${Math.round(36*SF)}px "DejaVu Serif", serif`; ctx.fillStyle = '#f8fafc';
+  ctx.fillText('Illustrative Ranking Race (Demo)', 48*SF, 94*SF);
+  const year = 2016 + Math.floor(p * 10);
+  ctx.font = `700 ${Math.round(68*SF)}px "DejaVu Sans Mono", monospace`; ctx.fillStyle = 'rgba(242,165,65,0.28)';
+  ctx.fillText(String(year), W - 240*SF, H - 84*SF);
+  const series = [
+    ['ALPHA', '#38bdf8', 32 + p * 66],
+    ['BETA',  '#f2a541', 48 + p * 38],
+    ['GAMMA', '#34d399', 26 + p * 74],
+    ['DELTA', '#f472b6', 58 + p * 18],
+  ].sort((a, b) => b[2] - a[2]);
+  series.forEach(([nm, col, val], rank) => {
+    const by = (140 + rank * 68) * SF;
+    ctx.font = `700 ${Math.round(18*SF)}px "DejaVu Sans Mono", monospace`; ctx.fillStyle = '#e2e8f0';
+    ctx.fillText(nm, 48*SF, by + 28*SF);
+    ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(148*SF, by, (W - 290*SF) * (val / 105), 42*SF, 8*SF); ctx.fill();
+    ctx.fillStyle = '#f8fafc'; ctx.fillText(val.toFixed(1), 160*SF + (W - 290*SF)*(val/105), by + 28*SF);
+  });
+  drawBadge('STAT CHART RACE', 'Animated ranking transition & live counter (illustrative)', 'rgba(15,23,42,0.92)', '#34d399', '#f8fafc');
+}
+
+// Keep existing Batch 1 styles working identically inside studio2d_pack.html too
+function renderImpasto(t, p) {
+  ctx.fillStyle = '#14213d'; ctx.fillRect(0, 0, W, H);
+  const horizon = H * 0.62;
+  let ss = 55; const r = () => { ss = (ss * 16807) % 2147483647; return (ss - 1) / 2147483646; };
+  for (let i = 0; i < 1800; i++) {
+    const x = r()*W, y = r()*H, len = (18 + r()*28)*SF, w = (4 + r()*6)*SF, ph = r()*6.28;
+    const isSky = y < horizon, nx = x/W, ny = y/H;
+    const ang = isSky ? Math.sin(nx*5.2 + t*0.25)*0.8 + Math.cos(ny*6.0)*0.5 : Math.sin(ny*20 + t*1.4)*0.12;
+    let col = isSky ? (Math.hypot(nx-0.72,ny-0.28)<0.11 ? '#ffe89c' : Math.hypot(nx-0.72,ny-0.28)<0.26 ? (ph>3?'#f4b942':'#4a709c') : (ny<0.25?(ph>3.2?'#1f365c':'#2f507a'):(ph>3?'#3b648c':'#d98a5f'))) : (Math.abs(nx-0.72)<0.10+(ny-0.62)*0.22 ? (ph>2.5?'#f4c056':'#3a5c85') : (ph>3?'#132a47':'#224163'));
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.fillStyle = col; ctx.fillRect(-len/2, -w/2, len, w); ctx.restore();
+  }
+  ctx.fillStyle = paperPattern; ctx.fillRect(0, 0, W, H);
+  drawBadge('IMPASTO OIL PAINTING', 'Palette-knife strokes & twilight harbor reflection', 'rgba(14,20,34,0.84)', '#f4b942', '#fff7e8');
+}
+
+window.renderFrame = function(t, p, i) {
+  if (STYLE === 'watercolor_botanical') renderWatercolor(t, p);
+  else if (STYLE === 'manga_action') renderManga(t, p);
+  else if (STYLE === 'stickman_narrative') renderStickman(t, p);
+  else if (STYLE === 'whiteboard_scribe') renderWhiteboard(t, p);
+  else if (STYLE === 'horror_corridor') renderHorror(t, p);
+  else if (STYLE === 'ink_woodcut_doc') renderWoodcut(t, p);
+  else if (STYLE === 'risograph_editorial') renderRiso(t, p);
+  else if (STYLE === 'ukiyoe_wave') renderUkiyoe(t, p);
+  else if (STYLE === 'stained_glass') renderStainedGlass(t, p);
+  else if (STYLE === 'blueprint_circuit') renderBlueprint(t, p);
+  else if (STYLE === 'pixel_rpg_town') renderPixelRPG(t, p);
+  else if (STYLE === 'stat_chart_race') renderChartRace(t, p);
+  else renderImpasto(t, p);
+  return true;
+};
+
+window.renderFrame(0.0, 0.0, 0);
+window.__STAGE_READY__ = true;
+</script>
+</body>
+</html>
