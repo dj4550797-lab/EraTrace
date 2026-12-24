@@ -1,0 +1,111 @@
+{
+  "category": "realistic_3d",
+  "count": 3,
+  "presets": [
+    {
+      "id": "r3d_architectural_day",
+      "name": "Architectural Daylight",
+      "category": "realistic_3d",
+      "category_label": "Realistic 3D Animation",
+      "engine": "proj3d",
+      "motif": "monolith_plaza",
+      "is_hero": true,
+      "status": "render_verified",
+      "description": "Procedural shaded 3D plaza with directional sunlight, ground shadows, and atmospheric haze.",
+      "palette": {
+        "sky_top": "#2b5876",
+        "sky_bottom": "#b8d0e8",
+        "ground": "#7c858f",
+        "midground": "#53606e",
+        "accent": "#f5a65b",
+        "secondary": "#3a86ff",
+        "ink": "#1c2430",
+        "text": "#ffffff",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 0.6,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.38,
+        "default_camera": "Crane",
+        "default_transition": "crossfade",
+        "character_style": "cartoon"
+      }
+    },
+    {
+      "id": "r3d_studio_obsidian",
+      "name": "Studio Obsidian",
+      "category": "realistic_3d",
+      "category_label": "Realistic 3D Animation",
+      "engine": "proj3d",
+      "motif": "studio_pedestal",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Clean dark product-film 3D stage with rim-lit monolithic geometry and crisp reflections.",
+      "palette": {
+        "sky_top": "#0d1117",
+        "sky_bottom": "#1f2937",
+        "ground": "#111827",
+        "midground": "#27303f",
+        "accent": "#38bdf8",
+        "secondary": "#f59e0b",
+        "ink": "#090c10",
+        "text": "#f8fafc",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 0.4,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.32,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "RisingSpiral",
+        "default_transition": "crossfade",
+        "character_style": "cartoon"
+      }
+    },
+    {
+      "id": "r3d_golden_coast",
+      "name": "Golden Coast",
+      "category": "realistic_3d",
+      "category_label": "Realistic 3D Animation",
+      "engine": "proj3d",
+      "motif": "coastal_cliff",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Sunset-lit procedural 3D coastal environment with warm specular planes and calm fog.",
+      "palette": {
+        "sky_top": "#f79d65",
+        "sky_bottom": "#f9e2b8",
+        "ground": "#3d5a80",
+        "midground": "#98c1d9",
+        "accent": "#ee6c4d",
+        "secondary": "#ffd166",
+        "ink": "#25303f",
+        "text": "#fffaf0",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 0.5,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.45,
+        "default_camera": "DollyOut",
+        "default_transition": "crossfade",
+        "character_style": "cartoon"
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "category": "hybrid_original",
+  "count": 3,
+  "presets": [
+    {
+      "id": "hyb_2d_in_3d_town",
+      "name": "2D Cast in 3D Town",
+      "category": "hybrid_original",
+      "category_label": "Original Hybrid Styles",
+      "engine": "proj3d",
+      "motif": "painted_town",
+      "is_hero": true,
+      "status": "render_verified",
+      "description": "Expressive flat 2D outlined character cards gliding inside a sunlit procedural 3D town.",
+      "palette": {
+        "sky_top": "#3b91d9",
+        "sky_bottom": "#d6eeff",
+        "ground": "#6da856",
+        "midground": "#e0ab92",
+        "accent": "#f4b942",
+        "secondary": "#e85d3f",
+        "ink": "#141822",
+        "text": "#ffffff",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 2.2,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.3,
+        "default_camera": "Follow",
+        "default_transition": "crossfade",
+        "character_style": "cartoon"
+      }
+    },
+    {
+      "id": "hyb_ink_and_telemetry",
+      "name": "Ink & Telemetry",
+      "category": "hybrid_original",
+      "category_label": "Original Hybrid Styles",
+      "engine": "cairo",
+      "motif": "orbital_lab",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Aged archival paper meets crisp vector telemetry overlays and animated paths.",
+      "palette": {
+        "sky_top": "#f3ead8",
+        "sky_bottom": "#e3d6be",
+        "ground": "#2c353d",
+        "midground": "#b5a68a",
+        "accent": "#c84b31",
+        "secondary": "#2b6777",
+        "ink": "#1e1b18",
+        "text": "#1e1b18",
+        "caption_bg": "#f6efe2"
+      },
+      "style_params": {
+        "outline_width": 2.2,
+        "paper_shadow": false,
+        "grain": 0.11,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "DollyIn",
+        "default_transition": "crossfade",
+        "character_style": "ink"
+      }
+    },
+    {
+      "id": "hyb_paper_and_orbit",
+      "name": "Paper & Orbit",
+      "category": "hybrid_original",
+      "category_label": "Original Hybrid Styles",
+      "engine": "cairo",
+      "motif": "paper_valley",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Tactile shadowbox paper terrain crowned with glowing scientific orbital diagrams.",
+      "palette": {
+        "sky_top": "#132238",
+        "sky_bottom": "#2d4c73",
+        "ground": "#20334a",
+        "midground": "#3a5a78",
+        "accent": "#f4b942",
+        "secondary": "#5ce1c6",
+        "ink": "#0b1422",
+        "text": "#ffffff",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 0.0,
+        "paper_shadow": true,
+        "grain": 0.1,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "DollyIn",
+        "default_transition": "crossfade",
+        "character_style": "papercut"
+      }
+    }
+  ]
+}

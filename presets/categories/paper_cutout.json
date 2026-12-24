@@ -1,0 +1,111 @@
+{
+  "category": "paper_cutout",
+  "count": 3,
+  "presets": [
+    {
+      "id": "paper_warm_craft",
+      "name": "Warm Craft Layers",
+      "category": "paper_cutout",
+      "category_label": "Paper Cutout Animation",
+      "engine": "cairo",
+      "motif": "paper_valley",
+      "is_hero": true,
+      "status": "render_verified",
+      "description": "Multi-layered torn-paper diorama with soft drop shadows and tactile craft grain.",
+      "palette": {
+        "sky_top": "#f7d7a8",
+        "sky_bottom": "#fae8cc",
+        "ground": "#76985f",
+        "midground": "#c97b52",
+        "accent": "#e85d3f",
+        "secondary": "#2f7d8a",
+        "ink": "#2a201b",
+        "text": "#fffaf0",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 0.0,
+        "paper_shadow": true,
+        "grain": 0.12,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "DollyIn",
+        "default_transition": "paper_tear",
+        "character_style": "papercut"
+      }
+    },
+    {
+      "id": "paper_night_lantern",
+      "name": "Lantern Paper Night",
+      "category": "paper_cutout",
+      "category_label": "Paper Cutout Animation",
+      "engine": "cairo",
+      "motif": "paper_valley",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Shadowbox paper cutout bathed in indigo sky and glowing warm lantern accents.",
+      "palette": {
+        "sky_top": "#162238",
+        "sky_bottom": "#2d4066",
+        "ground": "#1d2d3b",
+        "midground": "#3a4d66",
+        "accent": "#ffbe55",
+        "secondary": "#ff6f59",
+        "ink": "#0f1624",
+        "text": "#fff6e5",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 0.0,
+        "paper_shadow": true,
+        "grain": 0.11,
+        "vignette": 0.3,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "DollyIn",
+        "default_transition": "paper_tear",
+        "character_style": "papercut"
+      }
+    },
+    {
+      "id": "paper_folk_pastel",
+      "name": "Folk Pastel Cutout",
+      "category": "paper_cutout",
+      "category_label": "Paper Cutout Animation",
+      "engine": "cairo",
+      "motif": "paper_valley",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Soft matte pastel paper layers crafted for gentle fables and family storytelling.",
+      "palette": {
+        "sky_top": "#f2c6c2",
+        "sky_bottom": "#f9ebe8",
+        "ground": "#8cb89b",
+        "midground": "#e39c7b",
+        "accent": "#3a5f7d",
+        "secondary": "#f4d35e",
+        "ink": "#2b2525",
+        "text": "#ffffff",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 0.0,
+        "paper_shadow": true,
+        "grain": 0.1,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "DollyIn",
+        "default_transition": "paper_tear",
+        "character_style": "papercut"
+      }
+    }
+  ]
+}

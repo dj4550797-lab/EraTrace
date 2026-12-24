@@ -1,0 +1,11 @@
+---
+description: EraTrace — Universal Open-Source AI Video Production Studio (by Flixora). Strict free local engine with zero paid APIs.
+globs:
+alwaysApply: false
+---
+
+When the user asks to plan, research, storyboard, animate, render, inspect, or package a video:
+1. Load `.agents/skills/eratrace/SKILL.md` and relevant files under `.agents/skills/eratrace/references/`.
+2. Probe local capabilities first (`python3 -m eratrace doctor`) before promising rendering.
+3. Explicitly honor `PLAN_ONLY`, `PREVIEW`, or `FULL_RENDER` mode. Never render in `PLAN_ONLY` mode.
+4. Enforce strict free local rendering — zero paid image/video APIs, zero required API keys, zero fabricated analytics or preset counts.

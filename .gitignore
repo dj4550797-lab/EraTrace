@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+
+# EraTrace workspace / temp renders
+.eratrace_cache/
+.eratrace_tmp/
+renders/
+tmp/
+*.tmp
+*.partial
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Never commit secrets or private research dumps
+.env
+*.pem
+*.key
+private_research/

@@ -1,0 +1,111 @@
+{
+  "category": "motion_graphics",
+  "count": 3,
+  "presets": [
+    {
+      "id": "mg_swiss_kinetic",
+      "name": "Swiss Kinetic",
+      "category": "motion_graphics",
+      "category_label": "Motion Graphics",
+      "engine": "cairo",
+      "motif": "kinetic_grid",
+      "is_hero": true,
+      "status": "render_verified",
+      "description": "Bold modernist grid, crisp geometric shapes, and purposeful kinetic typography.",
+      "palette": {
+        "sky_top": "#f4f3ef",
+        "sky_bottom": "#e8e5dd",
+        "ground": "#17181c",
+        "midground": "#d6d1c4",
+        "accent": "#e63946",
+        "secondary": "#1d3557",
+        "ink": "#111214",
+        "text": "#111214",
+        "caption_bg": "#ffffff"
+      },
+      "style_params": {
+        "outline_width": 0.0,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "SnapZoom",
+        "default_transition": "wipe",
+        "character_style": "cartoon"
+      }
+    },
+    {
+      "id": "mg_editorial_amber",
+      "name": "Editorial Amber",
+      "category": "motion_graphics",
+      "category_label": "Motion Graphics",
+      "engine": "cairo",
+      "motif": "kinetic_grid",
+      "is_hero": false,
+      "status": "executable",
+      "description": "High-contrast editorial documentary graphics with amber rules and clean bars.",
+      "palette": {
+        "sky_top": "#14161a",
+        "sky_bottom": "#20242b",
+        "ground": "#0f1114",
+        "midground": "#2a303a",
+        "accent": "#f4a261",
+        "secondary": "#e9c46a",
+        "ink": "#0b0c0e",
+        "text": "#f8f9fa",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 0.0,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "PushIn",
+        "default_transition": "crossfade",
+        "character_style": "cartoon"
+      }
+    },
+    {
+      "id": "mg_midnight_signal",
+      "name": "Midnight Signal",
+      "category": "motion_graphics",
+      "category_label": "Motion Graphics",
+      "engine": "cairo",
+      "motif": "kinetic_grid",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Energetic tech explainer motion graphics with sleek geometric transitions.",
+      "palette": {
+        "sky_top": "#0d1021",
+        "sky_bottom": "#18203f",
+        "ground": "#090c18",
+        "midground": "#242f59",
+        "accent": "#4cc9f0",
+        "secondary": "#f72585",
+        "ink": "#070912",
+        "text": "#f4f7ff",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 0.0,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "WhipPan",
+        "default_transition": "crossfade",
+        "character_style": "cartoon"
+      }
+    }
+  ]
+}

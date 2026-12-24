@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EraTrace Visual Preset",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "category",
+    "category_label",
+    "engine",
+    "motif",
+    "palette",
+    "status",
+    "description"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "name": { "type": "string", "minLength": 2 },
+    "category": { "type": "string", "minLength": 2 },
+    "category_label": { "type": "string", "minLength": 2 },
+    "engine": { "type": "string", "enum": ["cairo", "pixel", "proj3d"] },
+    "motif": { "type": "string" },
+    "is_hero": { "type": "boolean" },
+    "status": { "type": "string", "enum": ["executable", "render_verified", "roadmap"] },
+    "description": { "type": "string" },
+    "palette": {
+      "type": "object",
+      "required": ["sky_top", "sky_bottom", "ground", "accent", "ink", "text"],
+      "properties": {
+        "sky_top": { "type": "string" },
+        "sky_bottom": { "type": "string" },
+        "ground": { "type": "string" },
+        "midground": { "type": "string" },
+        "accent": { "type": "string" },
+        "secondary": { "type": "string" },
+        "ink": { "type": "string" },
+        "text": { "type": "string" },
+        "caption_bg": { "type": "string" }
+      }
+    },
+    "style_params": {
+      "type": "object",
+      "properties": {
+        "outline_width": { "type": "number", "minimum": 0 },
+        "paper_shadow": { "type": "boolean" },
+        "grain": { "type": "number", "minimum": 0, "maximum": 1 },
+        "vignette": { "type": "number", "minimum": 0, "maximum": 1 },
+        "scanlines": { "type": "boolean" },
+        "step_fps": { "type": "integer", "minimum": 0, "maximum": 60 },
+        "pixel_size": { "type": "integer", "minimum": 2, "maximum": 32 },
+        "fog_strength": { "type": "number", "minimum": 0, "maximum": 1 },
+        "default_camera": { "type": "string" },
+        "default_transition": { "type": "string" },
+        "character_style": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "category": "stop_motion",
+  "count": 3,
+  "presets": [
+    {
+      "id": "sm_clay_hearth",
+      "name": "Clay Hearth",
+      "category": "stop_motion",
+      "category_label": "Stop Motion",
+      "engine": "cairo",
+      "motif": "paper_valley",
+      "is_hero": true,
+      "status": "render_verified",
+      "description": "Stepped 12fps clay-and-craft stop motion aesthetic with soft shadows and tactile grain.",
+      "palette": {
+        "sky_top": "#f2d2b6",
+        "sky_bottom": "#e6b89c",
+        "ground": "#6f4e37",
+        "midground": "#9c6f4f",
+        "accent": "#d95d39",
+        "secondary": "#e9c46a",
+        "ink": "#2b1d14",
+        "text": "#fff6ed",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 0.5,
+        "paper_shadow": true,
+        "grain": 0.16,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 12,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "TwoShot",
+        "default_transition": "crossfade",
+        "character_style": "papercut"
+      }
+    },
+    {
+      "id": "sm_cardboard_stage",
+      "name": "Cardboard Theater",
+      "category": "stop_motion",
+      "category_label": "Stop Motion",
+      "engine": "cairo",
+      "motif": "paper_valley",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Corrugated kraft-cardboard puppet theater shot on twos with warm stage light.",
+      "palette": {
+        "sky_top": "#d9c3a3",
+        "sky_bottom": "#c4aa84",
+        "ground": "#8c6d46",
+        "midground": "#ad8c62",
+        "accent": "#c84b31",
+        "secondary": "#2b6777",
+        "ink": "#2e2217",
+        "text": "#fff7e8",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 0.8,
+        "paper_shadow": true,
+        "grain": 0.2,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 12,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "DollyIn",
+        "default_transition": "crossfade",
+        "character_style": "papercut"
+      }
+    },
+    {
+      "id": "sm_felt_forest",
+      "name": "Felt Forest",
+      "category": "stop_motion",
+      "category_label": "Stop Motion",
+      "engine": "cairo",
+      "motif": "meadow_story",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Cozy wool-felt diorama look with gentle stepped motion and muted woodland colors.",
+      "palette": {
+        "sky_top": "#4a6b5d",
+        "sky_bottom": "#9ab5a3",
+        "ground": "#324a3e",
+        "midground": "#5d8270",
+        "accent": "#f4a261",
+        "secondary": "#e76f51",
+        "ink": "#1d2b24",
+        "text": "#f8f4ec",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 0.0,
+        "paper_shadow": true,
+        "grain": 0.18,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 12,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "DollyIn",
+        "default_transition": "crossfade",
+        "character_style": "cartoon"
+      }
+    }
+  ]
+}

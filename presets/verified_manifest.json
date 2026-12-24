@@ -1,0 +1,99 @@
+{
+  "verified_presets": {
+    "cartoon_sunlit_fable": {
+      "preview": "assets/previews/preset_cartoon_sunlit_fable.png",
+      "size": "480x270",
+      "engine": "cairo"
+    },
+    "r3d_architectural_day": {
+      "preview": "assets/previews/preset_r3d_architectural_day.png",
+      "size": "480x270",
+      "engine": "proj3d"
+    },
+    "s3d_vinyl_village": {
+      "preview": "assets/previews/preset_s3d_vinyl_village.png",
+      "size": "480x270",
+      "engine": "proj3d"
+    },
+    "ink_sepia_chronicle": {
+      "preview": "assets/previews/preset_ink_sepia_chronicle.png",
+      "size": "480x270",
+      "engine": "cairo"
+    },
+    "doc_newsreel_silver": {
+      "preview": "assets/previews/preset_doc_newsreel_silver.png",
+      "size": "480x270",
+      "engine": "cairo"
+    },
+    "stick_minimal_paper": {
+      "preview": "assets/previews/preset_stick_minimal_paper.png",
+      "size": "480x270",
+      "engine": "cairo"
+    },
+    "paper_warm_craft": {
+      "preview": "assets/previews/preset_paper_warm_craft.png",
+      "size": "480x270",
+      "engine": "cairo"
+    },
+    "horror_crimson_mist": {
+      "preview": "assets/previews/preset_horror_crimson_mist.png",
+      "size": "480x270",
+      "engine": "cairo"
+    },
+    "sci_orbital_cobalt": {
+      "preview": "assets/previews/preset_sci_orbital_cobalt.png",
+      "size": "480x270",
+      "engine": "cairo"
+    },
+    "map_cartographic_atlas": {
+      "preview": "assets/previews/preset_map_cartographic_atlas.png",
+      "size": "480x270",
+      "engine": "cairo"
+    },
+    "mg_swiss_kinetic": {
+      "preview": "assets/previews/preset_mg_swiss_kinetic.png",
+      "size": "480x270",
+      "engine": "cairo"
+    },
+    "wb_classroom_marker": {
+      "preview": "assets/previews/preset_wb_classroom_marker.png",
+      "size": "480x270",
+      "engine": "cairo"
+    },
+    "px_16bit_meadow": {
+      "preview": "assets/previews/preset_px_16bit_meadow.png",
+      "size": "480x270",
+      "engine": "pixel"
+    },
+    "sm_clay_hearth": {
+      "preview": "assets/previews/preset_sm_clay_hearth.png",
+      "size": "480x270",
+      "engine": "cairo"
+    },
+    "iso_metro_transit": {
+      "preview": "assets/previews/preset_iso_metro_transit.png",
+      "size": "480x270",
+      "engine": "proj3d"
+    },
+    "env_dusk_bridge": {
+      "preview": "assets/previews/preset_env_dusk_bridge.png",
+      "size": "480x270",
+      "engine": "cairo"
+    },
+    "hist_terracotta_citadel": {
+      "preview": "assets/previews/preset_hist_terracotta_citadel.png",
+      "size": "480x270",
+      "engine": "cairo"
+    },
+    "anime_autumn_town": {
+      "preview": "assets/previews/preset_anime_autumn_town.png",
+      "size": "480x270",
+      "engine": "cairo"
+    },
+    "hyb_2d_in_3d_town": {
+      "preview": "assets/previews/preset_hyb_2d_in_3d_town.png",
+      "size": "480x270",
+      "engine": "proj3d"
+    }
+  }
+}

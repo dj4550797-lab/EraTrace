@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Why Orbits Stay Curved",
+  "mode": "PREVIEW",
+  "aspect": "16:9",
+  "tier": "standard",
+  "preset_id": "sci_orbital_cobalt",
+  "language": "en",
+  "audio": {
+    "voice_path": null,
+    "use_espeak_draft": false,
+    "bgm_path": null,
+    "bgm_gain": 0.0,
+    "sfx_enabled": true
+  },
+  "facts": [
+    {
+      "claim": "An orbiting body continuously falls toward its central mass while moving fast enough sideways to keep missing it.",
+      "status": "verified",
+      "source": "Classical Newtonian mechanics"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "orb_01",
+      "chapter": "Question",
+      "duration_s": 2.5,
+      "text": "Gravity pulls straight inward, yet planets circle around.",
+      "caption": "Gravity pulls inward. Speed curves it.",
+      "speaker": "nova",
+      "characters": ["nova"],
+      "action": "point",
+      "emotion": "curious",
+      "camera": "PushIn",
+      "transition": "crossfade",
+      "sfx": "chime",
+      "card": "ORBITAL MECHANICS"
+    },
+    {
+      "id": "orb_02",
+      "chapter": "Sideways Motion",
+      "duration_s": 2.5,
+      "text": "Sideways velocity balances gravity into a closed curved path.",
+      "caption": "Sideways velocity creates a closed orbit.",
+      "speaker": "nova",
+      "characters": ["nova", "kabira"],
+      "action": "talk",
+      "emotion": "happy",
+      "camera": "Pan",
+      "transition": "wipe",
+      "sfx": "whoosh"
+    }
+  ]
+}

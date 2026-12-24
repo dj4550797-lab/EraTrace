@@ -1,0 +1,111 @@
+{
+  "category": "stickman",
+  "count": 3,
+  "presets": [
+    {
+      "id": "stick_minimal_paper",
+      "name": "Minimal Line Paper",
+      "category": "stickman",
+      "category_label": "Stickman Animation",
+      "engine": "cairo",
+      "motif": "stickman_stage",
+      "is_hero": true,
+      "status": "render_verified",
+      "description": "Crisp articulated stickman figures on warm cream paper for high-clarity explainers.",
+      "palette": {
+        "sky_top": "#f9f7f2",
+        "sky_bottom": "#eee9de",
+        "ground": "#e0d8c8",
+        "midground": "#c8bfae",
+        "accent": "#e05a3a",
+        "secondary": "#2b6cb0",
+        "ink": "#17181c",
+        "text": "#17181c",
+        "caption_bg": "#fffdf8"
+      },
+      "style_params": {
+        "outline_width": 4.0,
+        "paper_shadow": false,
+        "grain": 0.06,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "TwoShot",
+        "default_transition": "wipe",
+        "character_style": "stickman"
+      }
+    },
+    {
+      "id": "stick_chalk_noir",
+      "name": "Chalkboard Noir",
+      "category": "stickman",
+      "category_label": "Stickman Animation",
+      "engine": "cairo",
+      "motif": "stickman_stage",
+      "is_hero": false,
+      "status": "executable",
+      "description": "White/gold chalk stickman storytelling on deep slate board for mystery & philosophy.",
+      "palette": {
+        "sky_top": "#171b20",
+        "sky_bottom": "#242c35",
+        "ground": "#11151a",
+        "midground": "#303a45",
+        "accent": "#ffd166",
+        "secondary": "#5ce1e6",
+        "ink": "#f4f6f8",
+        "text": "#f4f6f8",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 3.8,
+        "paper_shadow": false,
+        "grain": 0.1,
+        "vignette": 0.28,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "DollyIn",
+        "default_transition": "crossfade",
+        "character_style": "stickman"
+      }
+    },
+    {
+      "id": "stick_vibrant_explainer",
+      "name": "Vibrant Explainer",
+      "category": "stickman",
+      "category_label": "Stickman Animation",
+      "engine": "cairo",
+      "motif": "stickman_stage",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Clean modern stickman explainer with bright callout badges and snappy motion.",
+      "palette": {
+        "sky_top": "#e8f4fc",
+        "sky_bottom": "#ffffff",
+        "ground": "#d0e4f2",
+        "midground": "#9ec5e0",
+        "accent": "#ff5c5c",
+        "secondary": "#00b4d8",
+        "ink": "#102133",
+        "text": "#102133",
+        "caption_bg": "#f2f9ff"
+      },
+      "style_params": {
+        "outline_width": 3.8,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "DollyIn",
+        "default_transition": "crossfade",
+        "character_style": "stickman"
+      }
+    }
+  ]
+}

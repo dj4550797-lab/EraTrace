@@ -1,0 +1,111 @@
+{
+  "category": "maps_geography",
+  "count": 3,
+  "presets": [
+    {
+      "id": "map_cartographic_atlas",
+      "name": "Cartographic Atlas",
+      "category": "maps_geography",
+      "category_label": "Geography & Animated Maps",
+      "engine": "cairo",
+      "motif": "animated_map",
+      "is_hero": true,
+      "status": "render_verified",
+      "description": "Parchment-and-sage atlas map with animated route arcs, compass rose, and location pins.",
+      "palette": {
+        "sky_top": "#dce6d8",
+        "sky_bottom": "#cad8c5",
+        "ground": "#8fb399",
+        "midground": "#b7ccb2",
+        "accent": "#c84b31",
+        "secondary": "#2c698d",
+        "ink": "#243028",
+        "text": "#1b241d",
+        "caption_bg": "#f0f4ea"
+      },
+      "style_params": {
+        "outline_width": 2.0,
+        "paper_shadow": false,
+        "grain": 0.1,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "SCurveTracking",
+        "default_transition": "wipe",
+        "character_style": "cartoon"
+      }
+    },
+    {
+      "id": "map_tactical_night",
+      "name": "Night Telemetry Map",
+      "category": "maps_geography",
+      "category_label": "Geography & Animated Maps",
+      "engine": "cairo",
+      "motif": "animated_map",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Dark geopolitical briefing map with crisp coastlines, glowing routes, and vector labels.",
+      "palette": {
+        "sky_top": "#0c1420",
+        "sky_bottom": "#162336",
+        "ground": "#101b2b",
+        "midground": "#20334d",
+        "accent": "#ffb703",
+        "secondary": "#00b4d8",
+        "ink": "#070c14",
+        "text": "#eaf4ff",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 1.8,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.28,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "OverheadDive",
+        "default_transition": "crossfade",
+        "character_style": "cartoon"
+      }
+    },
+    {
+      "id": "map_terrain_relief",
+      "name": "Warm Relief Map",
+      "category": "maps_geography",
+      "category_label": "Geography & Animated Maps",
+      "engine": "cairo",
+      "motif": "animated_map",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Layered topographic elevation contours suited to ancient migrations and trade routes.",
+      "palette": {
+        "sky_top": "#efe2c9",
+        "sky_bottom": "#dfc9a2",
+        "ground": "#b89668",
+        "midground": "#d1b387",
+        "accent": "#2b6777",
+        "secondary": "#b83b3b",
+        "ink": "#2d241c",
+        "text": "#2d241c",
+        "caption_bg": "#f6ecda"
+      },
+      "style_params": {
+        "outline_width": 1.8,
+        "paper_shadow": false,
+        "grain": 0.11,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "DollyIn",
+        "default_transition": "crossfade",
+        "character_style": "cartoon"
+      }
+    }
+  ]
+}

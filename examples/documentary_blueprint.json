@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Trade Winds & Ancient Sea Routes (30-Minute Blueprint)",
+  "mode": "PLAN_ONLY",
+  "aspect": "16:9",
+  "tier": "documentary",
+  "preset_id": "map_cartographic_atlas",
+  "language": "en",
+  "audio": {
+    "voice_path": null,
+    "use_espeak_draft": false,
+    "bgm_path": null,
+    "bgm_gain": 0.0,
+    "sfx_enabled": true
+  },
+  "facts": [
+    {
+      "claim": "Seasonal monsoon winds reversed direction predictably across the Indian Ocean, enabling round-trip maritime trade.",
+      "status": "verified",
+      "source": "Historical maritime navigation records"
+    }
+  ],
+  "scenes": [
+    { "id": "ch01", "chapter": "Prologue: Reading the Sky", "duration_s": 180, "text": "Plan-only chapter outline.", "characters": ["kabira"], "action": "talk", "camera": "OverheadDive", "card": "CHAPTER 1" },
+    { "id": "ch02", "chapter": "Seasonal Wind Reversals", "duration_s": 360, "text": "Plan-only chapter outline.", "characters": ["kabira", "maya"], "action": "point", "camera": "SCurveTracking", "card": "CHAPTER 2" },
+    { "id": "ch03", "chapter": "Harbors & Shipbuilding", "duration_s": 360, "text": "Plan-only chapter outline.", "characters": ["aarav"], "action": "walk", "camera": "Pan", "card": "CHAPTER 3" },
+    { "id": "ch04", "chapter": "Stars as Compass", "duration_s": 300, "text": "Plan-only chapter outline.", "characters": ["nova"], "action": "talk", "camera": "RisingSpiral", "card": "CHAPTER 4" },
+    { "id": "ch05", "chapter": "Cargo, Ideas & Maps", "duration_s": 360, "text": "Plan-only chapter outline.", "characters": ["kabira", "aarav"], "action": "two_shot", "camera": "TwoShot", "card": "CHAPTER 5" },
+    { "id": "ch06", "chapter": "Legacy of Connected Coasts", "duration_s": 240, "text": "Plan-only chapter outline.", "characters": ["maya", "nova"], "action": "wave", "camera": "CraneOut", "card": "CHAPTER 6" }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "title": "The Paper Lantern Across the Bridge",
+  "mode": "PREVIEW",
+  "aspect": "9:16",
+  "tier": "short",
+  "preset_id": "paper_night_lantern",
+  "language": "en",
+  "audio": {
+    "voice_path": null,
+    "use_espeak_draft": true,
+    "bgm_path": null,
+    "bgm_gain": 0.14,
+    "sfx_enabled": true
+  },
+  "facts": [
+    {
+      "claim": "Original fictional short story about kindness and curiosity.",
+      "status": "fiction",
+      "source": "EraTrace original example"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "sc_01",
+      "chapter": "Hook",
+      "duration_s": 2.4,
+      "text": "Every dusk, one lantern flickered on the far bank.",
+      "caption": "Every dusk, one lantern flickered.",
+      "speaker": "aarav",
+      "characters": ["aarav"],
+      "action": "walk",
+      "emotion": "curious",
+      "camera": "DollyIn",
+      "transition": "iris",
+      "prop": "lantern",
+      "prop_owner": "aarav",
+      "sfx": "wind_ambience",
+      "card": "NIGHT 01"
+    },
+    {
+      "id": "sc_02",
+      "chapter": "Encounter",
+      "duration_s": 2.4,
+      "text": "Maya carried the sketch that solved why it glowed.",
+      "caption": "Maya carried the missing sketch.",
+      "speaker": "maya",
+      "characters": ["aarav", "maya"],
+      "action": "give",
+      "emotion": "happy",
+      "camera": "TwoShot",
+      "transition": "paper_tear",
+      "prop": "lantern",
+      "prop_owner": "maya",
+      "sfx": "paper_rustle"
+    },
+    {
+      "id": "sc_03",
+      "chapter": "Payoff",
+      "duration_s": 2.6,
+      "text": "Together they lit the way for the whole town.",
+      "caption": "Together they lit the town.",
+      "speaker": "aarav",
+      "characters": ["aarav", "maya"],
+      "action": "wave",
+      "emotion": "surprised",
+      "camera": "CraneOut",
+      "transition": "crossfade",
+      "prop": "lantern",
+      "prop_owner": "maya",
+      "sfx": "chime",
+      "card": "THE SIGNAL"
+    }
+  ]
+}

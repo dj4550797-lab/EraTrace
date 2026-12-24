@@ -1,0 +1,12 @@
+{
+  "name": "eratrace",
+  "version": "1.0.0",
+  "description": "Universal open-source AI video production studio skill by Flixora. Strict free local engine with zero paid APIs.",
+  "author": {
+    "name": "Flixora"
+  },
+  "license": "MIT",
+  "skills": [
+    "./SKILL.md"
+  ]
+}

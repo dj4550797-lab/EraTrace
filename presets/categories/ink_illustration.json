@@ -1,0 +1,111 @@
+{
+  "category": "ink_illustration",
+  "count": 3,
+  "presets": [
+    {
+      "id": "ink_sepia_chronicle",
+      "name": "Sepia Chronicle",
+      "category": "ink_illustration",
+      "category_label": "Ink Illustration",
+      "engine": "cairo",
+      "motif": "ink_scroll",
+      "is_hero": true,
+      "status": "render_verified",
+      "description": "Cross-hatched fountain-pen illustration on warm aged rag paper.",
+      "palette": {
+        "sky_top": "#efe2c6",
+        "sky_bottom": "#dcc79f",
+        "ground": "#b0966e",
+        "midground": "#c9b38c",
+        "accent": "#7c3f2c",
+        "secondary": "#3a4f5c",
+        "ink": "#241b15",
+        "text": "#241b15",
+        "caption_bg": "#f4e9d2"
+      },
+      "style_params": {
+        "outline_width": 2.8,
+        "paper_shadow": false,
+        "grain": 0.14,
+        "vignette": 0.28,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "Pan",
+        "default_transition": "ink_bleed",
+        "character_style": "ink"
+      }
+    },
+    {
+      "id": "ink_sumi_monochrome",
+      "name": "Sumi Wash",
+      "category": "ink_illustration",
+      "category_label": "Ink Illustration",
+      "engine": "cairo",
+      "motif": "mountain_mist",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Minimalist brush-and-wash monochrome ink landscape with vermilion seal accent.",
+      "palette": {
+        "sky_top": "#f2f2ee",
+        "sky_bottom": "#d8dbd5",
+        "ground": "#4a4e52",
+        "midground": "#9ca3a8",
+        "accent": "#b33a3a",
+        "secondary": "#26282a",
+        "ink": "#141517",
+        "text": "#141517",
+        "caption_bg": "#eceee8"
+      },
+      "style_params": {
+        "outline_width": 2.4,
+        "paper_shadow": false,
+        "grain": 0.1,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "PushIn",
+        "default_transition": "ink_bleed",
+        "character_style": "ink"
+      }
+    },
+    {
+      "id": "ink_editorial_hatch",
+      "name": "Editorial Hatch",
+      "category": "ink_illustration",
+      "category_label": "Ink Illustration",
+      "engine": "cairo",
+      "motif": "city_boulevard",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Magazine-style fine pen linework with selective accent color washes.",
+      "palette": {
+        "sky_top": "#f4f1ea",
+        "sky_bottom": "#e3ddd1",
+        "ground": "#687078",
+        "midground": "#b2afa5",
+        "accent": "#c8553d",
+        "secondary": "#2f6690",
+        "ink": "#181a1f",
+        "text": "#181a1f",
+        "caption_bg": "#efeae0"
+      },
+      "style_params": {
+        "outline_width": 2.0,
+        "paper_shadow": false,
+        "grain": 0.08,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "SCurveTracking",
+        "default_transition": "crossfade",
+        "character_style": "ink"
+      }
+    }
+  ]
+}

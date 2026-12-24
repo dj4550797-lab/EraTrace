@@ -1,0 +1,111 @@
+{
+  "category": "whiteboard",
+  "count": 3,
+  "presets": [
+    {
+      "id": "wb_classroom_marker",
+      "name": "Classroom Marker",
+      "category": "whiteboard",
+      "category_label": "Whiteboard Animation",
+      "engine": "cairo",
+      "motif": "whiteboard_sketch",
+      "is_hero": true,
+      "status": "render_verified",
+      "description": "Clean dry-erase whiteboard sketches with progressive stroke reveals and marker accents.",
+      "palette": {
+        "sky_top": "#fcfcfc",
+        "sky_bottom": "#f2f4f7",
+        "ground": "#e8edf2",
+        "midground": "#d6dee6",
+        "accent": "#e63946",
+        "secondary": "#1d63dc",
+        "ink": "#1a1f29",
+        "text": "#1a1f29",
+        "caption_bg": "#ffffff"
+      },
+      "style_params": {
+        "outline_width": 3.2,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "Pan",
+        "default_transition": "wipe",
+        "character_style": "stickman"
+      }
+    },
+    {
+      "id": "wb_blueprint_chalk",
+      "name": "Blueprint Draft",
+      "category": "whiteboard",
+      "category_label": "Whiteboard Animation",
+      "engine": "cairo",
+      "motif": "whiteboard_sketch",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Architectural white-line drafting board with precision grid and callouts.",
+      "palette": {
+        "sky_top": "#0e3a5c",
+        "sky_bottom": "#16507d",
+        "ground": "#0b2e4a",
+        "midground": "#1f6191",
+        "accent": "#ffd166",
+        "secondary": "#9be7ff",
+        "ink": "#eaf6ff",
+        "text": "#eaf6ff",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 2.4,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "DollyIn",
+        "default_transition": "crossfade",
+        "character_style": "stickman"
+      }
+    },
+    {
+      "id": "wb_notebook_sketch",
+      "name": "Dot-Grid Notebook",
+      "category": "whiteboard",
+      "category_label": "Whiteboard Animation",
+      "engine": "cairo",
+      "motif": "whiteboard_sketch",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Warm dot-grid bullet journal aesthetic with crisp pen diagrams.",
+      "palette": {
+        "sky_top": "#faf6ed",
+        "sky_bottom": "#f0e9da",
+        "ground": "#e6decb",
+        "midground": "#d6ccb4",
+        "accent": "#2a9d8f",
+        "secondary": "#e76f51",
+        "ink": "#252422",
+        "text": "#252422",
+        "caption_bg": "#fbf7ee"
+      },
+      "style_params": {
+        "outline_width": 3.0,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "DollyIn",
+        "default_transition": "crossfade",
+        "character_style": "stickman"
+      }
+    }
+  ]
+}

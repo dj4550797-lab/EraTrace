@@ -1,0 +1,111 @@
+{
+  "category": "horror",
+  "count": 3,
+  "presets": [
+    {
+      "id": "horror_crimson_mist",
+      "name": "Crimson Mist",
+      "category": "horror",
+      "category_label": "Horror Animation",
+      "engine": "cairo",
+      "motif": "horror_woods",
+      "is_hero": true,
+      "status": "render_verified",
+      "description": "Atmospheric silhouette horror with drifting crimson fog, flickering lamp, and deep vignette.",
+      "palette": {
+        "sky_top": "#0d0a0f",
+        "sky_bottom": "#2e1118",
+        "ground": "#0a080b",
+        "midground": "#1e1217",
+        "accent": "#b8293d",
+        "secondary": "#e8d5c4",
+        "ink": "#060407",
+        "text": "#f7ecec",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 2.6,
+        "paper_shadow": false,
+        "grain": 0.2,
+        "vignette": 0.62,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "PendulumSwing",
+        "default_transition": "ink_bleed",
+        "character_style": "horror"
+      }
+    },
+    {
+      "id": "horror_moonlit_corridor",
+      "name": "Moonlit Corridor",
+      "category": "horror",
+      "category_label": "Horror Animation",
+      "engine": "cairo",
+      "motif": "horror_woods",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Cold lunar fog and trembling silhouette framing built for folklore suspense tales.",
+      "palette": {
+        "sky_top": "#080f18",
+        "sky_bottom": "#1c2d42",
+        "ground": "#070b11",
+        "midground": "#142030",
+        "accent": "#7cc6fe",
+        "secondary": "#ff595e",
+        "ink": "#04070b",
+        "text": "#e8f2ff",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 2.6,
+        "paper_shadow": false,
+        "grain": 0.18,
+        "vignette": 0.6,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "GroundSkim",
+        "default_transition": "crossfade",
+        "character_style": "horror"
+      }
+    },
+    {
+      "id": "horror_crt_signal",
+      "name": "Late-Night CRT",
+      "category": "horror",
+      "category_label": "Horror Animation",
+      "engine": "cairo",
+      "motif": "archive_frame",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Analog phosphor CRT broadcast horror aesthetic with scanlines and static noise.",
+      "palette": {
+        "sky_top": "#09100e",
+        "sky_bottom": "#162620",
+        "ground": "#060a08",
+        "midground": "#111f1a",
+        "accent": "#66ff99",
+        "secondary": "#ff4d6d",
+        "ink": "#030605",
+        "text": "#d8ffe6",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 2.6,
+        "paper_shadow": false,
+        "grain": 0.24,
+        "vignette": 0.58,
+        "scanlines": true,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "POV",
+        "default_transition": "crossfade",
+        "character_style": "horror"
+      }
+    }
+  ]
+}

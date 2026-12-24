@@ -1,0 +1,111 @@
+{
+  "category": "cinematic_env",
+  "count": 3,
+  "presets": [
+    {
+      "id": "env_dusk_bridge",
+      "name": "Dusk River Bridge",
+      "category": "cinematic_env",
+      "category_label": "Cinematic Environments",
+      "engine": "cairo",
+      "motif": "bridge_dusk",
+      "is_hero": true,
+      "status": "render_verified",
+      "description": "Wide painterly dusk landscape featuring arched bridge, glowing lanterns, and water reflections.",
+      "palette": {
+        "sky_top": "#263859",
+        "sky_bottom": "#e07a5f",
+        "ground": "#1c2541",
+        "midground": "#3d405b",
+        "accent": "#f4b942",
+        "secondary": "#81b29a",
+        "ink": "#141824",
+        "text": "#ffffff",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 2.6,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.3,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.35,
+        "default_camera": "DollyOut",
+        "default_transition": "crossfade",
+        "character_style": "cartoon"
+      }
+    },
+    {
+      "id": "env_alpine_dawn",
+      "name": "Alpine Dawn",
+      "category": "cinematic_env",
+      "category_label": "Cinematic Environments",
+      "engine": "cairo",
+      "motif": "mountain_mist",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Layered misty mountain peaks rising under coral morning sky with drifting clouds.",
+      "palette": {
+        "sky_top": "#355070",
+        "sky_bottom": "#eaac8b",
+        "ground": "#2a3d45",
+        "midground": "#6d597a",
+        "accent": "#e56b6f",
+        "secondary": "#f9dcc4",
+        "ink": "#1b242c",
+        "text": "#fffaf5",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 2.6,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.22,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.45,
+        "default_camera": "CraneOut",
+        "default_transition": "crossfade",
+        "character_style": "cartoon"
+      }
+    },
+    {
+      "id": "env_rain_neon_street",
+      "name": "Rainy Dusk Street",
+      "category": "cinematic_env",
+      "category_label": "Cinematic Environments",
+      "engine": "cairo",
+      "motif": "city_boulevard",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Atmospheric rain streaks, wet ground reflections, and moody evening streetlights.",
+      "palette": {
+        "sky_top": "#16213e",
+        "sky_bottom": "#3a4f7a",
+        "ground": "#141a29",
+        "midground": "#24304c",
+        "accent": "#ff9f1c",
+        "secondary": "#4cc9f0",
+        "ink": "#0b0f1a",
+        "text": "#f0f6ff",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 2.6,
+        "paper_shadow": false,
+        "grain": 0.08,
+        "vignette": 0.38,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "GroundSkim",
+        "default_transition": "crossfade",
+        "character_style": "cartoon"
+      }
+    }
+  ]
+}

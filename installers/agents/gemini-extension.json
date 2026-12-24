@@ -1,0 +1,7 @@
+{
+  "name": "eratrace",
+  "version": "1.0.0",
+  "description": "EraTrace by Flixora — Universal open-source AI video production studio skill (strict free local engine).",
+  "contextFileName": "SKILL.md",
+  "license": "MIT"
+}

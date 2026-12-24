@@ -1,0 +1,111 @@
+{
+  "category": "archive_documentary",
+  "count": 3,
+  "presets": [
+    {
+      "id": "doc_newsreel_silver",
+      "name": "Silver Newsreel",
+      "category": "archive_documentary",
+      "category_label": "Archive Documentary",
+      "engine": "cairo",
+      "motif": "archive_frame",
+      "is_hero": true,
+      "status": "render_verified",
+      "description": "High-contrast archival documentary look with film grain, date cards, and measured pans.",
+      "palette": {
+        "sky_top": "#2c2f33",
+        "sky_bottom": "#646970",
+        "ground": "#1d1f22",
+        "midground": "#474c52",
+        "accent": "#d8c39e",
+        "secondary": "#8f9499",
+        "ink": "#101214",
+        "text": "#f2efe9",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 2.6,
+        "paper_shadow": false,
+        "grain": 0.22,
+        "vignette": 0.4,
+        "scanlines": true,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "PushIn",
+        "default_transition": "crossfade",
+        "character_style": "cartoon"
+      }
+    },
+    {
+      "id": "doc_warm_vellum",
+      "name": "Archival Vellum",
+      "category": "archive_documentary",
+      "category_label": "Archive Documentary",
+      "engine": "cairo",
+      "motif": "archive_frame",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Warm museum-dossier aesthetic suited to historical biographies and primary sources.",
+      "palette": {
+        "sky_top": "#4a3b2c",
+        "sky_bottom": "#9c856b",
+        "ground": "#2f2419",
+        "midground": "#6e5a44",
+        "accent": "#e6c785",
+        "secondary": "#a85a44",
+        "ink": "#1b140d",
+        "text": "#fbf5e6",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 2.6,
+        "paper_shadow": false,
+        "grain": 0.18,
+        "vignette": 0.35,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "DollyOut",
+        "default_transition": "crossfade",
+        "character_style": "cartoon"
+      }
+    },
+    {
+      "id": "doc_classified_slate",
+      "name": "Classified Dossier",
+      "category": "archive_documentary",
+      "category_label": "Archive Documentary",
+      "engine": "cairo",
+      "motif": "archive_frame",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Investigative slate briefing style with clean evidence highlights and timestamp overlays.",
+      "palette": {
+        "sky_top": "#111820",
+        "sky_bottom": "#263342",
+        "ground": "#0d131a",
+        "midground": "#1d2836",
+        "accent": "#f2a541",
+        "secondary": "#5cc8ff",
+        "ink": "#090d12",
+        "text": "#eaf1f8",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 2.6,
+        "paper_shadow": false,
+        "grain": 0.12,
+        "vignette": 0.3,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "Pan",
+        "default_transition": "crossfade",
+        "character_style": "cartoon"
+      }
+    }
+  ]
+}

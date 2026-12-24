@@ -1,0 +1,111 @@
+{
+  "category": "stylized_3d",
+  "count": 3,
+  "presets": [
+    {
+      "id": "s3d_vinyl_village",
+      "name": "Vinyl Toy Village",
+      "category": "stylized_3d",
+      "category_label": "Stylized 3D Animation",
+      "engine": "proj3d",
+      "motif": "painted_town",
+      "is_hero": true,
+      "status": "render_verified",
+      "description": "Charming painted 3D town blocks with crisp ink contours and saturated daylight sky.",
+      "palette": {
+        "sky_top": "#4ea8de",
+        "sky_bottom": "#d4edff",
+        "ground": "#72b05a",
+        "midground": "#e8b4a0",
+        "accent": "#ff6b6b",
+        "secondary": "#ffd166",
+        "ink": "#1d2230",
+        "text": "#ffffff",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 1.8,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.28,
+        "default_camera": "DollyIn",
+        "default_transition": "crossfade",
+        "character_style": "cartoon"
+      }
+    },
+    {
+      "id": "s3d_bean_world",
+      "name": "Pastel Toybox",
+      "category": "stylized_3d",
+      "category_label": "Stylized 3D Animation",
+      "engine": "proj3d",
+      "motif": "pastel_blocks",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Playful low-poly stylized world designed for crisp storytelling shorts.",
+      "palette": {
+        "sky_top": "#a8dadc",
+        "sky_bottom": "#f1faee",
+        "ground": "#e9c46a",
+        "midground": "#f4a261",
+        "accent": "#e76f51",
+        "secondary": "#457b9d",
+        "ink": "#1d3557",
+        "text": "#ffffff",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 1.5,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "Follow",
+        "default_transition": "crossfade",
+        "character_style": "cartoon"
+      }
+    },
+    {
+      "id": "s3d_cobalt_diorama",
+      "name": "Night Diorama",
+      "category": "stylized_3d",
+      "category_label": "Stylized 3D Animation",
+      "engine": "proj3d",
+      "motif": "painted_town",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Moonlit stylized 3D miniature town glowing with warm golden window accents.",
+      "palette": {
+        "sky_top": "#10172b",
+        "sky_bottom": "#2a3b6b",
+        "ground": "#1e273d",
+        "midground": "#334770",
+        "accent": "#ffcb69",
+        "secondary": "#72efdd",
+        "ink": "#0a0e1a",
+        "text": "#f0f4ff",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 1.4,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.35,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "CraneOut",
+        "default_transition": "crossfade",
+        "character_style": "cartoon"
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "category": "historical_recon",
+  "count": 3,
+  "presets": [
+    {
+      "id": "hist_terracotta_citadel",
+      "name": "Terracotta Citadel",
+      "category": "historical_recon",
+      "category_label": "Historical Reconstruction",
+      "engine": "cairo",
+      "motif": "ancient_citadel",
+      "is_hero": true,
+      "status": "render_verified",
+      "description": "Warm sunbaked brick reconstruction for ancient civilization and archaeology stories.",
+      "palette": {
+        "sky_top": "#d98a5f",
+        "sky_bottom": "#f4d7b2",
+        "ground": "#8f5b3c",
+        "midground": "#b87a52",
+        "accent": "#2b6777",
+        "secondary": "#e9c46a",
+        "ink": "#2b1c12",
+        "text": "#fff7eb",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 1.8,
+        "paper_shadow": false,
+        "grain": 0.12,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "Crane",
+        "default_transition": "crossfade",
+        "character_style": "cartoon"
+      }
+    },
+    {
+      "id": "hist_classical_marble",
+      "name": "Classical Agora",
+      "category": "historical_recon",
+      "category_label": "Historical Reconstruction",
+      "engine": "cairo",
+      "motif": "ancient_citadel",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Sunlit colonnade and terraced courtyard suited to classical history explainers.",
+      "palette": {
+        "sky_top": "#4f86c6",
+        "sky_bottom": "#cfe3f7",
+        "ground": "#c9c0b1",
+        "midground": "#dfd8cc",
+        "accent": "#c8553d",
+        "secondary": "#3c6e71",
+        "ink": "#252930",
+        "text": "#ffffff",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 1.6,
+        "paper_shadow": false,
+        "grain": 0.09,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "LowAngle",
+        "default_transition": "crossfade",
+        "character_style": "cartoon"
+      }
+    },
+    {
+      "id": "hist_maritime_harbor",
+      "name": "Maritime Harbor",
+      "category": "historical_recon",
+      "category_label": "Historical Reconstruction",
+      "engine": "cairo",
+      "motif": "bridge_dusk",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Atmospheric historical port scene framed for trade-route and exploration narratives.",
+      "palette": {
+        "sky_top": "#457b9d",
+        "sky_bottom": "#a8dadc",
+        "ground": "#6c584c",
+        "midground": "#8d7b68",
+        "accent": "#e07a5f",
+        "secondary": "#f4d35e",
+        "ink": "#1d2d35",
+        "text": "#ffffff",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 1.8,
+        "paper_shadow": false,
+        "grain": 0.1,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "Pan",
+        "default_transition": "crossfade",
+        "character_style": "cartoon"
+      }
+    }
+  ]
+}

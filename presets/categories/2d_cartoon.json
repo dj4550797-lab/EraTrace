@@ -1,0 +1,111 @@
+{
+  "category": "2d_cartoon",
+  "count": 3,
+  "presets": [
+    {
+      "id": "cartoon_sunlit_fable",
+      "name": "Sunlit Fable",
+      "category": "2d_cartoon",
+      "category_label": "2D Cartoon Storytelling",
+      "engine": "cairo",
+      "motif": "meadow_story",
+      "is_hero": true,
+      "status": "render_verified",
+      "description": "Warm rounded 2D storybook cartoon with ink outlines, soft clouds, and articulated cast.",
+      "palette": {
+        "sky_top": "#5ba8e8",
+        "sky_bottom": "#cfe8f7",
+        "ground": "#5b8f4c",
+        "midground": "#8ab16b",
+        "accent": "#f4b942",
+        "secondary": "#e06d44",
+        "ink": "#1b1d24",
+        "text": "#ffffff",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 2.6,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "TwoShot",
+        "default_transition": "iris",
+        "character_style": "cartoon"
+      }
+    },
+    {
+      "id": "cartoon_midcentury_city",
+      "name": "Mid-Century Street",
+      "category": "2d_cartoon",
+      "category_label": "2D Cartoon Storytelling",
+      "engine": "cairo",
+      "motif": "city_boulevard",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Editorial mid-century 2D streetscape with crisp geometric architecture and warm palette.",
+      "palette": {
+        "sky_top": "#f0c99e",
+        "sky_bottom": "#f7e7ce",
+        "ground": "#7c6f65",
+        "midground": "#c8a98a",
+        "accent": "#c94c4c",
+        "secondary": "#3a6b7c",
+        "ink": "#211c1a",
+        "text": "#fff8ea",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 2.6,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "SideTracking",
+        "default_transition": "whip_pan",
+        "character_style": "cartoon"
+      }
+    },
+    {
+      "id": "cartoon_bold_comedy",
+      "name": "Bold Comedy Stage",
+      "category": "2d_cartoon",
+      "category_label": "2D Cartoon Storytelling",
+      "engine": "cairo",
+      "motif": "park_bench",
+      "is_hero": false,
+      "status": "executable",
+      "description": "High-energy saturated cartoon look built for snappy comedic timing and reaction shots.",
+      "palette": {
+        "sky_top": "#2ec4b6",
+        "sky_bottom": "#cbf3f0",
+        "ground": "#ff9f1c",
+        "midground": "#ffbf69",
+        "accent": "#e71d36",
+        "secondary": "#011627",
+        "ink": "#11131a",
+        "text": "#ffffff",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 3.6,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "SnapZoom",
+        "default_transition": "whip_pan",
+        "character_style": "cartoon"
+      }
+    }
+  ]
+}

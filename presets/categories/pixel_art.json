@@ -1,0 +1,111 @@
+{
+  "category": "pixel_art",
+  "count": 3,
+  "presets": [
+    {
+      "id": "px_16bit_meadow",
+      "name": "16-Bit Meadow",
+      "category": "pixel_art",
+      "category_label": "Pixel Art",
+      "engine": "pixel",
+      "motif": "pixel_meadow",
+      "is_hero": true,
+      "status": "render_verified",
+      "description": "True pixel-buffer retro scene with stepped palette, dithering, and animated sprite FX.",
+      "palette": {
+        "sky_top": "#3b78e7",
+        "sky_bottom": "#9ad9ea",
+        "ground": "#4a8f3e",
+        "midground": "#6bb358",
+        "accent": "#ffbe3b",
+        "secondary": "#e84a5f",
+        "ink": "#141824",
+        "text": "#ffffff",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 2.6,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "SideTracking",
+        "default_transition": "wipe",
+        "character_style": "pixel"
+      }
+    },
+    {
+      "id": "px_cyber_alley",
+      "name": "Neon Alley 16-Bit",
+      "category": "pixel_art",
+      "category_label": "Pixel Art",
+      "engine": "pixel",
+      "motif": "pixel_alley",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Rain-slicked retro cyberpunk pixel street with glowing sign reflections and rain pixels.",
+      "palette": {
+        "sky_top": "#100f26",
+        "sky_bottom": "#2a1f4a",
+        "ground": "#1a182e",
+        "midground": "#352854",
+        "accent": "#ff3b9a",
+        "secondary": "#3df5ff",
+        "ink": "#090814",
+        "text": "#ffffff",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 2.6,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "Follow",
+        "default_transition": "crossfade",
+        "character_style": "pixel"
+      }
+    },
+    {
+      "id": "px_gameboy_classic",
+      "name": "Pocket Mono Green",
+      "category": "pixel_art",
+      "category_label": "Pixel Art",
+      "engine": "pixel",
+      "motif": "pixel_meadow",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Authentic 4-shade handheld LCD green pixel aesthetic with crisp pixel typography.",
+      "palette": {
+        "sky_top": "#9bbc0f",
+        "sky_bottom": "#8bac0f",
+        "ground": "#0f380f",
+        "midground": "#306230",
+        "accent": "#8bac0f",
+        "secondary": "#306230",
+        "ink": "#0f380f",
+        "text": "#0f380f",
+        "caption_bg": "#9bbc0f"
+      },
+      "style_params": {
+        "outline_width": 2.6,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 10,
+        "fog_strength": 0.25,
+        "default_camera": "DollyIn",
+        "default_transition": "crossfade",
+        "character_style": "pixel"
+      }
+    }
+  ]
+}

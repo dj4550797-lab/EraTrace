@@ -1,0 +1,111 @@
+{
+  "category": "anime_inspired",
+  "count": 3,
+  "presets": [
+    {
+      "id": "anime_autumn_town",
+      "name": "Autumn Bridge Town",
+      "category": "anime_inspired",
+      "category_label": "Anime-Inspired Original",
+      "engine": "cairo",
+      "motif": "bridge_dusk",
+      "is_hero": true,
+      "status": "render_verified",
+      "description": "Painterly cel-style autumn riverside town with warm lanterns, falling leaves, and glowing sky.",
+      "palette": {
+        "sky_top": "#4b79a1",
+        "sky_bottom": "#f3b582",
+        "ground": "#5c4738",
+        "midground": "#8f5a3e",
+        "accent": "#e65c2e",
+        "secondary": "#56cfe1",
+        "ink": "#1d1a24",
+        "text": "#ffffff",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 2.0,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.32,
+        "default_camera": "RisingSpiral",
+        "default_transition": "crossfade",
+        "character_style": "anime"
+      }
+    },
+    {
+      "id": "anime_starlit_rooftop",
+      "name": "Starlit Rooftop",
+      "category": "anime_inspired",
+      "category_label": "Anime-Inspired Original",
+      "engine": "cairo",
+      "motif": "mountain_mist",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Deep twilight blue sky studded with crisp stars and glowing wind-swept highlights.",
+      "palette": {
+        "sky_top": "#0e1a3a",
+        "sky_bottom": "#324b8a",
+        "ground": "#1c2033",
+        "midground": "#2b3559",
+        "accent": "#ffd166",
+        "secondary": "#72efdd",
+        "ink": "#0d101c",
+        "text": "#f5f8ff",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 2.0,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.25,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "CloseUp",
+        "default_transition": "crossfade",
+        "character_style": "anime"
+      }
+    },
+    {
+      "id": "anime_azure_horizon",
+      "name": "Azure Horizon",
+      "category": "anime_inspired",
+      "category_label": "Anime-Inspired Original",
+      "engine": "cairo",
+      "motif": "meadow_story",
+      "is_hero": false,
+      "status": "executable",
+      "description": "Crisp sunlit cumulus clouds over rolling green hills with bold original cel silhouettes.",
+      "palette": {
+        "sky_top": "#1f80d8",
+        "sky_bottom": "#a8e0ff",
+        "ground": "#4c9f5c",
+        "midground": "#7bc47f",
+        "accent": "#ffd166",
+        "secondary": "#ff6b6b",
+        "ink": "#142238",
+        "text": "#ffffff",
+        "caption_bg": "#0d131d"
+      },
+      "style_params": {
+        "outline_width": 2.2,
+        "paper_shadow": false,
+        "grain": 0.04,
+        "vignette": 0.16,
+        "scanlines": false,
+        "step_fps": 0,
+        "pixel_size": 8,
+        "fog_strength": 0.25,
+        "default_camera": "FPV",
+        "default_transition": "crossfade",
+        "character_style": "anime"
+      }
+    }
+  ]
+}
