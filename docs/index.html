@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EraTrace Visual Studio Gallery — by Flixora</title>
+<style>
+  :root {
+    --bg: #080c14; --surface: #111827; --card: #151e30; --border: #24324a;
+    --text: #f1f5f9; --muted: #94a3b8; --accent: #f2a541; --teal: #38bdf8;
+    --green: #34d399; --amber: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "DejaVu Sans", sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  header { padding: 28px 20px 20px; border-bottom: 1px solid var(--border); background: radial-gradient(circle at 80% 10%, rgba(56,189,248,0.12), transparent 40%), radial-gradient(circle at 15% 80%, rgba(242,165,65,0.12), transparent 45%), #0b111e; }
+  .wrap { max-width: 1260px; margin: 0 auto; padding: 0 16px; }
+  .brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .brand-row img { height: 48px; border-radius: 10px; }
+  h1 { margin: 0; font-size: 1.9rem; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 8px 0 0; max-width: 760px; font-size: 0.96rem; }
+  .stats { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+  .stat { background: rgba(21,30,48,0.9); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; font-size: 0.86rem; }
+  .stat strong { color: var(--accent); margin-right: 4px; }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 14px; align-items: center; }
+  input[type="search"], select {
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    border-radius: 9px; padding: 10px 14px; font-size: 0.92rem; min-width: 180px; flex: 1 1 200px;
+  }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .pill { background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; font-size: 0.8rem; cursor: pointer; }
+  .pill.active { background: var(--accent); color: #0f141e; border-color: var(--accent); font-weight: 700; }
+  .tabs { display: flex; gap: 8px; margin-top: 16px; }
+  .tab { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 7px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .tab.active { background: var(--teal); color: #06131f; border-color: var(--teal); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; margin-bottom: 42px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; cursor: pointer; transition: transform 0.16s, border-color 0.16s; display: flex; flex-direction: column; }
+  .card:hover { transform: translateY(-3px); border-color: var(--teal); }
+  .media-box { position: relative; aspect-ratio: 16/9; background: #070b12; overflow: hidden; }
+  .media-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tag-verified { position: absolute; top: 9px; right: 9px; background: rgba(6,78,59,0.92); color: #a7f3d0; font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 5px; letter-spacing: 0.4px; }
+  .card-body { padding: 13px 15px 15px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .cat { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--teal); font-weight: 700; }
+  .card h3 { margin: 0; font-size: 1.02rem; }
+  .meta-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; }
+  .chip { font-size: 0.71rem; padding: 2px 8px; border-radius: 5px; background: #1e2a40; color: #cbd5e1; border: 1px solid #2e405e; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 42px; font-size: 0.88rem; background: var(--card); border-radius: 12px; overflow: hidden; }
+  th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: #1a263b; color: var(--teal); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.6px; }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(4,7,14,0.88); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 50; }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 880px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 20px; }
+  .modal video { width: 100%; border-radius: 10px; background: #000; }
+  .modal pre { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.82rem; border: 1px solid var(--border); color: #bae6fd; }
+  .close-btn { float: right; background: #26324a; color: #fff; border: none; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 700; }
+  footer { border-top: 1px solid var(--border); padding: 24px 16px 40px; text-align: center; color: var(--muted); font-size: 0.84rem; }
+  a { color: var(--teal); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand-row">
+      <img src="../assets/brand/icon.png" alt="EraTrace logo" />
+      <div>
+        <h1>EraTrace Visual Studio Gallery</h1>
+        <p class="sub">by <strong>Flixora</strong> — Original open-source AI video production skill. Every <em>Verified</em> card below links to a genuinely rendered local MP4 demo, animated preview, and QA contact sheet. Strictly zero paid APIs required.</p>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('gallery', this)">Playable Style Gallery</button>
+      <button class="tab" onclick="switchTab('matrix', this)">267-Entry Capability Matrix</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="tab-gallery">
+    <div class="controls">
+      <input type="search" id="search" placeholder="Search styles, engines, categories, or prompts..." />
+      <select id="modeFilter">
+        <option value="all">All Engine Modes</option>
+        <option value="pure_code">Pure Code (100% Free Local)</option>
+        <option value="hybrid_code_ai">Hybrid Code + Optional AI</option>
+        <option value="ai_assisted">Optional AI-Assisted</option>
+      </select>
+    </div>
+    <div class="pills" id="catPills"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="tab-matrix" class="hidden">
+    <p style="color:var(--muted); margin-top:20px;">Capability-level mapping of all 267 researched reference entries into original EraTrace implementations. Competitor names and promotional links are omitted. Only styles with rendered &amp; inspected MP4 videos carry <code>verified_with_demo</code> status.</p>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>Capability Family</th><th>Entries</th><th>Engine</th><th>Mode</th><th>Status</th><th>Notes</th></tr>
+        </thead>
+        <tbody id="matrixBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="modal" onclick="if(event.target===this) closeModal()">
+  <div class="modal" id="modalBody"></div>
+</div>
+
+<footer>
+  <strong>EraTrace</strong> by <strong>Flixora</strong> • MIT License for original code • Strict Free Local Engine •
+  <a href="INSTALL.md">Install Guide</a> • <a href="ARCHITECTURE.md">Architecture</a> • <a href="../THIRD_PARTY_NOTICES.md">Third-Party Notices</a>
+</footer>
+
+<script>
+let STYLES = [];
+let MATRIX = null;
+let activeCat = 'All';
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-gallery').classList.toggle('hidden', name !== 'gallery');
+  document.getElementById('tab-matrix').classList.toggle('hidden', name !== 'matrix');
+}
+
+function renderStats() {
+  const verified = STYLES.length;
+  const researched = MATRIX ? MATRIX.inventory_summary.total_researched_entries : 267;
+  document.getElementById('stats').innerHTML = `
+    <div class="stat"><strong>${verified}</strong> Verified Playable MP4 Demos</div>
+    <div class="stat"><strong>${researched}</strong> Researched Entries Mapped</div>
+    <div class="stat"><strong>24</strong> Camera Moves</div>
+    <div class="stat"><strong>10</strong> Phoneme Visemes</div>
+    <div class="stat"><strong>$0</strong> Mandatory API Cost</div>
+  `;
+}
+
+function renderPills() {
+  const cats = ['All', ...new Set(STYLES.map(s => s.cat))];
+  document.getElementById('catPills').innerHTML = cats.map(c =>
+    `<button class="pill ${c===activeCat?'active':''}" onclick="setCat('${c}')">${c}</button>`
+  ).join('');
+}
+
+function setCat(c) { activeCat = c; renderPills(); renderGrid(); }
+
+function renderGrid() {
+  const q = document.getElementById('search').value.toLowerCase();
+  const mode = document.getElementById('modeFilter').value;
+  const filtered = STYLES.filter(s => {
+    if (activeCat !== 'All' && s.cat !== activeCat) return false;
+    if (mode !== 'all' && s.engine_mode !== mode) return false;
+    if (q && !`${s.name} ${s.cat} ${s.engine} ${s.prompt} ${s.id}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  document.getElementById('grid').innerHTML = filtered.map((s, idx) => `
+    <article class="card" onclick="openModal('${s.id}')">
+      <div class="media-box">
+        <img src="${s.gif || s.thumb}" alt="${s.name}" loading="lazy" />
+        <span class="tag-verified">✓ VERIFIED MP4</span>
+      </div>
+      <div class="card-body">
+        <span class="cat">${s.cat}</span>
+        <h3>${s.name}</h3>
+        <div class="meta-row">
+          <span class="chip">${s.engine}</span>
+          <span class="chip">${s.hw}</span>
+          <span class="chip">${s.res || ''}</span>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function openModal(id) {
+  const s = STYLES.find(x => x.id === id);
+  if (!s) return;
+  const videoHtml = s.video
+    ? `<video controls playsinline poster="${s.thumb}" src="${s.video}"></video>`
+    : `<img src="${s.gif || s.thumb}" style="width:100%;border-radius:10px;" alt="${s.name}" />`;
+  document.getElementById('modalBody').innerHTML = `
+    <button class="close-btn" onclick="closeModal()">Close ✕</button>
+    <span class="cat">${s.cat} • ${s.engine_mode}</span>
+    <h2 style="margin:6px 0 12px;">${s.name}</h2>
+    ${videoHtml}
+    <p style="margin:12px 0 6px;"><strong>Example Creation Prompt:</strong></p>
+    <pre>${s.prompt}</pre>
+    <p style="margin:12px 0 6px;"><strong>Verified Render Specifications & Measured Performance:</strong></p>
+    <div class="meta-row" style="margin-bottom:10px;">
+      <span class="chip">Engine: ${s.engine}</span>
+      <span class="chip">Resolution: ${s.res}</span>
+      <span class="chip">Duration: ${s.dur}</span>
+      <span class="chip">Hardware: ${s.hw}</span>
+      <span class="chip">Size: ${s.size || 'n/a'}</span>
+      <span class="chip">A/V Δ: ${s.av_delta ?? '0.0'}s</span>
+    </div>
+    <p style="margin:12px 0 6px;"><strong>Editable Source & Render Command:</strong></p>
+    <pre>Source: ${s.source}\nCommand: ${s.cmd}</pre>
+    ${s.qa ? `<p><strong>QA Contact Sheet:</strong> <a href="${s.qa}" target="_blank">Open 8-frame inspection sheet</a></p>` : ''}
+  `;
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.getElementById('modalBody').innerHTML = '';
+}
+
+async function init() {
+  try { STYLES = await (await fetch('gallery/data/gallery_index.json')).json(); } catch(e) { STYLES = []; }
+  try { MATRIX = await (await fetch('../presets/coverage_matrix.json')).json(); } catch(e) { MATRIX = null; }
+  renderStats(); renderPills(); renderGrid();
+  if (MATRIX) {
+    document.getElementById('matrixBody').innerHTML = MATRIX.families.map(f => `
+      <tr>
+        <td><strong>${f.label}</strong></td>
+        <td>${f.researched_entries}</td>
+        <td><code>${f.engine}</code></td>
+        <td><code>${f.engine_mode}</code></td>
+        <td><code>${f.status}</code></td>
+        <td style="color:var(--muted);">${f.notes}</td>
+      </tr>
+    `).join('');
+  }
+}
+
+document.getElementById('search').addEventListener('input', renderGrid);
+document.getElementById('modeFilter').addEventListener('change', renderGrid);
+init();
+</script>
+</body>
+</html>

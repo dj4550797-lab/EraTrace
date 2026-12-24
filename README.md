@@ -84,18 +84,30 @@ Host: Linux x86_64, 4 vCPUs, 15.64 GB RAM, CPU-only (SwiftShader software WebGL2
 
 ---
 
-## Honest Studio Metrics
+## Batch 1 — Complete Visual Studio Expansion (13 New Playable Demos)
+
+In addition to the 4 Studio v2 benchmark films above, **Batch 1** adds **13 genuinely distinct rendering styles** across **Three.js WebGL2 3D**, **HTML5 Canvas 2D shaders**, and **FFmpeg analog post-FX** — every single panel below has a **real 10-second playable MP4 demo, animated GIF, thumbnail, 8-frame QA contact sheet, editable source, and measured metrics** in the searchable mobile-friendly gallery ([`docs/index.html`](docs/index.html)):
+
+![EraTrace Batch 1 — 13 Distinct Real Rendered Studio Styles](assets/previews/batch1_13_styles_board.png)
+
+> **Visual QA Loop Verified:** Inspection caught and fixed 3 defects before publishing Batch 1: clipped `newsroom_broadcast` scrolling ticker behind the `BRIEFING` badge, shifted `vhs_archive` `PLAY ▶` OSD below the top pill, and softened the `globe_satellite` Fresnel atmosphere halo.
+
+---
+
+## Honest Studio Metrics & Coverage Matrix
 
 | Metric | Value | Notes |
 | --- | --- | --- |
-| Specialized Studio Engines | **4 v2 + 3 core** | Mid-Century 2D, Paper-Cutout v2, Three.js WebGL2 3D, Documentary Atlas + Cairo/Pixel/CPU-3D core |
-| Visual Preset Categories | **19** | All 19 categories executable |
-| Implemented Executable Presets | **57** | 19 hero presets render-verified in [`presets/verified_manifest.json`](presets/verified_manifest.json) |
-| Long-Term Catalog Target | 500+ | Roadmap target only (`443` remaining — not claimed as built) |
+| Inventoried Reference Capabilities | **267** | Mapped privately at capability level in [`presets/coverage_matrix.json`](presets/coverage_matrix.json) (zero competitor links in public gallery) |
+| Verified Playable Video Demos | **17** | 4 Studio v2 films (1080p 2D, 1080p Paper-Cutout, 1080p 3D, 3:00 Doc) + 13 Batch 1 MP4 demos in [`docs/gallery/`](docs/gallery/) |
+| Production Engine Modes | **3** | `pure_code` (default free local), `ai_assisted` (opt-in external), `hybrid_code_ai` |
+| Hardware Profiles | **3** | `cpu`, `gpu`, `lightweight` + Blender & Manim script adapters |
+| Core Executable Preset Library | **57** | 19 categories, 19 hero frames render-verified in [`presets/verified_manifest.json`](presets/verified_manifest.json) |
 | Programmatic Camera Moves | **24** | [`eratrace/camera.py`](eratrace/camera.py) |
 | Phoneme Lip-Sync Visemes | **10 + REST** | Local `espeak-ng` IPA + energy alignment in [`eratrace/phonemes.py`](eratrace/phonemes.py) |
 | Procedural SFX / Foley Types | **9** | Pure Python/NumPy in [`eratrace/audio.py`](eratrace/audio.py) |
-| Automated Pytest Suite | **29 passed** | Verified locally via `python3 -m pytest -v` |
+| Automated Pytest Suite | **33 passed** | Verified locally via `python3 -m pytest -v` |
+| Expansion Status | **Batch 1 Complete** | Additional style families (stickman 10–30s films, horror film, ink/woodcut/risograph, pixel RPG film, Manim & Blender executions) queued for resumable next batches — **no stable `v1.0.0` release published yet**. |
 
 ---
 

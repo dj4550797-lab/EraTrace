@@ -1,0 +1,296 @@
+{
+  "watercolor_botanical": {
+    "ok": true,
+    "style_id": "watercolor_botanical",
+    "video": "docs/gallery/media/watercolor_botanical.mp4",
+    "thumb": "docs/gallery/thumbs/watercolor_botanical.png",
+    "gif": "docs/gallery/previews/watercolor_botanical.gif",
+    "contact_sheet": {
+      "ok": true,
+      "path": "docs/gallery/qa/watercolor_botanical.jpg",
+      "sampled_frames": 8,
+      "blank_frames": 0,
+      "avg_visual_std": 30.35
+    },
+    "media": {
+      "ok": true,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 960,
+      "height": 540,
+      "fps": 10.0,
+      "video_duration_s": 10.0,
+      "audio_codec": "aac",
+      "audio_duration_s": 10.0,
+      "av_sync_delta_s": 0.0,
+      "size_bytes": 205048
+    },
+    "frames": 100,
+    "elapsed_s": 37.49,
+    "meta": {
+      "id": "watercolor_botanical",
+      "name": "Watercolor Botanical Wash",
+      "cat": "Traditional Media",
+      "engine": "canvas_2d",
+      "engine_mode": "pure_code",
+      "hw": "Lightweight/CPU",
+      "fx": null,
+      "sfx": "wind_ambience",
+      "prompt": "Paint a blooming cherry branch with wet-on-wet translucent watercolor pigment washes on textured cotton paper."
+    },
+    "source_file": "eratrace/web/studio2d_pack.html?style=watercolor_botanical",
+    "render_command": "python3 scripts/render_batch1.py --group 2d"
+  },
+  "impasto_oil": {
+    "ok": true,
+    "style_id": "impasto_oil",
+    "video": "docs/gallery/media/impasto_oil.mp4",
+    "thumb": "docs/gallery/thumbs/impasto_oil.png",
+    "gif": "docs/gallery/previews/impasto_oil.gif",
+    "contact_sheet": {
+      "ok": true,
+      "path": "docs/gallery/qa/impasto_oil.jpg",
+      "sampled_frames": 8,
+      "blank_frames": 0,
+      "avg_visual_std": 50.68
+    },
+    "media": {
+      "ok": true,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 960,
+      "height": 540,
+      "fps": 10.0,
+      "video_duration_s": 10.0,
+      "audio_codec": "aac",
+      "audio_duration_s": 10.0,
+      "av_sync_delta_s": 0.0,
+      "size_bytes": 1737028
+    },
+    "frames": 100,
+    "elapsed_s": 82.74,
+    "meta": {
+      "id": "impasto_oil",
+      "name": "Impasto Oil Painting",
+      "cat": "Traditional Media",
+      "engine": "canvas_2d",
+      "engine_mode": "pure_code",
+      "hw": "Lightweight/CPU",
+      "fx": null,
+      "sfx": "wind_ambience",
+      "prompt": "Animate 1,600 directional palette-knife brushstrokes forming a swirling twilight sky and glowing harbor reflection."
+    },
+    "source_file": "eratrace/web/studio2d_pack.html?style=impasto_oil",
+    "render_command": "python3 scripts/render_batch1.py --group 2d"
+  },
+  "manga_action": {
+    "ok": true,
+    "style_id": "manga_action",
+    "video": "docs/gallery/media/manga_action.mp4",
+    "thumb": "docs/gallery/thumbs/manga_action.png",
+    "gif": "docs/gallery/previews/manga_action.gif",
+    "contact_sheet": {
+      "ok": true,
+      "path": "docs/gallery/qa/manga_action.jpg",
+      "sampled_frames": 8,
+      "blank_frames": 0,
+      "avg_visual_std": 82.98
+    },
+    "media": {
+      "ok": true,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 960,
+      "height": 540,
+      "fps": 10.0,
+      "video_duration_s": 10.0,
+      "audio_codec": "aac",
+      "audio_duration_s": 10.0,
+      "av_sync_delta_s": 0.0,
+      "size_bytes": 2477518
+    },
+    "frames": 100,
+    "elapsed_s": 34.92,
+    "meta": {
+      "id": "manga_action",
+      "name": "Manga & Screentone Cel Action",
+      "cat": "Manga & Anime",
+      "engine": "canvas_2d",
+      "engine_mode": "pure_code",
+      "hw": "Lightweight/CPU",
+      "fx": null,
+      "sfx": "impact",
+      "prompt": "Deliver a dramatic monochrome manga reveal with halftone corner shading, radial speed lines, and a vermilion slash."
+    },
+    "source_file": "eratrace/web/studio2d_pack.html?style=manga_action",
+    "render_command": "python3 scripts/render_batch1.py --group 2d"
+  },
+  "thermal_infrared": {
+    "ok": true,
+    "style_id": "thermal_infrared",
+    "video": "docs/gallery/media/thermal_infrared.mp4",
+    "thumb": "docs/gallery/thumbs/thermal_infrared.png",
+    "gif": "docs/gallery/previews/thermal_infrared.gif",
+    "contact_sheet": {
+      "ok": true,
+      "path": "docs/gallery/qa/thermal_infrared.jpg",
+      "sampled_frames": 8,
+      "blank_frames": 0,
+      "avg_visual_std": 39.07
+    },
+    "media": {
+      "ok": true,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 960,
+      "height": 540,
+      "fps": 10.0,
+      "video_duration_s": 10.0,
+      "audio_codec": "aac",
+      "audio_duration_s": 10.0,
+      "av_sync_delta_s": 0.0,
+      "size_bytes": 137169
+    },
+    "frames": 100,
+    "elapsed_s": 23.08,
+    "meta": {
+      "id": "thermal_infrared",
+      "name": "Thermal Infrared Imaging",
+      "cat": "Scientific & Sensors",
+      "engine": "canvas_2d",
+      "engine_mode": "pure_code",
+      "hw": "Lightweight/CPU",
+      "fx": null,
+      "sfx": "heartbeat",
+      "prompt": "Visualize a walking figure in false-color ironbow thermal infrared with core heat glow, footstep trail, and calibrated scale bar."
+    },
+    "source_file": "eratrace/web/studio2d_pack.html?style=thermal_infrared",
+    "render_command": "python3 scripts/render_batch1.py --group 2d"
+  },
+  "microscopic_bio": {
+    "ok": true,
+    "style_id": "microscopic_bio",
+    "video": "docs/gallery/media/microscopic_bio.mp4",
+    "thumb": "docs/gallery/thumbs/microscopic_bio.png",
+    "gif": "docs/gallery/previews/microscopic_bio.gif",
+    "contact_sheet": {
+      "ok": true,
+      "path": "docs/gallery/qa/microscopic_bio.jpg",
+      "sampled_frames": 8,
+      "blank_frames": 0,
+      "avg_visual_std": 37.73
+    },
+    "media": {
+      "ok": true,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 960,
+      "height": 540,
+      "fps": 10.0,
+      "video_duration_s": 10.0,
+      "audio_codec": "aac",
+      "audio_duration_s": 10.0,
+      "av_sync_delta_s": 0.0,
+      "size_bytes": 226311
+    },
+    "frames": 100,
+    "elapsed_s": 37.06,
+    "meta": {
+      "id": "microscopic_bio",
+      "name": "Microscopic Bioluminescence",
+      "cat": "Medical & Bio",
+      "engine": "canvas_2d",
+      "engine_mode": "pure_code",
+      "hw": "Lightweight/CPU",
+      "fx": null,
+      "sfx": "chime",
+      "prompt": "Render translucent dividing cells with shallow-DoF bokeh, glowing nuclei, and floating organelles under dark-field illumination."
+    },
+    "source_file": "eratrace/web/studio2d_pack.html?style=microscopic_bio",
+    "render_command": "python3 scripts/render_batch1.py --group 2d"
+  },
+  "newsroom_broadcast": {
+    "ok": true,
+    "style_id": "newsroom_broadcast",
+    "video": "docs/gallery/media/newsroom_broadcast.mp4",
+    "thumb": "docs/gallery/thumbs/newsroom_broadcast.png",
+    "gif": "docs/gallery/previews/newsroom_broadcast.gif",
+    "contact_sheet": {
+      "ok": true,
+      "path": "docs/gallery/qa/newsroom_broadcast.jpg",
+      "sampled_frames": 8,
+      "blank_frames": 0,
+      "avg_visual_std": 49.39
+    },
+    "media": {
+      "ok": true,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 960,
+      "height": 540,
+      "fps": 10.0,
+      "video_duration_s": 10.0,
+      "audio_codec": "aac",
+      "audio_duration_s": 10.0,
+      "av_sync_delta_s": 0.0,
+      "size_bytes": 210727
+    },
+    "frames": 100,
+    "elapsed_s": 22.75,
+    "meta": {
+      "id": "newsroom_broadcast",
+      "name": "Editorial Newsroom Broadcast",
+      "cat": "Motion & Newsroom",
+      "engine": "canvas_2d",
+      "engine_mode": "pure_code",
+      "hw": "Lightweight/CPU",
+      "fx": null,
+      "sfx": "whoosh",
+      "prompt": "Produce a glassmorphic broadcast briefing with animated comparison bars, kinetic rules, and a scrolling news ticker."
+    },
+    "source_file": "eratrace/web/studio2d_pack.html?style=newsroom_broadcast",
+    "render_command": "python3 scripts/render_batch1.py --group 2d"
+  },
+  "vhs_archive": {
+    "ok": true,
+    "style_id": "vhs_archive",
+    "video": "docs/gallery/media/vhs_archive.mp4",
+    "thumb": "docs/gallery/thumbs/vhs_archive.png",
+    "gif": "docs/gallery/previews/vhs_archive.gif",
+    "contact_sheet": {
+      "ok": true,
+      "path": "docs/gallery/qa/vhs_archive.jpg",
+      "sampled_frames": 8,
+      "blank_frames": 0,
+      "avg_visual_std": 29.54
+    },
+    "media": {
+      "ok": true,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 960,
+      "height": 540,
+      "fps": 10.0,
+      "video_duration_s": 10.0,
+      "audio_codec": "aac",
+      "audio_duration_s": 10.0,
+      "av_sync_delta_s": 0.0,
+      "size_bytes": 2220725
+    },
+    "frames": 100,
+    "elapsed_s": 19.22,
+    "meta": {
+      "id": "vhs_archive",
+      "name": "VHS / CRT Analog Archive",
+      "cat": "Film & Retro",
+      "engine": "canvas_2d+ffmpeg",
+      "engine_mode": "pure_code",
+      "hw": "Lightweight/CPU",
+      "fx": "vhs_analog",
+      "sfx": "paper_rustle",
+      "prompt": "Create a 1987 archival tape treatment with SMPTE bars, tracking jitter, OSD timecode, and FFmpeg chromatic aberration."
+    },
+    "source_file": "eratrace/web/studio2d_pack.html?style=vhs_archive",
+    "render_command": "python3 scripts/render_batch1.py --group 2d"
+  }
+}

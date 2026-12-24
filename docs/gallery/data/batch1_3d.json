@@ -1,0 +1,254 @@
+{
+  "product_commercial": {
+    "ok": true,
+    "style_id": "product_commercial",
+    "video": "docs/gallery/media/product_commercial.mp4",
+    "thumb": "docs/gallery/thumbs/product_commercial.png",
+    "gif": "docs/gallery/previews/product_commercial.gif",
+    "contact_sheet": {
+      "ok": true,
+      "path": "docs/gallery/qa/product_commercial.jpg",
+      "sampled_frames": 8,
+      "blank_frames": 0,
+      "avg_visual_std": 33.93
+    },
+    "media": {
+      "ok": true,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 960,
+      "height": 540,
+      "fps": 8.0,
+      "video_duration_s": 10.0,
+      "audio_codec": "aac",
+      "audio_duration_s": 10.0,
+      "av_sync_delta_s": 0.0,
+      "size_bytes": 309316
+    },
+    "frames": 80,
+    "elapsed_s": 69.26,
+    "meta": {
+      "id": "product_commercial",
+      "name": "Dark Studio Product Commercial",
+      "cat": "Commercial CGI",
+      "engine": "three_js",
+      "engine_mode": "pure_code",
+      "hw": "CPU/GPU",
+      "fx": null,
+      "sfx": "chime",
+      "prompt": "Create a sleek 10s dark-studio commercial orbiting a brushed-gold and matte-black audio capsule with rim light and ACES filmic grading."
+    },
+    "source_file": "eratrace/web/studio3d_pack.html?style=product_commercial",
+    "render_command": "python3 scripts/render_batch1.py --group 3d"
+  },
+  "arch_daylight": {
+    "ok": true,
+    "style_id": "arch_daylight",
+    "video": "docs/gallery/media/arch_daylight.mp4",
+    "thumb": "docs/gallery/thumbs/arch_daylight.png",
+    "gif": "docs/gallery/previews/arch_daylight.gif",
+    "contact_sheet": {
+      "ok": true,
+      "path": "docs/gallery/qa/arch_daylight.jpg",
+      "sampled_frames": 8,
+      "blank_frames": 0,
+      "avg_visual_std": 50.35
+    },
+    "media": {
+      "ok": true,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 960,
+      "height": 540,
+      "fps": 8.0,
+      "video_duration_s": 10.0,
+      "audio_codec": "aac",
+      "audio_duration_s": 10.0,
+      "av_sync_delta_s": 0.0,
+      "size_bytes": 299332
+    },
+    "frames": 80,
+    "elapsed_s": 32.16,
+    "meta": {
+      "id": "arch_daylight",
+      "name": "Architectural Daylight Pavilion",
+      "cat": "Architecture",
+      "engine": "three_js",
+      "engine_mode": "pure_code",
+      "hw": "CPU/GPU",
+      "fx": null,
+      "sfx": "wind_ambience",
+      "prompt": "Render a sunlit cantilevered glass-and-timber pavilion beside a rippling reflecting pool with crisp architectural shadows."
+    },
+    "source_file": "eratrace/web/studio3d_pack.html?style=arch_daylight",
+    "render_command": "python3 scripts/render_batch1.py --group 3d"
+  },
+  "lidar_scan": {
+    "ok": true,
+    "style_id": "lidar_scan",
+    "video": "docs/gallery/media/lidar_scan.mp4",
+    "thumb": "docs/gallery/thumbs/lidar_scan.png",
+    "gif": "docs/gallery/previews/lidar_scan.gif",
+    "contact_sheet": {
+      "ok": true,
+      "path": "docs/gallery/qa/lidar_scan.jpg",
+      "sampled_frames": 8,
+      "blank_frames": 0,
+      "avg_visual_std": 48.36
+    },
+    "media": {
+      "ok": true,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 960,
+      "height": 540,
+      "fps": 8.0,
+      "video_duration_s": 10.0,
+      "audio_codec": "aac",
+      "audio_duration_s": 10.0,
+      "av_sync_delta_s": 0.0,
+      "size_bytes": 4333635
+    },
+    "frames": 80,
+    "elapsed_s": 25.59,
+    "meta": {
+      "id": "lidar_scan",
+      "name": "LiDAR Point-Cloud Survey",
+      "cat": "Scientific & Sensors",
+      "engine": "three_js",
+      "engine_mode": "pure_code",
+      "hw": "CPU/GPU",
+      "fx": null,
+      "sfx": "chime",
+      "prompt": "Scan a stepped monument with 28,000 elevation-colored LiDAR points and a sweeping cyan horizontal laser plane."
+    },
+    "source_file": "eratrace/web/studio3d_pack.html?style=lidar_scan",
+    "render_command": "python3 scripts/render_batch1.py --group 3d"
+  },
+  "exploded_cutaway": {
+    "ok": true,
+    "style_id": "exploded_cutaway",
+    "video": "docs/gallery/media/exploded_cutaway.mp4",
+    "thumb": "docs/gallery/thumbs/exploded_cutaway.png",
+    "gif": "docs/gallery/previews/exploded_cutaway.gif",
+    "contact_sheet": {
+      "ok": true,
+      "path": "docs/gallery/qa/exploded_cutaway.jpg",
+      "sampled_frames": 8,
+      "blank_frames": 0,
+      "avg_visual_std": 35.72
+    },
+    "media": {
+      "ok": true,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 960,
+      "height": 540,
+      "fps": 8.0,
+      "video_duration_s": 10.0,
+      "audio_codec": "aac",
+      "audio_duration_s": 10.0,
+      "av_sync_delta_s": 0.0,
+      "size_bytes": 195483
+    },
+    "frames": 80,
+    "elapsed_s": 21.08,
+    "meta": {
+      "id": "exploded_cutaway",
+      "name": "Engineering Exploded Cutaway",
+      "cat": "Engineering",
+      "engine": "three_js",
+      "engine_mode": "pure_code",
+      "hw": "CPU/GPU",
+      "fx": null,
+      "sfx": "whoosh",
+      "prompt": "Explode an axial turbine assembly along its central shaft showing rotor blades, combustion glow ring, casing, and copper nozzle."
+    },
+    "source_file": "eratrace/web/studio3d_pack.html?style=exploded_cutaway",
+    "render_command": "python3 scripts/render_batch1.py --group 3d"
+  },
+  "voxel_island": {
+    "ok": true,
+    "style_id": "voxel_island",
+    "video": "docs/gallery/media/voxel_island.mp4",
+    "thumb": "docs/gallery/thumbs/voxel_island.png",
+    "gif": "docs/gallery/previews/voxel_island.gif",
+    "contact_sheet": {
+      "ok": true,
+      "path": "docs/gallery/qa/voxel_island.jpg",
+      "sampled_frames": 8,
+      "blank_frames": 0,
+      "avg_visual_std": 61.22
+    },
+    "media": {
+      "ok": true,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 960,
+      "height": 540,
+      "fps": 8.0,
+      "video_duration_s": 10.0,
+      "audio_codec": "aac",
+      "audio_duration_s": 10.0,
+      "av_sync_delta_s": 0.0,
+      "size_bytes": 387791
+    },
+    "frames": 80,
+    "elapsed_s": 26.68,
+    "meta": {
+      "id": "voxel_island",
+      "name": "Voxel Diorama Floating Island",
+      "cat": "Voxel & Retro",
+      "engine": "three_js",
+      "engine_mode": "pure_code",
+      "hw": "CPU/GPU",
+      "fx": null,
+      "sfx": "wind_ambience",
+      "prompt": "Orbit a floating voxel sanctuary island featuring a cascading waterfall, pine tree, glowing cabin, and drifting clouds."
+    },
+    "source_file": "eratrace/web/studio3d_pack.html?style=voxel_island",
+    "render_command": "python3 scripts/render_batch1.py --group 3d"
+  },
+  "globe_satellite": {
+    "ok": true,
+    "style_id": "globe_satellite",
+    "video": "docs/gallery/media/globe_satellite.mp4",
+    "thumb": "docs/gallery/thumbs/globe_satellite.png",
+    "gif": "docs/gallery/previews/globe_satellite.gif",
+    "contact_sheet": {
+      "ok": true,
+      "path": "docs/gallery/qa/globe_satellite.jpg",
+      "sampled_frames": 8,
+      "blank_frames": 0,
+      "avg_visual_std": 28.23
+    },
+    "media": {
+      "ok": true,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 960,
+      "height": 540,
+      "fps": 8.0,
+      "video_duration_s": 10.0,
+      "audio_codec": "aac",
+      "audio_duration_s": 10.0,
+      "av_sync_delta_s": 0.0,
+      "size_bytes": 328894
+    },
+    "frames": 80,
+    "elapsed_s": 18.37,
+    "meta": {
+      "id": "globe_satellite",
+      "name": "3D Globe & Satellite Telemetry",
+      "cat": "Maps & Space",
+      "engine": "three_js",
+      "engine_mode": "pure_code",
+      "hw": "CPU/GPU",
+      "fx": null,
+      "sfx": "riser",
+      "prompt": "Build an orbiting 3D Earth globe with Fresnel atmosphere, glowing Great-Circle routes, starfield, and passing satellite."
+    },
+    "source_file": "eratrace/web/studio3d_pack.html?style=globe_satellite",
+    "render_command": "python3 scripts/render_batch1.py --group 3d"
+  }
+}
