@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>EraTrace Stylized 3D Engine</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #101622; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./node_modules/three/build/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+const params = new URLSearchParams(window.location.search);
+const WIDTH = parseInt(params.get('w') || '1280', 10);
+const HEIGHT = parseInt(params.get('h') || '720', 10);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(WIDTH, HEIGHT);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0xe6c8a8, 0.0175);
+
+const camera = new THREE.PerspectiveCamera(44, WIDTH / HEIGHT, 0.1, 220);
+
+// === Procedural Canvas Textures ===
+function makePlasterTexture(baseHex, streakHex) {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = baseHex;
+  g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 600; i++) {
+    g.fillStyle = i % 2 === 0 ? streakHex : 'rgba(255,250,240,0.08)';
+    g.fillRect(Math.random() * 256, Math.random() * 256, 4 + Math.random() * 14, 2 + Math.random() * 8);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function makeRoofTexture(hexA, hexB) {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = hexA; g.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y += 16) {
+    for (let x = (y % 32 === 0 ? 0 : 12); x < 256; x += 24) {
+      g.fillStyle = Math.random() > 0.35 ? hexB : hexA;
+      g.fillRect(x, y, 21, 13);
+      g.fillStyle = 'rgba(0,0,0,0.18)';
+      g.fillRect(x, y + 13, 21, 3);
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(2, 2);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function makeStoneTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#9e958a'; g.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y += 24) {
+    const off = (y / 24) % 2 === 0 ? 0 : 20;
+    for (let x = -20; x < 280; x += 40) {
+      const shade = 135 + Math.floor(Math.random() * 42);
+      g.fillStyle = `rgb(${shade}, ${shade - 8}, ${shade - 18})`;
+      g.fillRect(x + off + 2, y + 2, 36, 20);
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(3, 1.5);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+// === Painterly Atmospheric Sky Dome Shader ===
+const skyGeo = new THREE.SphereGeometry(140, 32, 20);
+const skyMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide,
+  uniforms: {
+    topColor: { value: new THREE.Color(0x3a6fa0) },
+    midColor: { value: new THREE.Color(0xd99e75) },
+    botColor: { value: new THREE.Color(0xf6dfb8) },
+    sunDir:   { value: new THREE.Vector3(0.55, 0.28, -0.78).normalize() },
+  },
+  vertexShader: `
+    varying vec3 vWorld;
+    void main() {
+      vec4 wp = modelMatrix * vec4(position, 1.0);
+      vWorld = wp.xyz;
+      gl_Position = projectionMatrix * viewMatrix * wp;
+    }
+  `,
+  fragmentShader: `
+    uniform vec3 topColor;
+    uniform vec3 midColor;
+    uniform vec3 botColor;
+    uniform vec3 sunDir;
+    varying vec3 vWorld;
+    void main() {
+      vec3 dir = normalize(vWorld);
+      float h = clamp(dir.y * 1.15, 0.0, 1.0);
+      vec3 col = mix(botColor, midColor, smoothstep(0.0, 0.28, h));
+      col = mix(col, topColor, smoothstep(0.22, 0.85, h));
+      float sunAmt = max(dot(dir, sunDir), 0.0);
+      col += vec3(1.0, 0.86, 0.56) * pow(sunAmt, 14.0) * 0.45;
+      col += vec3(1.0, 0.96, 0.84) * pow(sunAmt, 220.0) * 0.95;
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `,
+});
+scene.add(new THREE.Mesh(skyGeo, skyMat));
+
+// === Cinematic Lighting Rig ===
+const hemi = new THREE.HemisphereLight(0xcde2f7, 0x705844, 0.85);
+scene.add(hemi);
+
+const sun = new THREE.DirectionalLight(0xffdfb0, 2.25);
+sun.position.set(18, 16, -14);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.near = 2;
+sun.shadow.camera.far = 65;
+sun.shadow.camera.left = -22;
+sun.shadow.camera.right = 22;
+sun.shadow.camera.top = 20;
+sun.shadow.camera.bottom = -20;
+sun.shadow.bias = -0.0005;
+scene.add(sun);
+
+const fillLight = new THREE.DirectionalLight(0x88b4e6, 0.55);
+fillLight.position.set(-14, 10, 14);
+scene.add(fillLight);
+
+// === Sculpted River Valley Terrain ===
+const terrainGeo = new THREE.PlaneGeometry(110, 110, 64, 64);
+terrainGeo.rotateX(-Math.PI / 2);
+const posAttr = terrainGeo.attributes.position;
+for (let i = 0; i < posAttr.count; i++) {
+  const x = posAttr.getX(i);
+  const z = posAttr.getZ(i);
+  const river = Math.abs(x + Math.sin(z * 0.08) * 1.4);
+  let y = 0;
+  if (river < 3.6) {
+    y = -1.25 + (river / 3.6) * 0.45;
+  } else if (river < 6.0) {
+    y = -0.8 + ((river - 3.6) / 2.4) * 1.15;
+  } else {
+    y = 0.35 + Math.sin(x * 0.14) * 0.35 + Math.max(0, (Math.abs(z) - 8) * 0.10);
+    if (Math.abs(x) > 12) y += (Math.abs(x) - 12) * 0.22 + Math.sin(z * 0.18 + x * 0.1) * 0.8;
+  }
+  posAttr.setY(i, y);
+}
+terrainGeo.computeVertexNormals();
+const terrainMat = new THREE.MeshStandardMaterial({ color: 0x6f8b52, roughness: 0.92, metalness: 0.02 });
+const terrain = new THREE.Mesh(terrainGeo, terrainMat);
+terrain.receiveShadow = true;
+scene.add(terrain);
+
+// Distant smooth rolling mountain ridge silhouette ring
+const ridgeGeo = new THREE.CylinderGeometry(48, 52, 16, 64, 4, true);
+const rPos = ridgeGeo.attributes.position;
+for (let i = 0; i < rPos.count; i++) {
+  const vx = rPos.getX(i), vy = rPos.getY(i), vz = rPos.getZ(i);
+  if (vy > 0) {
+    const a = Math.atan2(vz, vx);
+    const bump = 4.2 * Math.sin(a * 5.0 + 0.4) + 2.8 * Math.cos(a * 9.0 - 1.1) + 1.4 * Math.sin(a * 15.0);
+    rPos.setY(i, 4.5 + bump);
+  } else {
+    rPos.setY(i, -2.5);
+  }
+}
+ridgeGeo.computeVertexNormals();
+const ridgeMat = new THREE.MeshStandardMaterial({ color: 0x6c7c8f, roughness: 0.96, side: THREE.BackSide });
+scene.add(new THREE.Mesh(ridgeGeo, ridgeMat));
+
+// === Animated Shimmering River Water Shader ===
+const waterGeo = new THREE.PlaneGeometry(16, 110, 24, 64);
+waterGeo.rotateX(-Math.PI / 2);
+const waterMat = new THREE.ShaderMaterial({
+  uniforms: {
+    uTime: { value: 0 },
+    deepColor: { value: new THREE.Color(0x1f5a75) },
+    shallowColor: { value: new THREE.Color(0x4ea3b0) },
+    sunColor: { value: new THREE.Color(0xffe1a8) },
+  },
+  vertexShader: `
+    uniform float uTime;
+    varying vec2 vUv;
+    varying vec3 vWorld;
+    void main() {
+      vUv = uv;
+      vec3 p = position;
+      p.y += sin(p.z * 0.9 + uTime * 2.1) * 0.05 + cos(p.x * 1.4 - uTime * 1.6) * 0.03;
+      vec4 wp = modelMatrix * vec4(p, 1.0);
+      vWorld = wp.xyz;
+      gl_Position = projectionMatrix * viewMatrix * wp;
+    }
+  `,
+  fragmentShader: `
+    uniform float uTime;
+    uniform vec3 deepColor;
+    uniform vec3 shallowColor;
+    uniform vec3 sunColor;
+    varying vec2 vUv;
+    varying vec3 vWorld;
+    void main() {
+      float edge = abs(vUv.x - 0.5) * 2.0;
+      vec3 col = mix(deepColor, shallowColor, smoothstep(0.45, 0.96, edge));
+      float flow1 = sin(vWorld.z * 3.6 + uTime * 2.6 + sin(vWorld.x * 1.2) * 1.6);
+      float flow2 = sin(vWorld.z * 6.2 - uTime * 1.8 + cos(vWorld.x * 2.1) * 1.2);
+      float band = smoothstep(0.76, 0.98, (flow1 * 0.6 + flow2 * 0.4));
+      float centerGlow = 1.0 - smoothstep(0.0, 0.75, abs(vUv.x - 0.5) * 2.0);
+      col += sunColor * band * centerGlow * 0.28;
+      float foam = smoothstep(0.86, 0.98, edge) * (0.4 + 0.6 * smoothstep(0.2, 0.9, flow1));
+      col = mix(col, vec3(0.86, 0.93, 0.95), foam * 0.32);
+      gl_FragColor = vec4(col, 0.95);
+    }
+  `,
+  transparent: true,
+});
+const water = new THREE.Mesh(waterGeo, waterMat);
+water.position.y = -0.35;
+scene.add(water);
+
+// === Iconic Arched Stone Bridge ===
+const stoneMat = new THREE.MeshStandardMaterial({ map: makeStoneTexture(), roughness: 0.88, metalness: 0.04 });
+const bridgeGroup = new THREE.Group();
+const deckPts = [];
+const segs = 14;
+for (let i = 0; i <= segs; i++) {
+  const u = (i / segs) * 2 - 1; // -1..1
+  const x = u * 6.2;
+  const y = 0.32 + (1 - u * u) * 1.55;
+  deckPts.push({ x, y });
+}
+for (let i = 0; i < segs; i++) {
+  const a = deckPts[i], b = deckPts[i + 1];
+  const mx = (a.x + b.x) * 0.5, my = (a.y + b.y) * 0.5;
+  const len = Math.hypot(b.x - a.x, b.y - a.y);
+  const ang = Math.atan2(b.y - a.y, b.x - a.x);
+  const slab = new THREE.Mesh(new THREE.BoxGeometry(len + 0.14, 0.52, 3.1), stoneMat);
+  slab.position.set(mx, my - 0.24, 0);
+  slab.rotation.z = ang;
+  slab.castShadow = true; slab.receiveShadow = true;
+  bridgeGroup.add(slab);
+
+  // Parapet walls on both sides
+  for (const sz of [-1.42, 1.42]) {
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(len + 0.08, 0.72, 0.26), stoneMat);
+    rail.position.set(mx, my + 0.36, sz);
+    rail.rotation.z = ang;
+    rail.castShadow = true; rail.receiveShadow = true;
+    bridgeGroup.add(rail);
+  }
+}
+// Stone piers
+for (const px of [-4.6, 4.6]) {
+  const pier = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.2, 3.4), stoneMat);
+  pier.position.set(px, -0.35, 0);
+  pier.castShadow = true; pier.receiveShadow = true;
+  bridgeGroup.add(pier);
+}
+
+// Warm glowing bridge lanterns
+const lampMeshes = [];
+const lampIron = new THREE.MeshStandardMaterial({ color: 0x1e222a, metalness: 0.65, roughness: 0.4 });
+const lampGlass = new THREE.MeshStandardMaterial({ color: 0xfff0b8, emissive: 0xffb347, emissiveIntensity: 2.2 });
+for (const lx of [-3.4, 0.0, 3.4]) {
+  const ly = 0.32 + (1 - (lx / 6.2) ** 2) * 1.55;
+  for (const sz of [-1.42, 1.42]) {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 1.85, 8), lampIron);
+    post.position.set(lx, ly + 1.55, sz);
+    post.castShadow = true;
+    bridgeGroup.add(post);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 10), lampGlass);
+    bulb.position.set(lx, ly + 2.55, sz);
+    bridgeGroup.add(bulb);
+    lampMeshes.push(bulb);
+  }
+}
+const bridgeLight = new THREE.PointLight(0xffc266, 6.5, 14, 1.6);
+bridgeLight.position.set(0, 4.2, 0);
+bridgeGroup.add(bridgeLight);
+scene.add(bridgeGroup);
+
+// === Painterly Village Cottages ===
+function addHouse(x, z, w, h, d, wallHex, roofHex, rotY = 0) {
+  const g = new THREE.Group();
+  const wallMat = new THREE.MeshStandardMaterial({ map: makePlasterTexture(wallHex, 'rgba(90,65,45,0.08)'), roughness: 0.9 });
+  const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat);
+  body.position.y = h * 0.5;
+  body.castShadow = true; body.receiveShadow = true;
+  g.add(body);
+
+  // Pitched gabled roof
+  const rMat = new THREE.MeshStandardMaterial({ map: makeRoofTexture(roofHex, '#9e4731'), roughness: 0.85 });
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(Math.max(w, d) * 0.78, h * 0.58, 4), rMat);
+  roof.rotation.y = Math.PI / 4;
+  roof.scale.set(w / Math.max(w, d) * 1.08, 1.0, d / Math.max(w, d) * 1.08);
+  roof.position.y = h + h * 0.28;
+  roof.castShadow = true;
+  g.add(roof);
+
+  // Timber beam trim + glowing shuttered windows
+  const beamMat = new THREE.MeshStandardMaterial({ color: 0x4b3526, roughness: 0.85 });
+  const winMat = new THREE.MeshStandardMaterial({ color: 0xffe49e, emissive: 0xffa838, emissiveIntensity: 0.85 });
+  for (const wx of [-w * 0.24, w * 0.24]) {
+    const win = new THREE.Mesh(new THREE.BoxGeometry(w * 0.22, h * 0.26, 0.08), winMat);
+    win.position.set(wx, h * 0.58, d * 0.5 + 0.02);
+    g.add(win);
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(w * 0.28, h * 0.30, 0.04), beamMat);
+    frame.position.set(wx, h * 0.58, d * 0.5 + 0.005);
+    g.add(frame);
+  }
+  const door = new THREE.Mesh(new THREE.BoxGeometry(w * 0.22, h * 0.38, 0.08), beamMat);
+  door.position.set(0, h * 0.19, d * 0.5 + 0.02);
+  g.add(door);
+
+  g.position.set(x, 0.35, z);
+  g.rotation.y = rotY;
+  scene.add(g);
+}
+
+addHouse(-9.5, -3.5, 3.8, 3.4, 3.4, '#efe0c6', '#b85037', 0.22);
+addHouse(-10.8, 2.2, 3.2, 4.1, 3.2, '#e8c4b0', '#964234', -0.14);
+addHouse(9.4, -3.0, 4.2, 3.8, 3.6, '#f2e4ce', '#486075', -0.25);
+addHouse(11.0, 3.4, 3.5, 3.2, 3.2, '#dfc8a4', '#b85a36', 0.18);
+addHouse(-8.8, -9.2, 4.0, 3.6, 3.5, '#e8d6be', '#8d4332', 0.08);
+addHouse(8.8, -9.5, 3.8, 4.2, 3.4, '#ebd5bd', '#3e5466', -0.12);
+
+// === Rich Multi-Cluster Autumn & Evergreen Trees ===
+const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4f3928, roughness: 0.94 });
+const foliageColors = [0xd96832, 0xe8a238, 0xb83c34, 0x5c8549, 0x476b3b];
+function addTree(x, z, s = 1.0, colIdx = 0) {
+  const g = new THREE.Group();
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18 * s, 0.28 * s, 1.8 * s, 7), trunkMat);
+  trunk.position.y = 0.9 * s;
+  trunk.castShadow = true;
+  g.add(trunk);
+  const fMat = new THREE.MeshStandardMaterial({ color: foliageColors[colIdx % foliageColors.length], roughness: 0.82 });
+  const clusters = [
+    [0, 2.2, 0, 1.05], [-0.62, 1.85, 0.35, 0.78], [0.58, 1.9, -0.3, 0.76], [0.1, 2.85, 0.15, 0.72]
+  ];
+  for (const [cx, cy, cz, r] of clusters) {
+    const puff = new THREE.Mesh(new THREE.DodecahedronGeometry(r * s, 1), fMat);
+    puff.position.set(cx * s, cy * s, cz * s);
+    puff.castShadow = true; puff.receiveShadow = true;
+    g.add(puff);
+  }
+  g.position.set(x, 0.32, z);
+  scene.add(g);
+}
+
+const treeSpots = [
+  [-6.8, -2.6, 1.15, 0], [-7.4, 3.8, 1.05, 1], [6.6, -2.2, 1.18, 2], [7.6, 4.2, 1.0, 0],
+  [-13.5, -1.0, 1.35, 3], [13.5, -1.2, 1.4, 4], [-11.5, -7.2, 1.2, 1], [12.0, -6.8, 1.25, 0],
+  [-6.2, -8.5, 0.95, 3], [6.5, -8.0, 1.05, 1], [-8.0, 7.6, 1.1, 2], [8.2, 7.8, 1.15, 3],
+];
+for (const [tx, tz, ts, tc] of treeSpots) addTree(tx, tz, ts, tc);
+
+// === Drifting 3D Autumn Leaves ===
+const leafGeo = new THREE.PlaneGeometry(0.18, 0.11);
+const leaves = [];
+for (let i = 0; i < 48; i++) {
+  const lm = new THREE.MeshBasicMaterial({ color: foliageColors[i % 3], side: THREE.DoubleSide });
+  const m = new THREE.Mesh(leafGeo, lm);
+  m.userData = {
+    bx: (Math.random() - 0.5) * 20,
+    by: 1.5 + Math.random() * 6.5,
+    bz: (Math.random() - 0.5) * 14,
+    sp: 0.6 + Math.random() * 0.9,
+    ph: Math.random() * Math.PI * 2,
+  };
+  scene.add(m);
+  leaves.push(m);
+}
+
+// === Sculpted 3D Articulated Characters ===
+function createCharacter3D(cfg) {
+  const root = new THREE.Group();
+  const coatMat = new THREE.MeshStandardMaterial({ color: cfg.top, roughness: 0.72 });
+  const pantMat = new THREE.MeshStandardMaterial({ color: cfg.bottom, roughness: 0.80 });
+  const skinMat = new THREE.MeshStandardMaterial({ color: cfg.skin, roughness: 0.65 });
+  const hairMat = new THREE.MeshStandardMaterial({ color: cfg.hair, roughness: 0.78 });
+  const accMat  = new THREE.MeshStandardMaterial({ color: cfg.accent, roughness: 0.62 });
+  const shoeMat = new THREE.MeshStandardMaterial({ color: 0x1e222a, roughness: 0.58 });
+
+  // Torso coat
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.24, 0.44, 6, 12), coatMat);
+  torso.position.y = 1.02;
+  torso.castShadow = true;
+  root.add(torso);
+
+  // Coat skirt flare
+  const hem = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.30, 0.30, 12), coatMat);
+  hem.position.y = 0.72;
+  hem.castShadow = true;
+  root.add(hem);
+
+  // Scarf loop + tail
+  let scarfTail = null;
+  if (cfg.scarf) {
+    const scarfRing = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.06, 8, 16), accMat);
+    scarfRing.rotation.x = Math.PI / 2;
+    scarfRing.position.y = 1.32;
+    root.add(scarfRing);
+    scarfTail = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.36, 0.05), accMat);
+    scarfTail.position.set(-0.08, 1.15, -0.22);
+    scarfTail.rotation.x = 0.35;
+    root.add(scarfTail);
+  }
+
+  // Head + eyes + hair/cap
+  const headGroup = new THREE.Group();
+  headGroup.position.y = 1.62;
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.23, 18, 16), skinMat);
+  head.castShadow = true;
+  headGroup.add(head);
+
+  const eyeMat = new THREE.MeshStandardMaterial({ color: 0x14161c, roughness: 0.2 });
+  for (const ex of [-0.075, 0.075]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.028, 10, 8), eyeMat);
+    eye.position.set(ex, 0.02, 0.205);
+    headGroup.add(eye);
+  }
+  const mouth = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.022, 0.02), new THREE.MeshStandardMaterial({ color: 0x6b222a }));
+  mouth.position.set(0, -0.075, 0.21);
+  headGroup.add(mouth);
+
+  if (cfg.cap) {
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.56), accMat);
+    cap.position.y = 0.03;
+    headGroup.add(cap);
+    const visor = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.035, 0.20), coatMat);
+    visor.position.set(0, 0.04, 0.22);
+    headGroup.add(visor);
+  } else {
+    const hair = new THREE.Mesh(new THREE.SphereGeometry(0.245, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.65), hairMat);
+    hair.position.set(0, 0.02, -0.02);
+    headGroup.add(hair);
+  }
+  root.add(headGroup);
+
+  // Articulated arms & legs (pivoted at shoulder/hip!)
+  function makeLimb(mat, r, len, tipMat) {
+    const piv = new THREE.Group();
+    const seg = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 4, 8), mat);
+    seg.position.y = -len * 0.5 - r * 0.5;
+    seg.castShadow = true;
+    piv.add(seg);
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(r * 1.15, 8, 8), tipMat);
+    tip.position.y = -len - r * 0.8;
+    piv.add(tip);
+    return piv;
+  }
+
+  const lArm = makeLimb(coatMat, 0.07, 0.42, skinMat);
+  lArm.position.set(-0.30, 1.24, 0);
+  const rArm = makeLimb(coatMat, 0.07, 0.42, skinMat);
+  rArm.position.set(0.30, 1.24, 0);
+  const lLeg = makeLimb(pantMat, 0.085, 0.48, shoeMat);
+  lLeg.position.set(-0.12, 0.64, 0);
+  const rLeg = makeLimb(pantMat, 0.085, 0.48, shoeMat);
+  rLeg.position.set(0.12, 0.64, 0);
+
+  root.add(lArm, rArm, lLeg, rLeg);
+  scene.add(root);
+  return { root, headGroup, mouth, lArm, rArm, lLeg, rLeg, scarfTail };
+}
+
+const aarav = createCharacter3D({ top: 0xd95d39, bottom: 0x1f3a52, skin: 0xe6b892, hair: 0x1f1817, accent: 0xf4b942, scarf: true, cap: true });
+const maya  = createCharacter3D({ top: 0x1c8c89, bottom: 0x252b3f, skin: 0xecc19b, hair: 0x1e1a24, accent: 0xf6c95e, scarf: false, cap: false });
+
+function bridgeY(x) {
+  const u = Math.max(-1, Math.min(1, x / 6.2));
+  return 0.32 + (1 - u * u) * 1.55;
+}
+
+window.setFrameState = function(state) {
+  const t = state.t || 0;
+  const p = state.progress || 0;
+  const shot = state.shot || 'establish';
+
+  waterMat.uniforms.uTime.value = t;
+  bridgeLight.intensity = 6.0 + Math.sin(t * 4.0) * 0.5;
+
+  // Drift autumn leaves gently
+  for (const lf of leaves) {
+    const d = lf.userData;
+    lf.position.set(
+      d.bx + Math.sin(t * 0.8 + d.ph) * 1.4,
+      ((d.by - t * d.sp) % 7.5 + 7.5) % 7.5 + 0.8,
+      d.bz + Math.cos(t * 0.6 + d.ph) * 1.2
+    );
+    lf.rotation.set(t * 1.6 + d.ph, t * 1.1, d.ph);
+  }
+
+  // Characters animate across the arched stone bridge!
+  const ax = -2.8 + p * 2.4;
+  const mx =  1.4 - p * 0.8;
+  aarav.root.position.set(ax, bridgeY(ax), 0.15);
+  aarav.root.rotation.y = Math.PI * 0.48;
+  maya.root.position.set(mx, bridgeY(mx), -0.15);
+  maya.root.rotation.y = -Math.PI * 0.52;
+
+  const walk = Math.sin(t * 5.6);
+  aarav.lLeg.rotation.x = walk * 0.52;
+  aarav.rLeg.rotation.x = -walk * 0.52;
+  aarav.lArm.rotation.x = -walk * 0.40;
+  aarav.rArm.rotation.x = walk * 0.36;
+  if (aarav.scarfTail) aarav.scarfTail.rotation.x = 0.32 + Math.sin(t * 6.0) * 0.18;
+
+  const talkOpen = state.lip_open || 0;
+  maya.mouth.scale.y = 0.6 + talkOpen * 2.8;
+  aarav.mouth.scale.y = 0.6 + (state.speaker === 'aarav' ? talkOpen * 2.8 : 0);
+
+  if (shot === 'wave' || shot === 'finale') {
+    maya.rArm.rotation.z = -2.4 + Math.sin(t * 7.5) * 0.35;
+    aarav.rArm.rotation.z = -0.35;
+    aarav.lArm.rotation.x = -0.4;
+    maya.lLeg.rotation.x = 0; maya.rLeg.rotation.x = 0;
+  } else {
+    maya.rArm.rotation.z = -0.12;
+    maya.lArm.rotation.x = Math.sin(t * 2.6) * 0.25;
+  }
+
+  // Cinematic 3D camera choreography
+  if (shot === 'establish') {
+    const x = -7.2 + p * 4.4;
+    const y = 5.4 - p * 1.4;
+    const z = 11.4 - p * 3.0;
+    camera.position.set(x, y, z);
+    camera.lookAt(-0.4, 2.3, 0);
+  } else if (shot === 'tracking') {
+    camera.position.set(ax + 1.4, 3.0 + Math.sin(t * 1.4) * 0.12, 5.4 - p * 1.2);
+    camera.lookAt((ax + mx) * 0.5, 2.5, 0);
+  } else { // crane out finale
+    const ang = -0.35 + p * 0.85;
+    const r = 6.2 + p * 7.8;
+    camera.position.set(Math.sin(ang) * r, 3.1 + p * 4.8, Math.cos(ang) * r);
+    camera.lookAt(0, 2.2, 0);
+  }
+
+  renderer.render(scene, camera);
+  return true;
+};
+
+// Render initial default frame
+window.setFrameState({ t: 0.4, progress: 0.1, shot: 'establish', lip_open: 0.3 });
+window.__ERATRACE_READY__ = true;
+</script>
+</body>
+</html>

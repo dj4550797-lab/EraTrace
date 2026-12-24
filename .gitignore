@@ -8,6 +8,8 @@ __pycache__/
 venv/
 build/
 dist/
+eratrace/web/node_modules/
+benchmark_renders/
 
 # EraTrace workspace / temp renders
 .eratrace_cache/

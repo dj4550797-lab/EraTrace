@@ -50,8 +50,21 @@ def render_single_frame(
     frame_idx: int = 12,
     lip_open: float = 0.25,
     lip_wide: float = 0.55,
+    lip_info: Optional[Dict[str, float]] = None,
 ) -> Image.Image:
     """Dispatch single frame to the appropriate free local rendering engine."""
+    studio_eng = scene.get("studio_engine") or preset.get("style_params", {}).get("studio_engine")
+    lip = lip_info or {"viseme": "EH" if lip_open > 0.25 else "REST", "open": lip_open, "wide": lip_wide, "teeth": 0.3, "tongue": 0.2}
+    if studio_eng == "midcentury":
+        from .midcentury_2d import render_midcentury_frame
+        return render_midcentury_frame(width, height, scene, cast, t_local, duration_s, frame_idx, lip_info=lip)
+    if studio_eng == "papercut_v2":
+        from .papercut_v2 import render_papercut_frame
+        return render_papercut_frame(width, height, scene, cast, t_local, duration_s, frame_idx, lip_info=lip)
+    if studio_eng == "documentary_v2":
+        from .documentary_v2 import render_documentary_frame
+        return render_documentary_frame(width, height, scene, cast, t_local, duration_s, frame_idx, lip_info=lip)
+
     engine = preset.get("engine", "cairo")
     if engine == "pixel":
         return render_pixel_frame(width, height, preset, scene, cast, t_local, duration_s, frame_idx, lip_open, lip_wide)

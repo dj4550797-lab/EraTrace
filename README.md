@@ -5,40 +5,82 @@
 <h1 align="center">EraTrace</h1>
 <p align="center">
   <strong>Universal Open-Source AI Video Production Skill — by Flixora</strong><br/>
-  One installable agent skill for channel strategy, fact-checked scripting, storyboarding, 24 cinematic camera moves, 2-bone IK character animation, procedural foley, lip-sync, subtitles, chunked long-form rendering, automated QA, and YouTube SEO — powered strictly by free local code.
+  One installable agent skill for channel strategy, fact-checked scripting, storyboarding, 24 cinematic camera moves, multi-view sculpted character animation, IPA phoneme lip-sync, tactile paper-cutout dioramas, stylized Three.js WebGL2 3D worlds, broadcast documentary maps, procedural foley, automated QA, and YouTube SEO — powered strictly by free local code.
 </p>
 
 <p align="center">
   <strong>License:</strong> MIT &nbsp;•&nbsp;
-  <strong>Engine Policy:</strong> 100% Free Local CPU &nbsp;•&nbsp;
-  <strong>Paid APIs Required:</strong> Zero &nbsp;•&nbsp;
+  <strong>Status:</strong> Pre-release (awaiting v1.0.0 approval) &nbsp;•&nbsp;
+  <strong>Paid APIs:</strong> Zero &nbsp;•&nbsp;
   <strong>Telemetry:</strong> None
 </p>
 
 ---
 
-## Real Rendered Visual Gallery (19 Categories)
+## Multi-View Studio Character Turnaround (Front / 3/4 / Side / Rear)
 
-Every frame below was rendered locally by EraTrace's own executable Python/Cairo/NumPy/3D engines inside this repository — **no AI image generators, no mockups, no fake screenshots**.
+Original sculpted outfits (belted trench coat, satchel, scarf, cap, glasses, bob hair, articulated hands & fingers, grounded shoes, and 10-viseme phoneme mouth interiors) — rendered procedurally by [`eratrace/renderer/studio_character.py`](eratrace/renderer/studio_character.py):
 
-![EraTrace 19-Category Visual Engine Gallery](assets/previews/gallery_19_categories.png)
+![EraTrace Studio v2.2 Multi-View Character Turnaround](assets/previews/character_turnaround_v2.png)
 
-## Real Rendered Animated Short Preview & QA Sheet
+---
 
-Rendered directly from [`examples/short_story.json`](examples/short_story.json) (`paper_night_lantern`, `9:16`, offline `espeak-ng` draft voice + lip-sync + procedural foley + `iris` & `paper_tear` transitions):
+## Real Rendered Studio v2 Benchmarks (No Mockups, No Paid APIs)
+
+All four productions below were rendered locally inside this repository using **strictly free local engines** (Cairo, NumPy, Three.js r188 WebGL2 via SwiftShader, eSpeak NG offline IPA/narration, and FFmpeg 6.1.1).
+
+### 1. Mid-Century Cinematic 2D Story (15s @ 1920×1080, 24 fps)
+Three distinct painted gouache environments (`boulevard` → `courtyard` fountain → `riverside` dusk), sunbeams, wrought-iron balconies, awnings, and multi-view articulated cast.
 
 <table>
   <tr>
-    <td align="center" width="38%">
-      <img src="assets/previews/short_story_demo.gif" alt="Real rendered EraTrace 9:16 animated short preview" width="240" /><br/>
-      <sub>Real rendered 9:16 preview GIF (7.25s, 3 scenes)</sub>
-    </td>
-    <td align="center" width="62%">
-      <img src="assets/previews/short_story_qa.jpg" alt="EraTrace automated 8-frame QA contact sheet" width="100%" /><br/>
-      <sub>Automated 8-frame QA contact sheet (0 blank frames, 0.15s A/V sync delta, IK pass)</sub>
-    </td>
+    <td align="center" width="44%"><img src="assets/previews/demo_midcentury_15s.gif" alt="15s Mid-Century 2D animated preview" width="100%" /><br/><sub>Real 15s Mid-Century 2D animation</sub></td>
+    <td align="center" width="56%"><img src="assets/previews/qa_midcentury_2d_1080p.jpg" alt="1080p Mid-Century 2D QA contact sheet" width="100%" /><br/><sub>8-frame QA contact sheet (0 blank, 0.0s A/V delta)</sub></td>
   </tr>
 </table>
+
+### 2. Tactile Paper-Cutout Diorama (15s @ 1920×1080, 24 fps / 12 fps puppet cadence)
+Seamless procedural cotton-fiber cardstock grain, deckle-edge ridges, multi-depth soft shadows, hanging moon & clouds on craft threads, glowing cottage windows, and brass-brad jointed puppets.
+
+<table>
+  <tr>
+    <td align="center" width="44%"><img src="assets/previews/demo_papercut_15s.gif" alt="15s Paper-Cutout animated preview" width="100%" /><br/><sub>Real 15s tactile paper-cutout animation</sub></td>
+    <td align="center" width="56%"><img src="assets/previews/qa_papercut_v2_1080p.jpg" alt="1080p Paper-Cutout QA contact sheet" width="100%" /><br/><sub>8-frame QA contact sheet (0 blank, 0.0s A/V delta)</sub></td>
+  </tr>
+</table>
+
+### 3. Detailed Stylized 3D Animation — Three.js WebGL2 (15s @ 1920×1080, 8 fps CPU SwiftShader)
+Real 3D geometry, GLSL atmospheric sky dome, flowing water ripple shader with shoreline foam, `PCFSoftShadowMap` sunlight, arched stone bridge with glowing lamps, village cottages, autumn foliage clusters, drifting 3D leaves, and articulated 3D cast.
+
+<table>
+  <tr>
+    <td align="center" width="44%"><img src="assets/previews/demo_stylized_3d_15s.gif" alt="15s Three.js WebGL2 3D animated preview" width="100%" /><br/><sub>Real 15s Three.js WebGL2 3D animation</sub></td>
+    <td align="center" width="56%"><img src="assets/previews/qa_stylized_3d_1080p.jpg" alt="1080p 3D QA contact sheet" width="100%" /><br/><sub>8-frame QA contact sheet (0 blank, 0.0s A/V delta)</sub></td>
+  </tr>
+</table>
+
+### 4. Broadcast Documentary & Cartographic Atlas (3:00 / 180s @ 1280×720, 12 fps)
+12 chaptered scenes combining theatrical serif title slates, Indian Ocean cartographic atlas with monsoon wind streamlines & trade routes, animated timelines, illustrative data charts, archival source dossiers, and host briefings with **Professor Kabira** & **Nova**.
+
+![3-Minute Documentary QA Contact Sheet](assets/previews/qa_documentary_3min.jpg)
+
+---
+
+## Verified Benchmark Results (Measured on This Host)
+
+Host: Linux x86_64, 4 vCPUs, 15.64 GB RAM, CPU-only (SwiftShader software WebGL2), FFmpeg 6.1.1, eSpeak NG 1.51.
+
+| Production | Resolution / FPS | Duration | Frames | Render Time | Size | A/V Sync Δ | Blank Frames |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `01_midcentury_2d_1080p.mp4` | `1920×1080 @ 24 fps` | 15.0 s | 360 | 75.5 s | 3.33 MB | **0.0 s** | **0** |
+| `02_papercut_v2_1080p.mp4` | `1920×1080 @ 24 fps` | 15.0 s | 360 | 87.3 s | 3.70 MB | **0.0 s** | **0** |
+| `03_stylized_3d_1080p.mp4` | `1920×1080 @ 8 fps` | 15.0 s | 120 | 217.6 s | 4.76 MB | **0.0 s** | **0** |
+| `04_documentary_3min.mp4` | `1280×720 @ 12 fps` | **180.0 s (3:00)** | 2,160 | 160.0 s | 16.88 MB | **0.0 s** | **0** |
+
+> **Honest Known Polish Notes Found During Visual QA:**
+> - On `02_papercut_v2_1080p.mp4` Act III (`wave` while holding a lantern), Maya's raised wrist overlaps eyebrow height slightly.
+> - On `04_documentary_3min.mp4`, the initial `archive_dossier` render clipped the last 2 letters of *"Navigation Dossier"*; this has been fixed in [`documentary_v2.py`](eratrace/renderer/documentary_v2.py) and re-verified via [`sample_dossier_fixed.png`](assets/previews/sample_dossier_fixed.png).
+> - Three.js 1080p renders run at ~0.55 fps on CPU-only SwiftShader; hardware GPUs run substantially faster (not benchmarked here).
 
 ---
 
@@ -46,51 +88,39 @@ Rendered directly from [`examples/short_story.json`](examples/short_story.json) 
 
 | Metric | Value | Notes |
 | --- | --- | --- |
-| Visual Categories | **19** | All 19 categories backed by executable engines |
-| Implemented Executable Presets | **57** | 3 distinct parameter presets per category |
-| Render-Verified Hero Presets | **19** | Recorded in [`presets/verified_manifest.json`](presets/verified_manifest.json) |
-| Long-Term Catalog Target | 500+ | Tracked honestly as roadmap (`443` remaining — not claimed as built) |
-| Programmatic Camera Moves | **24** | Implemented in [`eratrace/camera.py`](eratrace/camera.py) |
-| Procedural SFX / Foley Types | **9** | Pure Python/NumPy synthesis in [`eratrace/audio.py`](eratrace/audio.py) |
-| Automated Pytest Suite | **26 passed** | Verified locally via `python3 -m pytest -v` |
+| Specialized Studio Engines | **4 v2 + 3 core** | Mid-Century 2D, Paper-Cutout v2, Three.js WebGL2 3D, Documentary Atlas + Cairo/Pixel/CPU-3D core |
+| Visual Preset Categories | **19** | All 19 categories executable |
+| Implemented Executable Presets | **57** | 19 hero presets render-verified in [`presets/verified_manifest.json`](presets/verified_manifest.json) |
+| Long-Term Catalog Target | 500+ | Roadmap target only (`443` remaining — not claimed as built) |
+| Programmatic Camera Moves | **24** | [`eratrace/camera.py`](eratrace/camera.py) |
+| Phoneme Lip-Sync Visemes | **10 + REST** | Local `espeak-ng` IPA + energy alignment in [`eratrace/phonemes.py`](eratrace/phonemes.py) |
+| Procedural SFX / Foley Types | **9** | Pure Python/NumPy in [`eratrace/audio.py`](eratrace/audio.py) |
+| Automated Pytest Suite | **29 passed** | Verified locally via `python3 -m pytest -v` |
 
 ---
 
-## Key Capabilities
+## Additional 19-Category Core Engine Gallery
 
-- **Universal Agent Skill Spec:** Root [`SKILL.md`](SKILL.md) + Antigravity workspace entry [`.agents/skills/eratrace/SKILL.md`](.agents/skills/eratrace/SKILL.md) + progressive-disclosure [`references/`](references/).
-- **Cross-Agent Portable Installer:** Supports **Google Antigravity**, **Gemini CLI**, **OpenAI Codex**, **Claude Code**, **Cursor**, **ChatGPT** (instructions pack), and generic Agent Skills hosts.
-- **Strict Free Local Engine:** Zero external image/video APIs, zero required API keys, zero automatic paid fallback, zero telemetry.
-- **Capability Detection Before Production:** Probes CPU, RAM, disk, FFmpeg, Cairo, Pillow/RAQM, NumPy, SciPy, eSpeak NG, Node, Chrome, and system fonts first (`python3 -m eratrace doctor`).
-- **Channel Intelligence (Zero Fabrication):** Onboarding audit, evidence-based 0–100 rubric scoring, 10 trending-slot candidates (explicitly marked for live verification when offline), 10 evergreen topics, 10 niche opportunities, and `topics.jsonl` duplicate tracking. Never invents RPM, analytics, or live trend data.
-- **Full Production Director:** Research/fact-checking labels (`verified`, `disputed`, `unverified`, `fiction`), narrative blueprints for Shorts, 5–10m videos, 30m documentaries, and long-form films, plus persistent original cast (`Aarav`, `Maya`, `Professor Kabira`, `Pip`, `Nova`).
-- **Real Animation Engines:**
-  - **Cairo 2D** — cartoon, paper cutout, ink, archive documentary, stickman, horror, sci-viz, animated maps, motion graphics, whiteboard, stop motion (12fps stepped), environments, historical, anime-inspired, hybrid.
-  - **Pixel Art** — true virtual pixel buffer with Bayer dithering and quantized IK sprites.
-  - **Pure-CPU 3D / 2.5D / Isometric** — perspective & isometric projection, Lambert directional light, fog, ink outlines, and 2D articulated cast cards inside 3D worlds.
-- **2-Bone Analytic IK & Lip-Sync:** Law-of-cosines IK with strict reach clamping, 13 actions, facial emotions, blinking, draped scarf physics, and speech-energy/ZCR lip-sync.
-- **Three Explicit Modes:** `PLAN_ONLY` (strictly zero rendering), `PREVIEW` (fast draft + QA sheet), and `FULL_RENDER` (chunked SHA-256 cached render, atomic checkpoints, bounded retries, `--resume` crash recovery).
-- **Audio & Captions:** Optional user narration, optional offline `espeak-ng` draft voice, optional licensed BGM (**off by default**), safe-margin overlay captions, and SRT/VTT/ASS export.
-- **Automated QA & SEO:** FFprobe decode check, A/V sync delta, blank-frame check, IK invariants, prop continuity audit, subtitle monotonicity, 5 title options, chaptered description from real timings, tags ≤ 500 chars, thumbnail extraction, and disclosure checklist.
+![EraTrace 19-Category Visual Engine Gallery](assets/previews/gallery_19_categories.png)
 
 ---
 
 ## Quick Start
 
 ```bash
-# 1. Check your local environment
+# 1. Check host capabilities (CPU, RAM, disk, FFmpeg, Cairo, RAQM, eSpeak NG, Node/Chrome)
 python3 -m eratrace doctor
 
-# 2. Browse the honest visual catalog
-python3 -m eratrace catalog --summary
-
-# 3. Validate a 30-minute blueprint with ZERO rendering
+# 2. Validate a 30-minute blueprint with ZERO rendering (PLAN_ONLY)
 python3 -m eratrace plan --project examples/documentary_blueprint.json --mode PLAN_ONLY
 
-# 4. Render a real 9:16 preview + contact sheet + SRT/VTT/ASS
+# 3. Render a fast preview + QA contact sheet + SRT/VTT/ASS
 python3 -m eratrace preview --project examples/short_story.json --out out/short_preview.mp4
 
-# 5. Run the automated QA test suite
+# 4. Run the Studio v2 benchmark suite (2D 1080p, Paper-Cutout 1080p, 3D WebGL2 1080p, 3-min Doc)
+python3 scripts/render_benchmarks.py --only all
+
+# 5. Run automated tests
 python3 -m pytest -v
 ```
 
@@ -109,19 +139,10 @@ python3 installers/install.py --agent chatgpt     --target /path/to/output
 
 ## Documentation
 
-- [Installation Guide](docs/INSTALL.md)
-- [Usage Examples](docs/USAGE.md)
-- [Architecture Overview](docs/ARCHITECTURE.md)
-- [Visual Preset Catalog](docs/VISUAL_CATALOG.md)
-- [System Requirements](docs/SYSTEM_REQUIREMENTS.md)
-- [Troubleshooting](docs/TROUBLESHOOTING.md)
-- [Contributing Guide](CONTRIBUTING.md)
-- [Security Policy](SECURITY.md)
-- [Changelog](CHANGELOG.md)
-- [Third-Party License Notices](THIRD_PARTY_NOTICES.md)
-
----
+- [Installation Guide](docs/INSTALL.md) · [Usage Examples](docs/USAGE.md) · [Architecture](docs/ARCHITECTURE.md)
+- [Visual Catalog](docs/VISUAL_CATALOG.md) · [System Requirements](docs/SYSTEM_REQUIREMENTS.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
+- [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md) · [Changelog](CHANGELOG.md) · [Third-Party Notices](THIRD_PARTY_NOTICES.md)
 
 ## License
 
-EraTrace's original source code, skill instructions, visual presets, character designs, examples, and brand assets are created by **Flixora** and released under the [MIT License](LICENSE). Third-party runtime dependencies retain their respective licenses as documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+EraTrace's original code, skill instructions, visual designs, character sheets, examples, and branding are created by **Flixora** under the [MIT License](LICENSE). Third-party runtime dependencies (including optional MIT-licensed **Three.js**, FFmpeg, Cairo, Pillow, NumPy, SciPy, and eSpeak NG) retain their respective licenses as documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

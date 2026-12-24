@@ -23,7 +23,8 @@ EraTrace does **not** bundle proprietary assets, paid templates, or third-party 
 | **FFmpeg** (`ffmpeg`, `ffprobe`) | LGPL-2.1+ (or GPL-2.0+ if built with `--enable-gpl` / `libx264`) | Video/audio encoding, concat assembly, decode verification | Invoked strictly as an external subprocess. Users redistributing binaries containing GPL-enabled FFmpeg builds must comply with FFmpeg's GPL terms. |
 | **eSpeak NG** (`espeak-ng`) | GPL-3.0+ | Optional offline draft text-to-speech | Invoked strictly as an external subprocess only when the user requests offline draft TTS. |
 | **Cairo** (`libcairo2`) | LGPL-2.1-only OR MPL-1.1 | Vector graphics library used by `pycairo` | Dynamically linked system library. |
-| **Chromium / Playwright** | BSD-3-Clause / Apache-2.0 | Optional headless WebGL / HTML5 stage rendering | Not required for core CPU rendering pipeline. |
+| **Chromium / Playwright** | BSD-3-Clause / Apache-2.0 | Optional headless WebGL2 / HTML5 stage rendering | Not required for core CPU 2D pipeline; enables high-detail 3D rendering when present. |
+| **Three.js** (`three`) | MIT | Optional procedural WebGL2 3D rendering library | Installed locally under `eratrace/web/` for stylized 3D environments; pure-CPU fallback remains available. |
 
 ## System Fonts (Used Locally, Not Bundled)
 
