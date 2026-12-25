@@ -234,7 +234,7 @@ def render_upstream_html_demo(
             url = f"http://127.0.0.1:{port}/{rel_to_root}{qs}"
             page.goto(url, wait_until="domcontentloaded", timeout=25000)
             try:
-                page.wait_for_function("window.READY === true || window.__STAGE_READY__ === true", timeout=10000)
+                page.wait_for_function("window.READY === true || window.__STAGE_READY__ === true", timeout=25000)
             except Exception as exc:
                 raise RuntimeError("Upstream diagnostic did not expose a ready hook") from exc
 

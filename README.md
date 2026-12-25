@@ -118,6 +118,66 @@ Host: Linux x86_64, 4 vCPUs, 15.64 GB RAM, CPU-only (SwiftShader software WebGL2
 
 ---
 
+## Exact 5-Repo 40-Second Native-Engine Showcases (Same Skill = Same Exact Output)
+
+Every 40.0-second video below was rendered **offline** directly by the **exact real isolated MIT upstream engine** inside [`engines_upstream/`](engines_upstream/) via EraTrace's unified CLI (`14` engines, zero Cairo downgrades, zero looping, zero paid APIs — full notices in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md), kept strictly separate from Flixora's **46 original demos**):
+
+### 1. `explainer-video` — 40.0s (`ev:3d-globe-network` 20s + `ev:battle-map-tactics` 20s)
+<table>
+  <tr>
+    <td align="center" width="40%"><img src="docs/gallery/five_repos_40s/demo_02_explainer_video_40s.gif" alt="40s explainer-video animated preview" width="100%" /><br/><sub>Play <a href="https://dj4550797-lab.github.io/EraTrace/gallery/five_repos_40s/demo_02_explainer_video_40s.mp4">40.0s MP4</a> (3.16 MB, 0 errors)</sub></td>
+    <td align="center" width="60%"><img src="docs/gallery/five_repos_40s/demo_02_explainer_video_40s_qa.jpg" alt="40s explainer-video QA contact sheet" width="100%" /><br/><sub>Earth → NY–London → fiber cable → repeater → LEO sat → Cannae double envelopment</sub></td>
+  </tr>
+</table>
+
+### 2. `lemo-opuscar` (MIT code only) — 40.0s (`lo:bauhaus-shapes`, continuous from `FULL=52s`)
+<table>
+  <tr>
+    <td align="center" width="40%"><img src="docs/gallery/five_repos_40s/demo_01_lemo_opuscar_40s.gif" alt="40s lemo-opuscar animated preview" width="100%" /><br/><sub>Play <a href="https://dj4550797-lab.github.io/EraTrace/gallery/five_repos_40s/demo_01_lemo_opuscar_40s.mp4">40.0s MP4</a> (645 KB, 61.7s, 0 errors)</sub></td>
+    <td align="center" width="60%"><img src="docs/gallery/five_repos_40s/demo_01_lemo_opuscar_40s_qa.jpg" alt="40s lemo-opuscar QA contact sheet" width="100%" /><br/><sub>Continuous Bauhaus Constructivist compound-interest kinetic film</sub></td>
+  </tr>
+</table>
+
+### 3. `stickman-video-director` — 40.0s (`b10-window` 20s + `b5-causal-interruption` 10s + `b5-mei-event-relay` 10s)
+<table>
+  <tr>
+    <td align="center" width="40%"><img src="docs/gallery/five_repos_40s/demo_04_stickman_director_40s.gif" alt="40s stickman-video-director animated preview" width="100%" /><br/><sub>Play <a href="https://dj4550797-lab.github.io/EraTrace/gallery/five_repos_40s/demo_04_stickman_director_40s.mp4">40.0s MP4</a> (420 KB, 76.1s, 0 errors)</sub></td>
+    <td align="center" width="60%"><img src="docs/gallery/five_repos_40s/demo_04_stickman_director_40s_qa.jpg" alt="40s stickman-video-director QA contact sheet" width="100%" /><br/><sub>Moonlit IK window walk + dog-on-lap causal interruption + coffee-spill relay</sub></td>
+  </tr>
+</table>
+
+### 4. `claude-animation-skills` — 40.0s (10 × 4.0s exact native templates)
+<table>
+  <tr>
+    <td align="center" width="32%"><img src="docs/gallery/five_repos_40s/demo_03_claude_anim_40s.gif" alt="40s claude-animation-skills animated preview" width="100%" /><br/><sub>Play <a href="https://dj4550797-lab.github.io/EraTrace/gallery/five_repos_40s/demo_03_claude_anim_40s.mp4">40.0s MP4</a> (660 KB, 0 errors)</sub></td>
+    <td align="center" width="68%"><img src="docs/gallery/five_repos_40s/demo_03_claude_anim_40s_qa.jpg" alt="40s claude-animation-skills QA contact sheet" width="100%" /><br/><sub><code>kurzgesagt</code> · <code>anthropic</code> · <code>dan-koe</code> · <code>graph</code> · <code>minimalistic-graphics</code> · <code>ps2</code> · <code>map-route</code> · <code>low-poly</code> · <code>minecraft</code> · <code>breakdown</code></sub></td>
+  </tr>
+</table>
+
+### 5. `code-cartoon-skill` — 40.0s (`balloon.html`: `comic` + `pixel` + `bauhaus` + `flow`)
+<table>
+  <tr>
+    <td align="center" width="32%"><img src="docs/gallery/five_repos_40s/demo_05_code_cartoon_40s.gif" alt="40s code-cartoon-skill animated preview" width="100%" /><br/><sub>Play <a href="https://dj4550797-lab.github.io/EraTrace/gallery/five_repos_40s/demo_05_code_cartoon_40s.mp4">40.0s MP4</a> (2.24 MB, 0 errors)</sub></td>
+    <td align="center" width="68%"><img src="docs/gallery/five_repos_40s/demo_05_code_cartoon_40s_qa.jpg" alt="40s code-cartoon-skill QA contact sheet" width="100%" /><br/><sub>Halftone comic panels → sunset pixel RPG → Bauhaus poster → flow-field streamlines</sub></td>
+  </tr>
+</table>
+
+> **Reproduce exact same outputs from the EraTrace skill & CLI** (runtime-only deps stay gitignored under `engines_upstream/_runtime/`):
+> ```bash
+> npm --prefix engines_upstream/_runtime install three@0.170.0 gsap @napi-rs/canvas
+> npm --prefix engines_upstream/_runtime/three159 install three@0.159.0
+> python3 -m eratrace studio --engine upstream        --style ev:3d-globe-network --duration 20 --out ev_globe.mp4
+> python3 -m eratrace studio --engine upstream        --style lo:bauhaus-shapes   --duration 40 --out lo_bauhaus.mp4
+> python3 -m eratrace studio --engine stickman_native --style showcase_40s        --width 960 --height 540 --fps 8 --out svd_40s.mp4
+> python3 -m eratrace studio --engine claude_anim     --style showcase_40s        --width 540 --height 960 --fps 8 --out cas_40s.mp4
+> python3 -m eratrace studio --engine code_cartoon    --style comic --duration 12 --width 540 --height 960 --fps 6 --out cc_comic.mp4
+> # Resumable 40-second batch runner for all 229 pure-code upstream jobs:
+> python3 scripts/render_all_266_40s.py --dry-run
+> ```
+> *Honest scale note:* Rendering every single one of the **266** individual upstream styles × 40 seconds on CPU-only SwiftShader takes hundreds of CPU-hours and exceeds GitHub repo size limits; the 5 full **40.0s** exact-engine showcases above + 7 shorter audit MP4s are rendered and verified here, and [`scripts/render_all_266_40s.py`](scripts/render_all_266_40s.py) provides checkpointed resumable execution for local GPU hosts or CI runners.
+
+---
+
 ## Live MIT Upstream Engine Audit (Why We Wire Upstream Engines Directly)
 
 Instead of replacing mature upstream 3D/2D WebGL engines with simplified Cairo shapes, EraTrace runs the **real MIT-licensed upstream engines** inside [`engines_upstream/`](engines_upstream/) directly via `python3 -m eratrace studio --engine upstream --style <ev:slug|lo:slug>`:
@@ -156,14 +216,15 @@ Instead of replacing mature upstream 3D/2D WebGL engines with simplified Cairo s
 | --- | --- | --- |
 | Unified Catalog Entries | **315** | `46` verified original MP4; `260` source imported (not verified); `7` original engines awaiting demo; `1` native spec adapter awaiting demo; `1` excluded (`living-screencast`/Clawd) |
 | Verified Original Flixora MP4 Demos | **46** | Playable in [gallery](docs/gallery/) — zero upstream demo videos mixed in |
+| Exact 5-Repo 40s Native Showcases | **5** | Full **40.0s** each inside [`docs/gallery/five_repos_40s/`](docs/gallery/five_repos_40s/) (0 errors, 0 blank frames, MIT attributed) |
 | Live MIT Upstream Audit MP4s | **7** | Recorded offline inside [`docs/gallery/upstream_demos/`](docs/gallery/upstream_demos/) for capability audit (MIT attributed — NOT claimed as original Flixora art) |
 | Audited Pure-Code MIT Upstream Engines | **214 / 230** | Directly executable via `--engine upstream --style <ev:*\|lo:*>` (full audit in [`upstream_230_audit.json`](docs/gallery/data/upstream_230_audit.json)) |
 | Isolated MIT Upstream Suites | **8** | `explainer-video` (`132`), `lemo-opuscar` (`98` MIT code only), `stickman-video-director` (`20` presets), `claude-animation-skills` (`15` dirs), `pixelfx` (`266` FX modules), `earshot`, `claude-animated-shorts`, `code-cartoon-skill` |
-| Production CLI Engines | **11** | `web3d`, `web2d`, `batch2`, `batch3`, `midcentury`, `papercut`, `documentary`, `three3d`, `blender`, `manim`, **`upstream`** |
+| Production CLI Engines | **14** | `web3d`, `web2d`, `batch2`, `batch3`, `midcentury`, `papercut`, `documentary`, `three3d`, `blender`, `manim`, **`upstream`**, **`code_cartoon`**, **`claude_anim`**, **`stickman_native`** |
 | Production Engine Modes | **3** | `pure_code` (default free local), `ai_assisted` (opt-in external), `hybrid_code_ai` |
 | Programmatic Camera Moves | **24** | [`eratrace/camera.py`](eratrace/camera.py) |
 | Phoneme Lip-Sync Visemes | **10 + REST** | Local `espeak-ng` IPA + energy alignment in [`eratrace/phonemes.py`](eratrace/phonemes.py) |
-| Expansion Status | **Native & Upstream Integration in Progress** | Imported sources require original-scene authoring and verification — **no stable `v1.0.0` release published yet**. |
+| Expansion Status | **5-Repo 40s Native Parity Verified** | Resumable batch runner ready for remaining styles — **no stable `v1.0.0` release published yet**. |
 
 ---
 

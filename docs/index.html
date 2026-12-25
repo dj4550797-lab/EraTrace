@@ -104,6 +104,9 @@
     <div class="callout">
       <strong>Attribution &amp; Honesty Notice:</strong> The videos and 16-frame board below are captured offline from the real isolated <strong>MIT-licensed upstream engines</strong> inside <code>engines_upstream/</code> (<code>lemomo-ai/lemo-opuscar</code> code-only MIT and <code>doorlessai/explainer-video</code> MIT; full notices in <a href="https://github.com/dj4550797-lab/EraTrace/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>). They are <strong>NOT</strong> claimed as original Flixora artwork or stories. EraTrace runs these exact engines directly via <code>python3 -m eratrace studio --engine upstream --style &lt;id&gt;</code> instead of replacing them with simplified Cairo approximations.
     </div>
+    <h2 style="margin:12px 0 8px;">5 Exact-Engine 40-Second Showcases (1 per Repository)</h2>
+    <div class="grid" id="fiveReposGrid"></div>
+
     <h2 style="margin:12px 0 8px;">16 Live-Captured 1080p / 4K Upstream Engine Frames</h2>
     <img class="audit-board" src="gallery/upstream_demos/audit_board.png" alt="16 live-captured MIT upstream engine frames" loading="lazy" />
 
@@ -185,6 +188,7 @@ let MATRIX = null;
 let CATALOG = null;
 let UP_AUDIT = {};
 let UP_VIDEOS = [];
+let FIVE_40S = [];
 let activeCat = 'All';
 
 const STATUS = {
@@ -215,9 +219,10 @@ function renderStats() {
   const pureUp = upFlat.filter(x => x.class === 'pure_code_webgl_or_canvas').length;
   document.getElementById('stats').innerHTML = `
     <div class="stat"><strong>${verified}</strong> Original Flixora MP4s</div>
-    <div class="stat"><strong>${UP_VIDEOS.filter(v=>v.ok).length}</strong> Live MIT Upstream MP4s</div>
-    <div class="stat"><strong>${pureUp}/230</strong> Pure-Code Upstream Engines</div>
-    <div class="stat"><strong>${indexed}</strong> Indexed Styles (Not All Verified)</div>
+    <div class="stat"><strong>${FIVE_40S.filter(v=>v.ok).length}</strong> Exact 40s Repo Showcases</div>
+    <div class="stat"><strong>${UP_VIDEOS.filter(v=>v.ok).length}</strong> Audit MP4s</div>
+    <div class="stat"><strong>${pureUp}/230</strong> Pure-Code Upstream</div>
+    <div class="stat"><strong>${indexed}</strong> Indexed Styles</div>
     <div class="stat"><strong>$0</strong> Mandatory API Cost</div>
   `;
 }
@@ -408,11 +413,72 @@ function closeModal() {
   document.getElementById('modalBody').innerHTML = '';
 }
 
+function renderFiveRepos() {
+  const el = document.getElementById('fiveReposGrid');
+  if (!el) return;
+  const okItems = FIVE_40S.filter(v => v.ok);
+  if (!okItems.length) { el.innerHTML = ''; return; }
+  el.innerHTML = okItems.map(v => {
+    const webFile = v.file.replace(/^docs\//, '');
+    const slug = webFile.replace(/\.mp4$/, '');
+    const mb = v.size_bytes ? (v.size_bytes / 1048576).toFixed(2) + ' MB' : 'n/a';
+    const isPortrait = /^540x960/.test(v.res || '');
+    return `
+    <article class="card" onclick="openFiveRepoModal('${esc(v.repo)}')">
+      <div class="media-box ${isPortrait ? 'portrait' : ''}">
+        <img src="${esc(slug)}.gif" onerror="this.src='${esc(slug)}.png'" alt="${esc(v.repo)} 40s showcase" loading="lazy" />
+        <span class="tag-mit">40.0s EXACT</span>
+      </div>
+      <div class="card-body">
+        <span class="cat">${esc(v.license || 'MIT')}</span>
+        <h3>${esc(v.repo)}</h3>
+        <div class="meta-row">
+          <span class="chip chip-ok">${esc(v.dur || '40.0s')}</span>
+          <span class="chip">${mb}</span>
+          <span class="chip">${esc(v.res || '')}</span>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function openFiveRepoModal(repo) {
+  const v = FIVE_40S.find(x => x.repo === repo);
+  if (!v) return;
+  const webFile = v.file.replace(/^docs\//, '');
+  const slug = webFile.replace(/\.mp4$/, '');
+  const mb = v.size_bytes ? (v.size_bytes / 1048576).toFixed(2) + ' MB' : 'n/a';
+  const cliMap = {
+    'explainer-video': 'python3 -m eratrace studio --engine upstream --style ev:3d-globe-network --duration 20 --out ev_globe.mp4',
+    'lemo-opuscar': 'python3 -m eratrace studio --engine upstream --style lo:bauhaus-shapes --duration 40 --out lo_bauhaus.mp4',
+    'stickman-video-director': 'python3 -m eratrace studio --engine stickman_native --style showcase_40s --width 960 --height 540 --fps 8 --out svd_40s.mp4',
+    'claude-animation-skills': 'python3 -m eratrace studio --engine claude_anim --style showcase_40s --width 540 --height 960 --fps 8 --out cas_40s.mp4',
+    'code-cartoon-skill': 'python3 -m eratrace studio --engine code_cartoon --style comic --duration 12 --width 540 --height 960 --fps 6 --out cc_comic.mp4',
+  };
+  document.getElementById('modalBody').innerHTML = `
+    <button class="close-btn" onclick="closeModal()">Close ✕</button>
+    <span class="cat">EXACT 40.0s NATIVE ENGINE SHOWCASE • MIT UPSTREAM (NOT FLIXORA ORIGINAL ART)</span>
+    <h2 style="margin:6px 0 12px;">${esc(v.repo)} — ${esc(v.dur || '40.0s')}</h2>
+    <video controls playsinline poster="${esc(slug)}.png" src="${esc(webFile)}"></video>
+    <div class="meta-row" style="margin:12px 0;">
+      <span class="chip chip-ok">${esc(v.license || 'MIT')}</span>
+      <span class="chip">Size: ${mb}</span>
+      <span class="chip">Render Time: ${esc(v.elapsed_s ?? 'n/a')}s</span>
+      <span class="chip">Resolution: ${esc(v.res || '')}</span>
+    </div>
+    <p style="margin:10px 0 6px;"><strong>Reproduce exact same engine output via EraTrace CLI:</strong></p>
+    <pre>${esc(cliMap[v.repo] || 'python3 -m eratrace studio --list')}</pre>
+    <p><a href="${esc(slug)}_qa.jpg" target="_blank">Open 8-frame QA contact sheet</a></p>
+  `;
+  document.getElementById('modal').classList.add('open');
+}
+
 async function init() {
   try { STYLES = await (await fetch('gallery/data/gallery_index.json')).json(); } catch(e) { STYLES = []; }
   try { MATRIX = await (await fetch('gallery/data/coverage_matrix.json')).json(); } catch(e) { MATRIX = null; }
   try { UP_AUDIT = await (await fetch('gallery/data/upstream_230_audit.json')).json(); } catch(e) { UP_AUDIT = {}; }
   try { UP_VIDEOS = await (await fetch('gallery/upstream_demos/audit_videos.json')).json(); } catch(e) { UP_VIDEOS = []; }
+  try { FIVE_40S = await (await fetch('gallery/five_repos_40s/showcase_40s.json')).json(); } catch(e) { FIVE_40S = []; }
   try {
     CATALOG = await (await fetch('gallery/data/unified_catalog.json')).json();
     for (const key of Object.keys(CATALOG.summary.by_status || {})) {
@@ -426,7 +492,7 @@ async function init() {
     }
   } catch(e) { CATALOG = null; }
 
-  renderStats(); renderPills(); renderGrid(); renderUpstreamVideos(); renderUpstreamTable(); renderCatalog();
+  renderStats(); renderPills(); renderGrid(); renderFiveRepos(); renderUpstreamVideos(); renderUpstreamTable(); renderCatalog();
   if (MATRIX) {
     document.getElementById('matrixBody').innerHTML = MATRIX.families.map(f => `
       <tr>

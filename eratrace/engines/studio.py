@@ -122,6 +122,18 @@ STUDIO_ENGINES: Dict[str, Dict[str, Any]] = {
         ],
         "description": "Isolated MIT upstream HTML/Canvas/WebGL engines under engines_upstream/ (ev:* and lo:*, 214 audited pure-code entries).",
     },
+    "code_cartoon": {
+        "styles": ["balloon_40s", "book", "comic", "pixel", "chrome", "lowpoly", "flow", "ascii", "bauhaus"],
+        "description": "Exact isolated MIT code-cartoon-skill engine (balloon.html, 16 styles in one continuous film; requires three@0.159.0 runtime).",
+    },
+    "claude_anim": {
+        "styles": ["kurzgesagt", "anthropic", "dan-koe", "graph", "minimalistic-graphics", "vox", "map-route", "low-poly", "minecraft", "breakdown", "ps2", "roblox", "sims"],
+        "description": "Exact isolated MIT claude-animation-skills HTML/SVG/Three.js templates (requires runtime gsap + three@0.170.0).",
+    },
+    "stickman_native": {
+        "styles": ["showcase_40s", "b10-window", "b5-causal-interruption", "b5-mei-event-relay"],
+        "description": "Exact isolated MIT stickman-video-director native Canvas/SVG stages (requires runtime @napi-rs/canvas).",
+    },
 }
 
 _AUDIT_JSON = os.path.abspath(
@@ -374,6 +386,40 @@ def run_studio_render(
                 res.setdefault("warnings", []).append(
                     f"Audit notice: this upstream style is classified as '{audit_cls}' and may show missing optional assets offline."
                 )
+            return res
+
+        if eng == "code_cartoon":
+            from .five_repo_runner import render_code_cartoon_demo
+
+            res = render_code_cartoon_demo(
+                out_mp4, duration_s=duration_s, start_t=start_t, width=w, height=h, fps=f,
+                crf=cfg.crf, only_scenes=None if style == "balloon_40s" else style,
+                thumb_png=thumb_png, gif_path=gif_path, qa_jpg=contact_sheet_jpg,
+            )
+            res.update({"style_id": style, "engine": eng, "profile": cfg.profile, "engine_mode": engine_mode})
+            return res
+
+        if eng == "claude_anim":
+            from .five_repo_runner import render_claude_anim_40s, render_claude_anim_single
+
+            if style == "showcase_40s" or style == "all":
+                res = render_claude_anim_40s(
+                    out_mp4, width=w, height=h, fps=f, crf=cfg.crf,
+                    thumb_png=thumb_png, gif_path=gif_path, qa_jpg=contact_sheet_jpg,
+                )
+            else:
+                res = render_claude_anim_single(style, out_mp4, duration_s=duration_s, width=w, height=h, fps=f, crf=cfg.crf)
+            res.update({"style_id": style, "engine": eng, "profile": cfg.profile, "engine_mode": engine_mode})
+            return res
+
+        if eng == "stickman_native":
+            from .five_repo_runner import render_stickman_director_40s
+
+            res = render_stickman_director_40s(
+                out_mp4, width=w, height=h, fps=f, crf=cfg.crf,
+                thumb_png=thumb_png, gif_path=gif_path, qa_jpg=contact_sheet_jpg,
+            )
+            res.update({"style_id": style, "engine": eng, "profile": cfg.profile, "engine_mode": engine_mode})
             return res
 
         if eng in ("web3d", "web2d", "batch2"):

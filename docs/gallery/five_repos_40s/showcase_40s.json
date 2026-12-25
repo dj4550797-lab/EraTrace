@@ -1,0 +1,75 @@
+[
+  {
+    "repo": "lemo-opuscar",
+    "file": "docs/gallery/five_repos_40s/demo_01_lemo_opuscar_40s.mp4",
+    "res": "960x540@8fps",
+    "dur": "40.0s",
+    "ok": true,
+    "size_bytes": 659791,
+    "elapsed_s": 61.72,
+    "license": "MIT code only (LemoLab, docs excluded)",
+    "errs": []
+  },
+  {
+    "repo": "explainer-video",
+    "file": "docs/gallery/five_repos_40s/demo_02_explainer_video_40s.mp4",
+    "res": "960x540@8fps",
+    "dur": "40.0s",
+    "ok": true,
+    "size_bytes": 3312530,
+    "elapsed_s": 336.62,
+    "license": "MIT (upstream isolated)",
+    "errs": []
+  },
+  {
+    "repo": "stickman-video-director",
+    "file": "docs/gallery/five_repos_40s/demo_04_stickman_director_40s.mp4",
+    "res": "960x540@8fps",
+    "dur": "40.0s",
+    "ok": true,
+    "size_bytes": 429822,
+    "elapsed_s": 76.07,
+    "license": "MIT (upstream isolated)",
+    "errs": []
+  },
+  {
+    "repo": "claude-animation-skills",
+    "file": "docs/gallery/five_repos_40s/demo_03_claude_anim_40s.mp4",
+    "res": "540x960@8fps",
+    "dur": "40.0s",
+    "ok": true,
+    "size_bytes": 676029,
+    "elapsed_s": 227.05,
+    "license": "MIT (upstream isolated; runtime GSAP not redistributed)",
+    "errs": [],
+    "styles_rendered": [
+      "kurzgesagt",
+      "anthropic",
+      "dan-koe",
+      "graph",
+      "minimalistic-graphics",
+      "ps2",
+      "map-route",
+      "low-poly",
+      "minecraft",
+      "breakdown"
+    ]
+  },
+  {
+    "repo": "code-cartoon-skill",
+    "file": "docs/gallery/five_repos_40s/demo_05_code_cartoon_40s.mp4",
+    "res": "540x960@6fps",
+    "dur": "40.0s",
+    "ok": true,
+    "size_bytes": 2344131,
+    "elapsed_s": 194.18,
+    "license": "MIT (upstream isolated)",
+    "errs": [],
+    "scenes": [
+      "comic",
+      "pixel",
+      "bauhaus",
+      "flow"
+    ]
+  }
+]

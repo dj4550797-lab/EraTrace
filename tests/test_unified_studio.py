@@ -102,3 +102,20 @@ def test_recorded_upstream_audit_videos_exist_if_listed():
             assert os.path.exists(it["file"]), f"Missing recorded upstream MP4: {it['file']}"
             assert os.path.getsize(it["file"]) > 10_000, f"Empty/tiny MP4: {it['file']}"
 
+
+def test_five_repo_exact_engines_and_40s_showcases():
+    from eratrace.engines.studio import STUDIO_ENGINES
+
+    for eng in ("upstream", "code_cartoon", "claude_anim", "stickman_native"):
+        assert eng in STUDIO_ENGINES
+    assert len(STUDIO_ENGINES) == 14
+
+    manifest = "docs/gallery/five_repos_40s/showcase_40s.json"
+    if os.path.exists(manifest):
+        items = json.load(open(manifest, encoding="utf-8"))
+        for it in items:
+            if it.get("ok"):
+                assert os.path.exists(it["file"]), f"Missing 40s showcase MP4: {it['file']}"
+                assert os.path.getsize(it["file"]) > 50_000, f"Tiny/empty 40s MP4: {it['file']}"
+
+

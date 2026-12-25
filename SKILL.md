@@ -71,9 +71,14 @@ python3 -m eratrace topics --project my_project --menu  # 10 trending / 10 everg
 python3 -m eratrace plan --project my_project/project.json
 python3 -m eratrace preview --project my_project/project.json
 python3 -m eratrace render --project my_project/project.json --resume
-python3 -m eratrace studio --list                       # List all 11 studio engines & host runtime availability
+python3 -m eratrace studio --list                       # List all 14 studio engines & host runtime availability
 python3 -m eratrace studio --list-upstream --pure-code-only  # List 214 audited pure-code MIT upstream engines (ev:*/lo:*)
-python3 -m eratrace studio --engine upstream --style ev:3d-globe-network --out out/globe.mp4
+python3 -m eratrace studio --engine upstream --style ev:3d-globe-network --duration 20 --out out/globe.mp4
+python3 -m eratrace studio --engine upstream --style lo:bauhaus-shapes --duration 40 --out out/bauhaus.mp4
+python3 -m eratrace studio --engine code_cartoon --style balloon_40s --duration 40 --width 540 --height 960 --fps 8 --out out/balloon.mp4
+python3 -m eratrace studio --engine claude_anim --style showcase_40s --width 540 --height 960 --fps 8 --out out/cas.mp4
+python3 -m eratrace studio --engine stickman_native --style showcase_40s --width 960 --height 540 --fps 8 --out out/stickman.mp4
+python3 scripts/render_all_266_40s.py --dry-run        # Plan resumable 40s batch across all pure-code upstream styles
 python3 -m eratrace qa --video my_project/out.mp4 --project my_project/project.json
 python3 -m eratrace seo --project my_project/project.json --video my_project/out.mp4
 ```
