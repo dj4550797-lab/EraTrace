@@ -1,0 +1,26 @@
+[
+  {
+    "id": "master_5repo_30s",
+    "title": "5-Repo Master Highlights Reel (30s)",
+    "file": "docs/gallery/reels/master_5repo_30s.mp4",
+    "thumb": "docs/gallery/reels/master_5repo_30s.png",
+    "gif": "docs/gallery/reels/master_5repo_30s.gif",
+    "qa": "docs/gallery/reels/master_5repo_30s_qa.jpg",
+    "dur": "30.0s",
+    "size_bytes": 780867,
+    "res": "960x540@12fps",
+    "ok": true
+  },
+  {
+    "id": "master_5repo_50s",
+    "title": "5-Repo Full Showcase Reel (50s)",
+    "file": "docs/gallery/reels/master_5repo_50s.mp4",
+    "thumb": "docs/gallery/reels/master_5repo_50s.png",
+    "gif": "docs/gallery/reels/master_5repo_50s.gif",
+    "qa": "docs/gallery/reels/master_5repo_50s_qa.jpg",
+    "dur": "50.1s",
+    "size_bytes": 1499106,
+    "res": "960x540@12fps",
+    "ok": true
+  }
+]

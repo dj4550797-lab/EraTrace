@@ -5,7 +5,7 @@
 <h1 align="center">EraTrace — Unified 5-Repo Native Visual Studio</h1>
 <p align="center">
   <strong>by Flixora</strong> — Runs the <strong>exact real native MIT upstream engines</strong> directly from one skill &amp; CLI (zero Cairo downgrades, zero paid APIs, zero telemetry).<br/>
-  <a href="https://dj4550797-lab.github.io/EraTrace/"><strong>Open Interactive First-Page Visual Gallery (185+ Live Styles &amp; 32 Playable Native MP4s) →</strong></a>
+  <a href="https://dj4550797-lab.github.io/EraTrace/"><strong>Open Interactive First-Page Visual Gallery (30s &amp; 50s Master Reels + 160 Live Styles + 34 Playable Native MP4s) →</strong></a>
 </p>
 
 <p align="center">
@@ -20,6 +20,13 @@
 ## First-Page 5-Repo Native Visual Library (Exact Upstream Engines, NOT Cairo)
 
 > **Attribution & Honesty Notice:** Every video, GIF, and live-captured frame in this top showcase was rendered **offline** directly from the **real isolated MIT upstream engines** inside [`engines_upstream/`](engines_upstream/) (full notices in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). They are **NOT** claimed as original Flixora artwork. Every single style can be reproduced identically from the EraTrace skill & CLI below.
+
+### Master Showcase Reels — All 5 Core Repos Combined (30.0s & 50.1s, Zero Looping, 0 Errors)
+
+| Reel | Exact Contents (All 5 MIT Repos) | Animated Preview (Click to Play MP4) | Duration / Size | Exact QA Contact Sheet |
+| --- | --- | --- | --- | --- |
+| **30s Highlights Reel** | 6s × 5 repos (`ev:3d-globe-network`, `lo:bauhaus-shapes`, `stickman b10`, `cas:anthropic`, `cc:comic+pixel`) | [![30s Master Reel](docs/gallery/reels/master_5repo_30s.gif)](https://dj4550797-lab.github.io/EraTrace/gallery/reels/master_5repo_30s.mp4) | `30.0s` / `763 KB` (`960×540@12fps`) | ![30s Reel QA](docs/gallery/reels/master_5repo_30s_qa.jpg) |
+| **50s Full Showcase Reel** | 10s × 5 repos (`ev:3d-globe+battle-map`, `lo:bauhaus-shapes`, `stickman b10+b5`, `cas:ps2`, `cc:comic+bauhaus`) | [![50s Master Reel](docs/gallery/reels/master_5repo_50s.gif)](https://dj4550797-lab.github.io/EraTrace/gallery/reels/master_5repo_50s.mp4) | `50.1s` / `1.43 MB` (`960×540@12fps`) | ![50s Reel QA](docs/gallery/reels/master_5repo_50s_qa.jpg) |
 
 ### All 5 Exact 40.0-Second Native-Engine Showcases (1 per Repository, Zero Looping, 0 Errors)
 
@@ -72,7 +79,7 @@ python3 scripts/render_all_266_40s.py --repo explainer-video --limit 5 --resume 
 ```
 
 > **Honest Scale & Gap Report:**
-> - **Total rendered native MP4s verified right now:** **32** (`5` full 40.0s repo showcases + `12` individual `claude-animation-skills` MP4s + `8` individual `code-cartoon-skill` scene MP4s + `7` `ev`/`lo` audit MP4s), **plus `160` live-captured EV/LO engine preview frames** (`119/127` EV + `41/87` LO).
+> - **Total rendered native MP4s verified right now:** **34** (`2` master reels: `30.0s` + `50.1s` + `5` full 40.0s repo showcases + `12` individual `claude-animation-skills` MP4s + `8` individual `code-cartoon-skill` scene MP4s + `7` `ev`/`lo` audit MP4s), **plus `160` live-captured EV/LO engine preview frames** (`119/127` EV + `41/87` LO).
 > - **Why not all ~266 × 40s MP4s in one CPU pass?** On this 4-vCPU SwiftShader VM, 1 heavy 40s WebGL video takes ~1–7 minutes (~13+ continuous CPU-hours and ~500+ MB for all 266 styles — far above GitHub repo size comfort). Use [`scripts/render_all_266_40s.py`](scripts/render_all_266_40s.py) with `--resume` on a local GPU host or CI runner to batch-render any remaining style at 40s.
 > - **Non-pure-code / asset gaps flagged honestly in [`upstream_230_audit.json`](docs/gallery/data/upstream_230_audit.json):**
 >   - `explainer-video (132)`: `127` pure-code, `5` `embedded_raster_b64` (`casually-minimal-doodle`, `finance-diorama-3d`, `lemmino-noir-dossier`, `polity-year-morph`, `wealth-compounding`).
@@ -85,8 +92,9 @@ python3 scripts/render_all_266_40s.py --repo explainer-video --limit 5 --resume 
 
 | Metric | Value | Notes |
 | --- | --- | --- |
+| Master 5-Repo Reels (`30s` & `50s`) | **2** | `30.0s` (`763 KB`) + `50.1s` (`1.43 MB`), `960×540@12fps`, zero looping |
 | Live-Captured 5-Repo Visual Frames | **160** | `119/127` `explainer-video` + `41/87` `lemo-opuscar` (on page 1 above & interactive gallery) |
-| Playable Native 5-Repo MP4s | **32** | `5` full 40.0s showcases + `12` CAS + `8` CC + `7` audit MP4s (all zero errors, MIT attributed) |
+| Playable Native 5-Repo MP4s | **34** | `2` master reels + `5` full 40.0s showcases + `12` CAS + `8` CC + `7` audit MP4s (all zero errors, MIT attributed) |
 | Production CLI Engines | **14** | `upstream`, `code_cartoon`, `claude_anim`, `stickman_native`, `blender`, `manim`, `web3d`, `web2d`, `batch2`, `batch3`, `midcentury`, `papercut`, `documentary`, `three3d` |
 | Unified Catalog Entries | **315** | Full status ledger in [`presets/unified_catalog.json`](presets/unified_catalog.json) |
 | Verified Original Flixora MP4 Demos | **46** | Secondary tab in [interactive gallery](https://dj4550797-lab.github.io/EraTrace/) — zero upstream demos mixed in |
