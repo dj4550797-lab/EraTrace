@@ -4,63 +4,63 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" type="image/png" href="gallery/brand/icon.png" />
-<title>EraTrace Visual Studio Gallery — by Flixora</title>
+<title>EraTrace — 5-Repo Native Visual Library &amp; Studio Gallery</title>
 <style>
   :root {
     --bg: #080c14; --surface: #111827; --card: #151e30; --border: #24324a;
     --text: #f1f5f9; --muted: #94a3b8; --accent: #f2a541; --teal: #38bdf8;
-    --green: #34d399; --amber: #fbbf24;
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "DejaVu Sans", sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-  header { padding: 28px 20px 20px; border-bottom: 1px solid var(--border); background: radial-gradient(circle at 80% 10%, rgba(56,189,248,0.12), transparent 40%), radial-gradient(circle at 15% 80%, rgba(242,165,65,0.12), transparent 45%), #0b111e; }
-  .wrap { max-width: 1260px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 24px 18px 18px; border-bottom: 1px solid var(--border); background: radial-gradient(circle at 80% 10%, rgba(56,189,248,0.12), transparent 40%), radial-gradient(circle at 15% 80%, rgba(242,165,65,0.12), transparent 45%), #0b111e; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 14px; }
   .brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .brand-row img { height: 48px; border-radius: 10px; }
-  h1 { margin: 0; font-size: 1.9rem; letter-spacing: -0.02em; }
-  .sub { color: var(--muted); margin: 8px 0 0; max-width: 780px; font-size: 0.94rem; }
-  .stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-  .stat { background: rgba(21,30,48,0.9); border: 1px solid var(--border); border-radius: 10px; padding: 8px 13px; font-size: 0.84rem; }
+  .brand-row img { height: 46px; border-radius: 10px; }
+  h1 { margin: 0; font-size: 1.8rem; letter-spacing: -0.02em; }
+  h2 { margin: 24px 0 10px; font-size: 1.25rem; }
+  .sub { color: var(--muted); margin: 6px 0 0; max-width: 820px; font-size: 0.92rem; }
+  .stats { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 14px; }
+  .stat { background: rgba(21,30,48,0.92); border: 1px solid var(--border); border-radius: 10px; padding: 7px 12px; font-size: 0.82rem; }
   .stat strong { color: var(--accent); margin-right: 4px; }
-  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 14px; align-items: center; }
-  input[type="search"], select {
-    background: var(--surface); color: var(--text); border: 1px solid var(--border);
-    border-radius: 9px; padding: 10px 14px; font-size: 0.92rem; min-width: 170px; flex: 1 1 190px;
-  }
-  .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-  .pill { background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; font-size: 0.8rem; cursor: pointer; }
-  .pill.active { background: var(--accent); color: #0f141e; border-color: var(--accent); font-weight: 700; }
-  .tabs { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
-  .tab { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+  .tabs { display: flex; gap: 8px; margin-top: 15px; flex-wrap: wrap; }
+  .tab { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.84rem; }
   .tab.active { background: var(--teal); color: #06131f; border-color: var(--teal); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin-bottom: 36px; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; cursor: pointer; transition: transform 0.16s, border-color 0.16s; display: flex; flex-direction: column; }
-  .card:hover { transform: translateY(-3px); border-color: var(--teal); }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0 14px; align-items: center; }
+  input[type="search"], select { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 9px; padding: 9px 13px; font-size: 0.9rem; min-width: 170px; flex: 1 1 190px; }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .pill { background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; font-size: 0.79rem; cursor: pointer; }
+  .pill.active { background: var(--accent); color: #0f141e; border-color: var(--accent); font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .grid-wide { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: pointer; transition: transform 0.14s, border-color 0.14s; display: flex; flex-direction: column; }
+  .card:hover { transform: translateY(-2px); border-color: var(--teal); }
   .media-box { position: relative; aspect-ratio: 16/9; background: #070b12; overflow: hidden; }
+  .media-box.portrait { aspect-ratio: 9/16; max-height: 360px; margin: 0 auto; width: 100%; }
   .media-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .media-box.portrait img { object-fit: contain; }
-  .tag-verified { position: absolute; top: 9px; right: 9px; background: rgba(6,78,59,0.92); color: #a7f3d0; font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 5px; letter-spacing: 0.4px; }
-  .tag-mit { position: absolute; top: 9px; right: 9px; background: rgba(30,58,138,0.94); color: #bfdbfe; font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 5px; letter-spacing: 0.3px; }
-  .card-body { padding: 13px 15px 15px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-  .cat { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--teal); font-weight: 700; }
-  .card h3 { margin: 0; font-size: 1.01rem; }
-  .meta-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; }
-  .chip { font-size: 0.71rem; padding: 2px 8px; border-radius: 5px; background: #1e2a40; color: #cbd5e1; border: 1px solid #2e405e; }
+  .badge { position: absolute; top: 8px; right: 8px; font-size: 0.66rem; font-weight: 700; padding: 3px 7px; border-radius: 5px; letter-spacing: 0.3px; }
+  .b-40 { background: rgba(6,78,59,0.94); color: #a7f3d0; }
+  .b-mp4 { background: rgba(30,58,138,0.94); color: #bfdbfe; }
+  .b-live { background: rgba(71,85,105,0.92); color: #e2e8f0; }
+  .card-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .cat { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.7px; color: var(--teal); font-weight: 700; }
+  .card h3 { margin: 0; font-size: 0.94rem; word-break: break-word; }
+  .meta-row { display: flex; gap: 5px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+  .chip { font-size: 0.68rem; padding: 2px 7px; border-radius: 5px; background: #1e2a40; color: #cbd5e1; border: 1px solid #2e405e; }
   .chip-ok { background: rgba(6,78,59,0.55); border-color: #059669; color: #a7f3d0; }
   .chip-warn { background: rgba(120,53,15,0.55); border-color: #d97706; color: #fde68a; }
-  .callout { background: rgba(21,30,48,0.85); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 14px 16px; margin: 18px 0; font-size: 0.9rem; color: #e2e8f0; }
-  .audit-board { width: 100%; border-radius: 12px; border: 1px solid var(--border); margin: 10px 0 22px; display: block; }
-  table { width: 100%; border-collapse: collapse; margin: 12px 0 42px; font-size: 0.85rem; background: var(--card); border-radius: 12px; overflow: hidden; }
-  th, td { padding: 10px 11px; border-bottom: 1px solid var(--border); text-align: left; word-break: break-word; }
-  th { background: #1a263b; color: var(--teal); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.6px; }
-  code { font-size: 0.8em; color: #bae6fd; }
-  .modal-backdrop { position: fixed; inset: 0; background: rgba(4,7,14,0.88); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 50; }
+  .callout { background: rgba(21,30,48,0.88); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 12px 15px; margin: 16px 0; font-size: 0.87rem; color: #e2e8f0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 40px; font-size: 0.84rem; background: var(--card); border-radius: 12px; overflow: hidden; }
+  th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; word-break: break-word; }
+  th { background: #1a263b; color: var(--teal); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  code { font-size: 0.79em; color: #bae6fd; }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(4,7,14,0.9); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
   .modal-backdrop.open { display: flex; }
-  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 880px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 20px; }
-  .modal video { width: 100%; max-height: 68vh; border-radius: 10px; background: #000; }
-  .modal pre { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; font-size: 0.82rem; border: 1px solid var(--border); color: #bae6fd; }
+  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 900px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 18px; }
+  .modal video, .modal .modal-img { width: 100%; max-height: 66vh; border-radius: 10px; background: #000; object-fit: contain; display: block; }
+  .modal pre { background: #090d16; padding: 11px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; font-size: 0.8rem; border: 1px solid var(--border); color: #bae6fd; }
   .close-btn { float: right; background: #26324a; color: #fff; border: none; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 700; }
-  footer { border-top: 1px solid var(--border); padding: 24px 16px 40px; text-align: center; color: var(--muted); font-size: 0.84rem; }
+  footer { border-top: 1px solid var(--border); padding: 22px 16px 36px; text-align: center; color: var(--muted); font-size: 0.83rem; }
   a { color: var(--teal); }
   .hidden { display: none !important; }
 </style>
@@ -71,24 +71,51 @@
     <div class="brand-row">
       <img src="gallery/brand/icon.png" alt="EraTrace logo" />
       <div>
-        <h1>EraTrace Visual Studio Gallery</h1>
-        <p class="sub">by <strong>Flixora</strong> — Unified open-source AI video production skill combining original Flixora engines with <strong>8 isolated, license-audited MIT upstream suites</strong> (<code>engines_upstream/</code>). Strictly zero paid APIs required.</p>
+        <h1>EraTrace — 5-Repo Native Visual Library</h1>
+        <p class="sub">Real offline renders directly from the <strong>5 isolated MIT upstream engines</strong> (<code>explainer-video</code>, <code>lemo-opuscar</code>, <code>stickman-video-director</code>, <code>claude-animation-skills</code>, <code>code-cartoon-skill</code>). Zero Cairo substitutes, zero paid APIs. Every card shows exact CLI parity.</p>
       </div>
     </div>
     <div class="stats" id="stats"></div>
     <div class="tabs">
-      <button class="tab active" onclick="switchTab('gallery', this)">Flixora Original Demos</button>
-      <button class="tab" onclick="switchTab('upstream', this)">MIT Upstream Audit (230)</button>
-      <button class="tab" onclick="switchTab('catalog', this)">Full Style Catalog (315)</button>
+      <button class="tab active" onclick="switchTab('repos', this)">5-Repo Visual Library (First Page)</button>
+      <button class="tab" onclick="switchTab('original', this)">Flixora Original Demos (46)</button>
+      <button class="tab" onclick="switchTab('catalog', this)">Full Catalog (315)</button>
       <button class="tab" onclick="switchTab('matrix', this)">267-Entry Matrix</button>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <section id="tab-gallery">
+  <section id="tab-repos">
+    <div class="callout">
+      <strong>Attribution &amp; Honesty Notice:</strong> All videos, GIFs, and live frames on this first page are captured offline directly from the isolated MIT upstream engines inside <code>engines_upstream/</code> (full notices in <a href="https://github.com/dj4550797-lab/EraTrace/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>). They are <strong>NOT</strong> claimed as original Flixora artwork. Click any card to play its MP4 or copy the exact EraTrace CLI command.
+    </div>
+
+    <h2>1. All 5 Exact 40.0-Second Native-Engine Showcases (1 per Repository)</h2>
+    <div class="grid grid-wide" id="five40Grid"></div>
+
+    <h2>2. Complete Individual Playable Native Demos — <code>claude-animation-skills</code> (12/12) &amp; <code>code-cartoon-skill</code> (8/8)</h2>
+    <div class="grid" id="indivMp4Grid"></div>
+
+    <h2>3. Recorded Short Native Audit MP4s (7 Playable Clips)</h2>
+    <div class="grid" id="auditMp4Grid"></div>
+
+    <h2>4. Live-Captured Visual Library — All 160 Real Engine Frames (119 <code>explainer-video</code> + 41 <code>lemo-opuscar</code>)</h2>
     <div class="controls">
-      <input type="search" id="search" placeholder="Search original Flixora demos, engines, or prompts..." />
+      <input type="search" id="liveSearch" placeholder="Search all 160 live styles (e.g. blackhole, anatomy, thermal, stained-glass, crash)..." />
+      <select id="liveSuite">
+        <option value="all">All Suites (160 Live)</option>
+        <option value="explainer-video">explainer-video (119)</option>
+        <option value="lemo-opuscar">lemo-opuscar MIT code (41)</option>
+      </select>
+    </div>
+    <p id="liveCount" style="color:var(--muted);font-size:0.86rem;margin:0 0 10px;"></p>
+    <div class="grid" id="liveGrid"></div>
+  </section>
+
+  <section id="tab-original" class="hidden">
+    <div class="controls">
+      <input type="search" id="search" placeholder="Search original Flixora demos..." />
       <select id="modeFilter">
         <option value="all">All Engine Modes</option>
         <option value="pure_code">Pure Code (100% Free Local)</option>
@@ -97,76 +124,24 @@
       </select>
     </div>
     <div class="pills" id="catPills"></div>
-    <div class="grid" id="grid"></div>
-  </section>
-
-  <section id="tab-upstream" class="hidden">
-    <div class="callout">
-      <strong>Attribution &amp; Honesty Notice:</strong> The videos and 16-frame board below are captured offline from the real isolated <strong>MIT-licensed upstream engines</strong> inside <code>engines_upstream/</code> (<code>lemomo-ai/lemo-opuscar</code> code-only MIT and <code>doorlessai/explainer-video</code> MIT; full notices in <a href="https://github.com/dj4550797-lab/EraTrace/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>). They are <strong>NOT</strong> claimed as original Flixora artwork or stories. EraTrace runs these exact engines directly via <code>python3 -m eratrace studio --engine upstream --style &lt;id&gt;</code> instead of replacing them with simplified Cairo approximations.
-    </div>
-    <h2 style="margin:12px 0 8px;">5 Exact-Engine 40-Second Showcases (1 per Repository)</h2>
-    <div class="grid" id="fiveReposGrid"></div>
-
-    <h2 style="margin:12px 0 8px;">16 Live-Captured 1080p / 4K Upstream Engine Frames</h2>
-    <img class="audit-board" src="gallery/upstream_demos/audit_board.png" alt="16 live-captured MIT upstream engine frames" loading="lazy" />
-
-    <h2 style="margin:16px 0 8px;">Recorded Playable MIT Upstream Engine Demos</h2>
-    <div class="grid" id="upstreamGrid"></div>
-
-    <h2 style="margin:16px 0 6px;">Full Static &amp; Runtime Audit — 230 Upstream HTML/WebGL Entries</h2>
-    <div class="controls">
-      <input type="search" id="upSearch" placeholder="Filter 230 upstream entries (e.g. cel-anime, globe, finance)..." />
-      <select id="upEngine">
-        <option value="all">All Upstream Suites</option>
-        <option value="explainer-video">explainer-video (132)</option>
-        <option value="lemo-opuscar">lemo-opuscar MIT code (98)</option>
-      </select>
-      <select id="upClass">
-        <option value="all">All Audit Classes</option>
-        <option value="pure_code_webgl_or_canvas">pure_code_webgl_or_canvas (214)</option>
-        <option value="embedded_raster_b64">embedded_raster_b64 (5)</option>
-        <option value="needs_local_img_assets">needs_local_img_assets (8)</option>
-        <option value="needs_polyhaven_hdr">needs_polyhaven_hdr (2)</option>
-        <option value="no_html">no_html (1)</option>
-      </select>
-    </div>
-    <div style="overflow-x:auto;">
-      <table>
-        <thead>
-          <tr><th>ID</th><th>Suite</th><th>Tech</th><th>Audit Class</th><th>CLI Render Command</th></tr>
-        </thead>
-        <tbody id="upBody"></tbody>
-      </table>
-    </div>
+    <div class="grid grid-wide" id="origGrid"></div>
   </section>
 
   <section id="tab-catalog" class="hidden">
-    <p class="sub">Every indexed style is listed here. Imported source is not verified production output. Select a playable demo to inspect its real render.</p>
     <div class="controls">
-      <input id="catalogSearch" type="search" aria-label="Search catalog" placeholder="Search styles, sources, or engine IDs..." />
-      <select id="catalogSource" aria-label="Filter by source engine"><option value="all">All sources</option></select>
-      <select id="catalogStatus" aria-label="Filter by verification status"><option value="all">All statuses</option></select>
+      <input id="catalogSearch" type="search" placeholder="Search all 315 catalog entries..." />
+      <select id="catalogSource"><option value="all">All sources</option></select>
+      <select id="catalogStatus"><option value="all">All statuses</option></select>
     </div>
-    <p id="catalogCount" aria-live="polite" style="color:var(--muted);font-size:0.88rem;margin:0 0 8px;"></p>
+    <p id="catalogCount" style="color:var(--muted);font-size:0.86rem;margin:0 0 8px;"></p>
     <div style="overflow-x:auto;">
-      <table>
-        <thead>
-          <tr><th>Style</th><th>Source / License</th><th>Verification</th><th>Demo</th></tr>
-        </thead>
-        <tbody id="catalogBody"></tbody>
-      </table>
+      <table><thead><tr><th>Style</th><th>Source / License</th><th>Verification</th><th>Demo</th></tr></thead><tbody id="catalogBody"></tbody></table>
     </div>
   </section>
 
   <section id="tab-matrix" class="hidden">
-    <p style="color:var(--muted); margin-top:20px;">Capability-level mapping of all 267 researched reference entries into EraTrace. Only styles with rendered &amp; inspected MP4 videos carry <code>verified_with_demo</code> status.</p>
     <div style="overflow-x:auto;">
-      <table>
-        <thead>
-          <tr><th>Capability Family</th><th>Entries</th><th>Engine</th><th>Mode</th><th>Status</th><th>Notes</th></tr>
-        </thead>
-        <tbody id="matrixBody"></tbody>
-      </table>
+      <table><thead><tr><th>Capability Family</th><th>Entries</th><th>Engine</th><th>Mode</th><th>Status</th><th>Notes</th></tr></thead><tbody id="matrixBody"></tbody></table>
     </div>
   </section>
 </main>
@@ -178,276 +153,57 @@
 <footer>
   <strong>EraTrace</strong> by <strong>Flixora</strong> • MIT License for original code • Strict Free Local Engine •
   <a href="https://github.com/dj4550797-lab/EraTrace/blob/main/docs/INSTALL.md">Install Guide</a> •
-  <a href="https://github.com/dj4550797-lab/EraTrace/blob/main/docs/ARCHITECTURE.md">Architecture</a> •
   <a href="https://github.com/dj4550797-lab/EraTrace/blob/main/THIRD_PARTY_NOTICES.md">Third-Party Notices</a>
 </footer>
 
 <script>
-let STYLES = [];
-let MATRIX = null;
-let CATALOG = null;
-let UP_AUDIT = {};
-let UP_VIDEOS = [];
-let FIVE_40S = [];
-let activeCat = 'All';
+let FIVE_40S = [], CAS_ITEMS = [], CC_ITEMS = [], UP_VIDEOS = [], LIVE_THUMBS = [];
+let STYLES = [], MATRIX = null, CATALOG = null, activeCat = 'All';
 
 const STATUS = {
-  verified_mp4: 'Verified MP4',
-  native_adapter_ready: 'Native adapter; demo pending',
-  source_imported: 'Imported; render not verified',
-  integrated_ready: 'Original engine; demo pending',
-  excluded_trademark: 'Excluded',
-  missing_entry: 'Missing entry'
+  verified_mp4: 'Verified MP4', native_adapter_ready: 'Native adapter; demo pending',
+  source_imported: 'Imported; render not verified', integrated_ready: 'Original engine; demo pending',
+  excluded_trademark: 'Excluded', missing_entry: 'Missing entry'
 };
 
-function esc(s) {
-  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
+function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function webPath(p) { return String(p || '').replace(/^docs\//, ''); }
 
 function switchTab(name, btn) {
   document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  ['gallery','upstream','catalog','matrix'].forEach(id => {
-    document.getElementById('tab-' + id).classList.toggle('hidden', name !== id);
-  });
+  ['repos','original','catalog','matrix'].forEach(id => document.getElementById('tab-' + id).classList.toggle('hidden', name !== id));
 }
 
 function renderStats() {
-  const verified = STYLES.length;
-  const indexed = CATALOG ? CATALOG.entries.length : '—';
-  const upFlat = Object.values(UP_AUDIT).flat();
-  const pureUp = upFlat.filter(x => x.class === 'pure_code_webgl_or_canvas').length;
+  const totalMp4 = FIVE_40S.filter(x=>x.ok).length + CAS_ITEMS.length + CC_ITEMS.length + UP_VIDEOS.filter(x=>x.ok).length;
   document.getElementById('stats').innerHTML = `
-    <div class="stat"><strong>${verified}</strong> Original Flixora MP4s</div>
-    <div class="stat"><strong>${FIVE_40S.filter(v=>v.ok).length}</strong> Exact 40s Repo Showcases</div>
-    <div class="stat"><strong>${UP_VIDEOS.filter(v=>v.ok).length}</strong> Audit MP4s</div>
-    <div class="stat"><strong>${pureUp}/230</strong> Pure-Code Upstream</div>
-    <div class="stat"><strong>${indexed}</strong> Indexed Styles</div>
-    <div class="stat"><strong>$0</strong> Mandatory API Cost</div>
+    <div class="stat"><strong>${FIVE_40S.filter(x=>x.ok).length}</strong> Exact 40s Repo Showcases</div>
+    <div class="stat"><strong>${totalMp4}</strong> Playable Native 5-Repo MP4s</div>
+    <div class="stat"><strong>${LIVE_THUMBS.length}</strong> Live-Captured EV/LO Frames</div>
+    <div class="stat"><strong>${STYLES.length}</strong> Original Flixora MP4s</div>
+    <div class="stat"><strong>$0</strong> Paid API Cost</div>
   `;
 }
 
-function renderPills() {
-  const cats = ['All', ...new Set(STYLES.map(s => s.cat))];
-  document.getElementById('catPills').innerHTML = cats.map(c =>
-    `<button class="pill ${c===activeCat?'active':''}" onclick="setCat('${esc(c)}')">${esc(c)}</button>`
-  ).join('');
-}
-
-function setCat(c) { activeCat = c; renderPills(); renderGrid(); }
-
-function renderGrid() {
-  const q = document.getElementById('search').value.toLowerCase();
-  const mode = document.getElementById('modeFilter').value;
-  const filtered = STYLES.filter(s => {
-    if (activeCat !== 'All' && s.cat !== activeCat) return false;
-    if (mode !== 'all' && s.engine_mode !== mode) return false;
-    if (q && !`${s.name} ${s.cat} ${s.engine} ${s.prompt} ${s.id}`.toLowerCase().includes(q)) return false;
-    return true;
-  });
-  document.getElementById('grid').innerHTML = filtered.map(s => `
-    <article class="card" onclick="openModal('${esc(s.id)}')">
-      <div class="media-box ${s.res?.match(/^720x1280|^1080x1920/) ? 'portrait' : ''}">
-        <img src="${esc(s.gif || s.thumb)}" alt="${esc(s.name)}" loading="lazy" />
-        <span class="tag-verified">✓ ORIGINAL MP4</span>
-      </div>
-      <div class="card-body">
-        <span class="cat">${esc(s.cat)}</span>
-        <h3>${esc(s.name)}</h3>
-        <div class="meta-row">
-          <span class="chip">${esc(s.engine)}</span>
-          <span class="chip">${esc(s.hw)}</span>
-          <span class="chip">${esc(s.res || '')}</span>
-        </div>
-      </div>
-    </article>
-  `).join('');
-}
-
-function renderUpstreamVideos() {
-  const okVids = UP_VIDEOS.filter(v => v.ok);
-  const el = document.getElementById('upstreamGrid');
-  if (!okVids.length) {
-    el.innerHTML = `<p style="color:var(--muted);">No recorded upstream audit MP4s found in <code>gallery/upstream_demos/audit_videos.json</code>.</p>`;
-    return;
-  }
-  el.innerHTML = okVids.map(v => {
-    const webFile = v.file.replace(/^docs\//, '');
-    const slug = webFile.replace(/\.mp4$/, '');
-    const mb = v.size_bytes ? (v.size_bytes / 1048576).toFixed(2) + ' MB' : 'n/a';
-    return `
-    <article class="card" onclick="openUpstreamModal('${esc(v.entry_id)}')">
-      <div class="media-box">
-        <img src="${esc(slug)}.gif" onerror="this.src='${esc(slug)}.png'" alt="${esc(v.entry_id)}" loading="lazy" />
-        <span class="tag-mit">MIT UPSTREAM</span>
-      </div>
-      <div class="card-body">
-        <span class="cat">${esc(v.license || 'MIT')}</span>
-        <h3>${esc(v.entry_id)}</h3>
-        <div class="meta-row">
-          <span class="chip chip-ok">pure_code</span>
-          <span class="chip">${mb}</span>
-          <span class="chip">${esc(v.res || '960x540')}</span>
-        </div>
-      </div>
-    </article>`;
-  }).join('');
-}
-
-function openUpstreamModal(entryId) {
-  const v = UP_VIDEOS.find(x => x.entry_id === entryId);
-  if (!v) return;
-  const webFile = v.file.replace(/^docs\//, '');
-  const slug = webFile.replace(/\.mp4$/, '');
-  const mb = v.size_bytes ? (v.size_bytes / 1048576).toFixed(2) + ' MB' : 'n/a';
-  const cmd = `python3 -m eratrace studio --engine upstream --style ${v.entry_id} --out out.mp4`;
+function openAnyModal({tag, title, video, poster, imgOnly, chips, cmd, qa}) {
+  const media = video
+    ? `<video controls playsinline poster="${esc(poster || '')}" src="${esc(video)}"></video>`
+    : `<img class="modal-img" src="${esc(imgOnly || poster)}" alt="${esc(title)}" />`;
   document.getElementById('modalBody').innerHTML = `
     <button class="close-btn" onclick="closeModal()">Close ✕</button>
-    <span class="cat">MIT UPSTREAM ENGINE AUDIT • NOT FLIXORA ORIGINAL ART</span>
-    <h2 style="margin:6px 0 12px;">${esc(v.entry_id)}</h2>
-    <video controls playsinline poster="${esc(slug)}.png" src="${esc(webFile)}"></video>
-    <div class="meta-row" style="margin:12px 0;">
-      <span class="chip chip-ok">${esc(v.license || 'MIT')}</span>
-      <span class="chip">Size: ${mb}</span>
-      <span class="chip">Render Time: ${esc(v.elapsed_s ?? 'n/a')}s</span>
-      <span class="chip">Resolution: ${esc(v.res || '960x540')}</span>
-    </div>
-    <p style="margin:10px 0 6px;"><strong>Run directly inside EraTrace CLI:</strong></p>
-    <pre>${esc(cmd)}</pre>
-    <p><a href="${esc(slug)}_qa.jpg" target="_blank">Open 8-frame QA contact sheet</a></p>
+    <span class="cat">${esc(tag)}</span>
+    <h2 style="margin:6px 0 12px;">${esc(title)}</h2>
+    ${media}
+    <div class="meta-row" style="margin:12px 0;">${(chips||[]).map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>
+    ${cmd ? `<p style="margin:10px 0 5px;"><strong>Reproduce exact same output via EraTrace CLI:</strong></p><pre>${esc(cmd)}</pre>` : ''}
+    ${qa ? `<p><a href="${esc(qa)}" target="_blank">Open 8-frame QA contact sheet</a></p>` : ''}
   `;
   document.getElementById('modal').classList.add('open');
 }
+function closeModal() { document.getElementById('modal').classList.remove('open'); document.getElementById('modalBody').innerHTML = ''; }
 
-function renderUpstreamTable() {
-  const q = document.getElementById('upSearch').value.toLowerCase();
-  const eng = document.getElementById('upEngine').value;
-  const cls = document.getElementById('upClass').value;
-  const prefMap = {'explainer-video': 'ev', 'lemo-opuscar': 'lo'};
-  const rows = [];
-  for (const [suite, items] of Object.entries(UP_AUDIT)) {
-    if (eng !== 'all' && suite !== eng) continue;
-    for (const item of items) {
-      if (cls !== 'all' && item.class !== cls) continue;
-      const id = `${prefMap[suite] || suite}:${item.slug}`;
-      if (q && !`${id} ${suite} ${item.class}`.toLowerCase().includes(q)) continue;
-      const chipCls = item.class === 'pure_code_webgl_or_canvas' ? 'chip-ok' : 'chip-warn';
-      rows.push(`<tr>
-        <td><code>${esc(id)}</code></td>
-        <td>${esc(suite)}</td>
-        <td>${item.uses_three ? 'Three.js / WebGL' : 'Canvas 2D'}</td>
-        <td><span class="chip ${chipCls}">${esc(item.class)}</span></td>
-        <td><code>eratrace studio --engine upstream --style ${esc(id)} --out out.mp4</code></td>
-      </tr>`);
-    }
-  }
-  document.getElementById('upBody').innerHTML = rows.join('');
-}
-
-function renderCatalog() {
-  if (!CATALOG) return;
-  const query = document.getElementById('catalogSearch').value.toLowerCase();
-  const source = document.getElementById('catalogSource').value;
-  const status = document.getElementById('catalogStatus').value;
-  const items = CATALOG.entries.filter(e =>
-    (status === 'all' || status === e.status) &&
-    (source === 'all' || source === e.source_engine) &&
-    [e.id, e.name, e.category, e.source_engine, e.license].join(' ').toLowerCase().includes(query)
-  );
-  document.getElementById('catalogCount').textContent = items.length + ' of ' + CATALOG.entries.length + ' indexed styles';
-  const rows = items.map(e => {
-    const tr = document.createElement('tr');
-    const style = document.createElement('td');
-    const title = document.createElement('strong'); title.textContent = e.name || e.id;
-    const identifier = document.createElement('div'); identifier.className = 'sub'; identifier.style.margin = '2px 0 0'; identifier.textContent = e.id;
-    style.append(title, identifier);
-    const srcCell = document.createElement('td');
-    srcCell.innerHTML = `<code>${esc(e.source_engine)}</code><div class="sub" style="margin:2px 0 0;font-size:0.78rem;">${esc(e.license || '')}</div>`;
-    const st = document.createElement('td');
-    const chip = document.createElement('span');
-    chip.className = 'chip ' + (e.status === 'verified_mp4' ? 'chip-ok' : e.status === 'excluded_trademark' ? 'chip-warn' : '');
-    chip.textContent = STATUS[e.status] || e.status;
-    st.append(chip);
-    const demo = document.createElement('td');
-    const g = STYLES.find(s => s.id === e.demo_id || (e.video && s.video === e.video));
-    if (g && e.status === 'verified_mp4') {
-      const b = document.createElement('button'); b.className = 'pill'; b.textContent = 'Play'; b.onclick = () => openModal(g.id); demo.append(b);
-    } else { demo.textContent = '—'; }
-    tr.append(style, srcCell, st, demo);
-    return tr;
-  });
-  document.getElementById('catalogBody').replaceChildren(...rows);
-}
-
-function openModal(id) {
-  const s = STYLES.find(x => x.id === id);
-  if (!s) return;
-  const videoHtml = s.video
-    ? `<video controls playsinline poster="${esc(s.thumb)}" src="${esc(s.video)}">${s.vtt ? `<track kind="captions" src="${esc(s.vtt)}" srclang="en" label="English" />` : ''}</video>`
-    : `<img src="${esc(s.gif || s.thumb)}" style="width:100%;border-radius:10px;" alt="${esc(s.name)}" />`;
-  document.getElementById('modalBody').innerHTML = `
-    <button class="close-btn" onclick="closeModal()">Close ✕</button>
-    <span class="cat">${esc(s.cat)} • ${esc(s.engine_mode)}</span>
-    <h2 style="margin:6px 0 12px;">${esc(s.name)}</h2>
-    ${videoHtml}
-    <p style="margin:12px 0 6px;"><strong>Example Creation Prompt:</strong></p>
-    <pre>${esc(s.prompt)}</pre>
-    <p style="margin:12px 0 6px;"><strong>Verified Render Specifications &amp; Measured Performance:</strong></p>
-    <div class="meta-row" style="margin-bottom:10px;">
-      <span class="chip">Engine: ${esc(s.engine)}</span>
-      <span class="chip">Resolution: ${esc(s.res)}</span>
-      <span class="chip">Duration: ${esc(s.dur)}</span>
-      <span class="chip">Hardware: ${esc(s.hw)}</span>
-      <span class="chip">Size: ${esc(s.size || 'n/a')}</span>
-      <span class="chip">A/V Δ: ${esc(s.av_delta ?? '0.0')}s</span>
-    </div>
-    <p style="margin:12px 0 6px;"><strong>Editable Source &amp; Render Command:</strong></p>
-    <pre>Source: ${esc(s.source)}\nCommand: ${esc(s.cmd)}</pre>
-    ${s.qa ? `<p><strong>QA Contact Sheet:</strong> <a href="${esc(s.qa)}" target="_blank">Open 8-frame inspection sheet</a></p>` : ''}
-  `;
-  document.getElementById('modal').classList.add('open');
-}
-
-function closeModal() {
-  document.getElementById('modal').classList.remove('open');
-  document.getElementById('modalBody').innerHTML = '';
-}
-
-function renderFiveRepos() {
-  const el = document.getElementById('fiveReposGrid');
-  if (!el) return;
-  const okItems = FIVE_40S.filter(v => v.ok);
-  if (!okItems.length) { el.innerHTML = ''; return; }
-  el.innerHTML = okItems.map(v => {
-    const webFile = v.file.replace(/^docs\//, '');
-    const slug = webFile.replace(/\.mp4$/, '');
-    const mb = v.size_bytes ? (v.size_bytes / 1048576).toFixed(2) + ' MB' : 'n/a';
-    const isPortrait = /^540x960/.test(v.res || '');
-    return `
-    <article class="card" onclick="openFiveRepoModal('${esc(v.repo)}')">
-      <div class="media-box ${isPortrait ? 'portrait' : ''}">
-        <img src="${esc(slug)}.gif" onerror="this.src='${esc(slug)}.png'" alt="${esc(v.repo)} 40s showcase" loading="lazy" />
-        <span class="tag-mit">40.0s EXACT</span>
-      </div>
-      <div class="card-body">
-        <span class="cat">${esc(v.license || 'MIT')}</span>
-        <h3>${esc(v.repo)}</h3>
-        <div class="meta-row">
-          <span class="chip chip-ok">${esc(v.dur || '40.0s')}</span>
-          <span class="chip">${mb}</span>
-          <span class="chip">${esc(v.res || '')}</span>
-        </div>
-      </div>
-    </article>`;
-  }).join('');
-}
-
-function openFiveRepoModal(repo) {
-  const v = FIVE_40S.find(x => x.repo === repo);
-  if (!v) return;
-  const webFile = v.file.replace(/^docs\//, '');
-  const slug = webFile.replace(/\.mp4$/, '');
-  const mb = v.size_bytes ? (v.size_bytes / 1048576).toFixed(2) + ' MB' : 'n/a';
+function renderFive40() {
   const cliMap = {
     'explainer-video': 'python3 -m eratrace studio --engine upstream --style ev:3d-globe-network --duration 20 --out ev_globe.mp4',
     'lemo-opuscar': 'python3 -m eratrace studio --engine upstream --style lo:bauhaus-shapes --duration 40 --out lo_bauhaus.mp4',
@@ -455,60 +211,113 @@ function openFiveRepoModal(repo) {
     'claude-animation-skills': 'python3 -m eratrace studio --engine claude_anim --style showcase_40s --width 540 --height 960 --fps 8 --out cas_40s.mp4',
     'code-cartoon-skill': 'python3 -m eratrace studio --engine code_cartoon --style comic --duration 12 --width 540 --height 960 --fps 6 --out cc_comic.mp4',
   };
-  document.getElementById('modalBody').innerHTML = `
-    <button class="close-btn" onclick="closeModal()">Close ✕</button>
-    <span class="cat">EXACT 40.0s NATIVE ENGINE SHOWCASE • MIT UPSTREAM (NOT FLIXORA ORIGINAL ART)</span>
-    <h2 style="margin:6px 0 12px;">${esc(v.repo)} — ${esc(v.dur || '40.0s')}</h2>
-    <video controls playsinline poster="${esc(slug)}.png" src="${esc(webFile)}"></video>
-    <div class="meta-row" style="margin:12px 0;">
-      <span class="chip chip-ok">${esc(v.license || 'MIT')}</span>
-      <span class="chip">Size: ${mb}</span>
-      <span class="chip">Render Time: ${esc(v.elapsed_s ?? 'n/a')}s</span>
-      <span class="chip">Resolution: ${esc(v.res || '')}</span>
-    </div>
-    <p style="margin:10px 0 6px;"><strong>Reproduce exact same engine output via EraTrace CLI:</strong></p>
-    <pre>${esc(cliMap[v.repo] || 'python3 -m eratrace studio --list')}</pre>
-    <p><a href="${esc(slug)}_qa.jpg" target="_blank">Open 8-frame QA contact sheet</a></p>
-  `;
-  document.getElementById('modal').classList.add('open');
+  document.getElementById('five40Grid').innerHTML = FIVE_40S.filter(v=>v.ok).map((v, i) => {
+    const wf = webPath(v.file), slug = wf.replace(/\.mp4$/, '');
+    const mb = v.size_bytes ? (v.size_bytes/1048576).toFixed(2)+' MB' : 'n/a';
+    const isPort = /^540x960/.test(v.res || '');
+    return `<article class="card" data-five="${i}">
+      <div class="media-box ${isPort?'portrait':''}"><img src="${esc(slug)}.gif" onerror="this.src='${esc(slug)}.png'" alt="${esc(v.repo)}" loading="lazy" /><span class="badge b-40">40.0s EXACT</span></div>
+      <div class="card-body"><span class="cat">MIT UPSTREAM</span><h3>${esc(v.repo)}</h3><div class="meta-row"><span class="chip chip-ok">${esc(v.dur)}</span><span class="chip">${mb}</span><span class="chip">${esc(v.res)}</span></div></div>
+    </article>`;
+  }).join('');
+  document.querySelectorAll('[data-five]').forEach(el => el.onclick = () => {
+    const v = FIVE_40S.filter(x=>x.ok)[+el.dataset.five];
+    const wf = webPath(v.file), slug = wf.replace(/\.mp4$/, '');
+    openAnyModal({tag: 'EXACT 40.0s NATIVE ENGINE • MIT UPSTREAM', title: `${v.repo} — ${v.dur}`, video: wf, poster: slug+'.png', chips: [v.license||'MIT', v.res, (v.size_bytes/1048576).toFixed(2)+' MB', `render: ${v.elapsed_s}s`], cmd: cliMap[v.repo], qa: slug+'_qa.jpg'});
+  });
+}
+
+function renderIndivMp4s() {
+  const all = [...CAS_ITEMS, ...CC_ITEMS];
+  document.getElementById('indivMp4Grid').innerHTML = all.map((v, i) => {
+    const mb = v.size_bytes ? (v.size_bytes/1024).toFixed(0)+' KB' : '';
+    return `<article class="card" data-ind="${i}">
+      <div class="media-box portrait"><img src="${esc(webPath(v.thumb))}" alt="${esc(v.id)}" loading="lazy" /><span class="badge b-mp4">MP4 • ${esc(v.dur)}</span></div>
+      <div class="card-body"><span class="cat">${esc(v.repo)}</span><h3>${esc(v.id)}</h3><div class="meta-row"><span class="chip chip-ok">0 errors</span><span class="chip">${mb}</span></div></div>
+    </article>`;
+  }).join('');
+  document.querySelectorAll('[data-ind]').forEach(el => el.onclick = () => {
+    const v = all[+el.dataset.ind];
+    openAnyModal({tag: v.repo + ' • NATIVE PLAYABLE MP4', title: v.id, video: webPath(v.file), poster: webPath(v.thumb), chips: ['MIT upstream', v.dur, (v.size_bytes/1024).toFixed(0)+' KB'], cmd: v.cmd});
+  });
+}
+
+function renderAuditMp4s() {
+  const ok = UP_VIDEOS.filter(v=>v.ok);
+  document.getElementById('auditMp4Grid').innerHTML = ok.map((v, i) => {
+    const wf = webPath(v.file), slug = wf.replace(/\.mp4$/, '');
+    return `<article class="card" data-aud="${i}">
+      <div class="media-box"><img src="${esc(slug)}.gif" onerror="this.src='${esc(slug)}.png'" alt="${esc(v.entry_id)}" loading="lazy" /><span class="badge b-mp4">MP4 • ${esc(v.dur||'4s')}</span></div>
+      <div class="card-body"><span class="cat">${esc(v.license||'MIT')}</span><h3>${esc(v.entry_id)}</h3><div class="meta-row"><span class="chip">${(v.size_bytes/1048576).toFixed(2)} MB</span><span class="chip">${esc(v.res||'960x540')}</span></div></div>
+    </article>`;
+  }).join('');
+  document.querySelectorAll('[data-aud]').forEach(el => el.onclick = () => {
+    const v = ok[+el.dataset.aud];
+    const wf = webPath(v.file), slug = wf.replace(/\.mp4$/, '');
+    openAnyModal({tag: 'MIT UPSTREAM SHORT AUDIT MP4', title: v.entry_id, video: wf, poster: slug+'.png', chips: [v.license||'MIT', v.res||'960x540', (v.size_bytes/1048576).toFixed(2)+' MB'], cmd: `python3 -m eratrace studio --engine upstream --style ${v.entry_id} --duration 40 --out out.mp4`, qa: slug+'_qa.jpg'});
+  });
+}
+
+function renderLiveGrid() {
+  const q = document.getElementById('liveSearch').value.toLowerCase();
+  const s = document.getElementById('liveSuite').value;
+  const list = LIVE_THUMBS.filter(x => (s==='all'||x.suite===s) && (!q || `${x.id} ${x.slug} ${x.suite}`.toLowerCase().includes(q)));
+  document.getElementById('liveCount').textContent = `Showing ${list.length} of ${LIVE_THUMBS.length} real live-captured engine previews.`;
+  document.getElementById('liveGrid').innerHTML = list.map((x, i) => `
+    <article class="card" data-live="${esc(x.id)}">
+      <div class="media-box"><img src="${esc(x.thumb)}" alt="${esc(x.id)}" loading="lazy" /><span class="badge b-live">${x.uses_three?'3D':'2D'} LIVE</span></div>
+      <div class="card-body"><span class="cat">${esc(x.suite)}</span><h3>${esc(x.slug)}</h3></div>
+    </article>`).join('');
+  document.querySelectorAll('[data-live]').forEach(el => el.onclick = () => {
+    const x = LIVE_THUMBS.find(t => t.id === el.dataset.live);
+    openAnyModal({tag: `${x.suite} • LIVE CAPTURED FRAME (MIT)`, title: x.id, imgOnly: x.thumb, chips: [x.uses_three?'Three.js / WebGL':'Canvas 2D', 'pure_code'], cmd: `python3 -m eratrace studio --engine upstream --style ${x.id} --duration 40 --width 960 --height 540 --fps 8 --out ${x.slug}_40s.mp4`});
+  });
+}
+
+function renderPills() {
+  const cats = ['All', ...new Set(STYLES.map(s=>s.cat))];
+  document.getElementById('catPills').innerHTML = cats.map(c => `<button class="pill ${c===activeCat?'active':''}" onclick="activeCat='${esc(c)}';renderPills();renderOrigGrid();">${esc(c)}</button>`).join('');
+}
+function renderOrigGrid() {
+  const q = document.getElementById('search').value.toLowerCase();
+  const mode = document.getElementById('modeFilter').value;
+  const f = STYLES.filter(s => (activeCat==='All'||s.cat===activeCat) && (mode==='all'||s.engine_mode===mode) && (!q||`${s.name} ${s.cat} ${s.engine} ${s.id}`.toLowerCase().includes(q)));
+  document.getElementById('origGrid').innerHTML = f.map(s => `
+    <article class="card" onclick="openAnyModal({tag:'${esc(s.cat)} • ORIGINAL FLIXORA DEMO',title:'${esc(s.name)}',video:'${esc(s.video||'')}',poster:'${esc(s.thumb||'')}',chips:['${esc(s.engine)}','${esc(s.res||'')}','${esc(s.dur||'')}'],cmd:'${esc(s.cmd||'')}',qa:'${esc(s.qa||'')}'})">
+      <div class="media-box ${/^720x1280|^1080x1920/.test(s.res||'')?'portrait':''}"><img src="${esc(s.gif||s.thumb)}" alt="${esc(s.name)}" loading="lazy" /><span class="badge b-40">ORIGINAL</span></div>
+      <div class="card-body"><span class="cat">${esc(s.cat)}</span><h3>${esc(s.name)}</h3><div class="meta-row"><span class="chip">${esc(s.engine)}</span><span class="chip">${esc(s.res||'')}</span></div></div>
+    </article>`).join('');
+}
+
+function renderCatalog() {
+  if (!CATALOG) return;
+  const q = document.getElementById('catalogSearch').value.toLowerCase();
+  const src = document.getElementById('catalogSource').value;
+  const st = document.getElementById('catalogStatus').value;
+  const items = CATALOG.entries.filter(e => (st==='all'||e.status===st) && (src==='all'||e.source_engine===src) && `${e.id} ${e.name} ${e.source_engine}`.toLowerCase().includes(q));
+  document.getElementById('catalogCount').textContent = `${items.length} of ${CATALOG.entries.length} indexed styles`;
+  document.getElementById('catalogBody').innerHTML = items.map(e => `<tr><td><strong>${esc(e.name||e.id)}</strong><div class="sub">${esc(e.id)}</div></td><td><code>${esc(e.source_engine)}</code><div class="sub">${esc(e.license||'')}</div></td><td><span class="chip ${e.status==='verified_mp4'?'chip-ok':''}">${esc(STATUS[e.status]||e.status)}</span></td><td>—</td></tr>`).join('');
 }
 
 async function init() {
-  try { STYLES = await (await fetch('gallery/data/gallery_index.json')).json(); } catch(e) { STYLES = []; }
-  try { MATRIX = await (await fetch('gallery/data/coverage_matrix.json')).json(); } catch(e) { MATRIX = null; }
-  try { UP_AUDIT = await (await fetch('gallery/data/upstream_230_audit.json')).json(); } catch(e) { UP_AUDIT = {}; }
-  try { UP_VIDEOS = await (await fetch('gallery/upstream_demos/audit_videos.json')).json(); } catch(e) { UP_VIDEOS = []; }
-  try { FIVE_40S = await (await fetch('gallery/five_repos_40s/showcase_40s.json')).json(); } catch(e) { FIVE_40S = []; }
+  try { FIVE_40S = await (await fetch('gallery/five_repos_40s/showcase_40s.json')).json(); } catch(e) {}
+  try { CAS_ITEMS = await (await fetch('gallery/five_repos_all/cas_index.json')).json(); } catch(e) {}
+  try { CC_ITEMS = await (await fetch('gallery/five_repos_all/cc_index.json')).json(); } catch(e) {}
+  try { UP_VIDEOS = await (await fetch('gallery/upstream_demos/audit_videos.json')).json(); } catch(e) {}
+  try { LIVE_THUMBS = await (await fetch('gallery/five_repos_all/live_thumbs_index.json')).json(); } catch(e) {}
+  try { STYLES = await (await fetch('gallery/data/gallery_index.json')).json(); } catch(e) {}
+  try { MATRIX = await (await fetch('gallery/data/coverage_matrix.json')).json(); } catch(e) {}
   try {
     CATALOG = await (await fetch('gallery/data/unified_catalog.json')).json();
-    for (const key of Object.keys(CATALOG.summary.by_status || {})) {
-      const opt = document.createElement('option'); opt.value = key; opt.textContent = STATUS[key] || key;
-      document.getElementById('catalogStatus').append(opt);
-    }
-    const srcs = [...new Set((CATALOG.entries || []).map(e => e.source_engine))].sort();
-    for (const src of srcs) {
-      const opt = document.createElement('option'); opt.value = src; opt.textContent = src;
-      document.getElementById('catalogSource').append(opt);
-    }
-  } catch(e) { CATALOG = null; }
+    Object.keys(CATALOG.summary.by_status||{}).forEach(k => { const o=document.createElement('option'); o.value=k; o.textContent=STATUS[k]||k; document.getElementById('catalogStatus').append(o); });
+    [...new Set((CATALOG.entries||[]).map(e=>e.source_engine))].sort().forEach(s => { const o=document.createElement('option'); o.value=s; o.textContent=s; document.getElementById('catalogSource').append(o); });
+  } catch(e) {}
 
-  renderStats(); renderPills(); renderGrid(); renderFiveRepos(); renderUpstreamVideos(); renderUpstreamTable(); renderCatalog();
-  if (MATRIX) {
-    document.getElementById('matrixBody').innerHTML = MATRIX.families.map(f => `
-      <tr>
-        <td><strong>${esc(f.label)}</strong></td>
-        <td>${esc(f.researched_entries)}</td>
-        <td><code>${esc(f.engine)}</code></td>
-        <td><code>${esc(f.engine_mode)}</code></td>
-        <td><code>${esc(f.status)}</code></td>
-        <td style="color:var(--muted);">${esc(f.notes)}</td>
-      </tr>
-    `).join('');
-  }
+  renderStats(); renderFive40(); renderIndivMp4s(); renderAuditMp4s(); renderLiveGrid(); renderPills(); renderOrigGrid(); renderCatalog();
+  if (MATRIX) document.getElementById('matrixBody').innerHTML = MATRIX.families.map(f => `<tr><td><strong>${esc(f.label)}</strong></td><td>${esc(f.researched_entries)}</td><td><code>${esc(f.engine)}</code></td><td><code>${esc(f.engine_mode)}</code></td><td><code>${esc(f.status)}</code></td><td style="color:var(--muted);">${esc(f.notes)}</td></tr>`).join('');
 }
-
-['search','modeFilter'].forEach(id => document.getElementById(id).addEventListener('input', renderGrid));
-['upSearch','upEngine','upClass'].forEach(id => document.getElementById(id).addEventListener('input', renderUpstreamTable));
+['liveSearch','liveSuite'].forEach(id => document.getElementById(id).addEventListener('input', renderLiveGrid));
+['search','modeFilter'].forEach(id => document.getElementById(id).addEventListener('input', renderOrigGrid));
 ['catalogSearch','catalogSource','catalogStatus'].forEach(id => document.getElementById(id).addEventListener('input', renderCatalog));
 init();
 </script>

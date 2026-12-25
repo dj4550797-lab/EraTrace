@@ -1,0 +1,1442 @@
+[
+  {
+    "id": "ev:3d-globe-network",
+    "suite": "explainer-video",
+    "slug": "3d-globe-network",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_3d-globe-network.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_3d-globe-network.jpg"
+  },
+  {
+    "id": "ev:agent-swarm-orch",
+    "suite": "explainer-video",
+    "slug": "agent-swarm-orch",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_agent-swarm-orch.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_agent-swarm-orch.jpg"
+  },
+  {
+    "id": "ev:ai-automation-pipeline",
+    "suite": "explainer-video",
+    "slug": "ai-automation-pipeline",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_ai-automation-pipeline.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_ai-automation-pipeline.jpg"
+  },
+  {
+    "id": "ev:ai-risk-creature-fable",
+    "suite": "explainer-video",
+    "slug": "ai-risk-creature-fable",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_ai-risk-creature-fable.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_ai-risk-creature-fable.jpg"
+  },
+  {
+    "id": "ev:algorithm-manim-canvas",
+    "suite": "explainer-video",
+    "slug": "algorithm-manim-canvas",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_algorithm-manim-canvas.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_algorithm-manim-canvas.jpg"
+  },
+  {
+    "id": "ev:amerra-medical-3d",
+    "suite": "explainer-video",
+    "slug": "amerra-medical-3d",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_amerra-medical-3d.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_amerra-medical-3d.jpg"
+  },
+  {
+    "id": "ev:anatomy-orbit-tutorial",
+    "suite": "explainer-video",
+    "slug": "anatomy-orbit-tutorial",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_anatomy-orbit-tutorial.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_anatomy-orbit-tutorial.jpg"
+  },
+  {
+    "id": "ev:ancient-athens-3d",
+    "suite": "explainer-video",
+    "slug": "ancient-athens-3d",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_ancient-athens-3d.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_ancient-athens-3d.jpg"
+  },
+  {
+    "id": "ev:api-cost-showdown",
+    "suite": "explainer-video",
+    "slug": "api-cost-showdown",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_api-cost-showdown.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_api-cost-showdown.jpg"
+  },
+  {
+    "id": "ev:astrum-space-odyssey",
+    "suite": "explainer-video",
+    "slug": "astrum-space-odyssey",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_astrum-space-odyssey.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_astrum-space-odyssey.jpg"
+  },
+  {
+    "id": "ev:aviation-blackbox-radar",
+    "suite": "explainer-video",
+    "slug": "aviation-blackbox-radar",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_aviation-blackbox-radar.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_aviation-blackbox-radar.jpg"
+  },
+  {
+    "id": "ev:aviation-design-chronicle",
+    "suite": "explainer-video",
+    "slug": "aviation-design-chronicle",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_aviation-design-chronicle.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_aviation-design-chronicle.jpg"
+  },
+  {
+    "id": "ev:battle-map-tactics",
+    "suite": "explainer-video",
+    "slug": "battle-map-tactics",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_battle-map-tactics.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_battle-map-tactics.jpg"
+  },
+  {
+    "id": "ev:before-after-ux-slider",
+    "suite": "explainer-video",
+    "slug": "before-after-ux-slider",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_before-after-ux-slider.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_before-after-ux-slider.jpg"
+  },
+  {
+    "id": "ev:bento-keynote",
+    "suite": "explainer-video",
+    "slug": "bento-keynote",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_bento-keynote.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_bento-keynote.jpg"
+  },
+  {
+    "id": "ev:billion-dark-cinema",
+    "suite": "explainer-video",
+    "slug": "billion-dark-cinema",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_billion-dark-cinema.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_billion-dark-cinema.jpg"
+  },
+  {
+    "id": "ev:bio-cellular-micro",
+    "suite": "explainer-video",
+    "slug": "bio-cellular-micro",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_bio-cellular-micro.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_bio-cellular-micro.jpg"
+  },
+  {
+    "id": "ev:blackhole-glsl",
+    "suite": "explainer-video",
+    "slug": "blackhole-glsl",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_blackhole-glsl.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_blackhole-glsl.jpg"
+  },
+  {
+    "id": "ev:border-microcartography",
+    "suite": "explainer-video",
+    "slug": "border-microcartography",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_border-microcartography.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_border-microcartography.jpg"
+  },
+  {
+    "id": "ev:branch-hardware-3d",
+    "suite": "explainer-video",
+    "slug": "branch-hardware-3d",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_branch-hardware-3d.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_branch-hardware-3d.jpg"
+  },
+  {
+    "id": "ev:canon-ship-turntable",
+    "suite": "explainer-video",
+    "slug": "canon-ship-turntable",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_canon-ship-turntable.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_canon-ship-turntable.jpg"
+  },
+  {
+    "id": "ev:cellular-bio-3d",
+    "suite": "explainer-video",
+    "slug": "cellular-bio-3d",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_cellular-bio-3d.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_cellular-bio-3d.jpg"
+  },
+  {
+    "id": "ev:cgpgrey-stick-logic",
+    "suite": "explainer-video",
+    "slug": "cgpgrey-stick-logic",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_cgpgrey-stick-logic.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_cgpgrey-stick-logic.jpg"
+  },
+  {
+    "id": "ev:cinema-code-diff",
+    "suite": "explainer-video",
+    "slug": "cinema-code-diff",
+    "ok": true,
+    "uses_three": false,
+    "thumb": "gallery/five_repos_all/thumbs/ev_cinema-code-diff.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_cinema-code-diff.jpg"
+  },
+  {
+    "id": "ev:civic-infra-exploded",
+    "suite": "explainer-video",
+    "slug": "civic-infra-exploded",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_civic-infra-exploded.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_civic-infra-exploded.jpg"
+  },
+  {
+    "id": "ev:clean-vector-explainer",
+    "suite": "explainer-video",
+    "slug": "clean-vector-explainer",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_clean-vector-explainer.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_clean-vector-explainer.jpg"
+  },
+  {
+    "id": "ev:cli-terminal-launch",
+    "suite": "explainer-video",
+    "slug": "cli-terminal-launch",
+    "ok": true,
+    "uses_three": false,
+    "thumb": "gallery/five_repos_all/thumbs/ev_cli-terminal-launch.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_cli-terminal-launch.jpg"
+  },
+  {
+    "id": "ev:clinical-procedure-3d",
+    "suite": "explainer-video",
+    "slug": "clinical-procedure-3d",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_clinical-procedure-3d.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_clinical-procedure-3d.jpg"
+  },
+  {
+    "id": "ev:coldfusion-empire",
+    "suite": "explainer-video",
+    "slug": "coldfusion-empire",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_coldfusion-empire.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_coldfusion-empire.jpg"
+  },
+  {
+    "id": "ev:cosmos-ambient-odyssey",
+    "suite": "explainer-video",
+    "slug": "cosmos-ambient-odyssey",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_cosmos-ambient-odyssey.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_cosmos-ambient-odyssey.jpg"
+  },
+  {
+    "id": "ev:crash-physics-3d",
+    "suite": "explainer-video",
+    "slug": "crash-physics-3d",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_crash-physics-3d.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_crash-physics-3d.jpg"
+  },
+  {
+    "id": "ev:cyberpunk-glitch",
+    "suite": "explainer-video",
+    "slug": "cyberpunk-glitch",
+    "ok": true,
+    "uses_three": false,
+    "thumb": "gallery/five_repos_all/thumbs/ev_cyberpunk-glitch.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_cyberpunk-glitch.jpg"
+  },
+  {
+    "id": "ev:day30-challenge-tracker",
+    "suite": "explainer-video",
+    "slug": "day30-challenge-tracker",
+    "ok": true,
+    "uses_three": false,
+    "thumb": "gallery/five_repos_all/thumbs/ev_day30-challenge-tracker.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_day30-challenge-tracker.jpg"
+  },
+  {
+    "id": "ev:dayone-docu-essay",
+    "suite": "explainer-video",
+    "slug": "dayone-docu-essay",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_dayone-docu-essay.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_dayone-docu-essay.jpg"
+  },
+  {
+    "id": "ev:desktop-stickman-studio",
+    "suite": "explainer-video",
+    "slug": "desktop-stickman-studio",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_desktop-stickman-studio.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_desktop-stickman-studio.jpg"
+  },
+  {
+    "id": "ev:domain-knowledge-poster",
+    "suite": "explainer-video",
+    "slug": "domain-knowledge-poster",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_domain-knowledge-poster.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_domain-knowledge-poster.jpg"
+  },
+  {
+    "id": "ev:domino-chain-3d",
+    "suite": "explainer-video",
+    "slug": "domino-chain-3d",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_domino-chain-3d.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_domino-chain-3d.jpg"
+  },
+  {
+    "id": "ev:dopamine-brain-spike",
+    "suite": "explainer-video",
+    "slug": "dopamine-brain-spike",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_dopamine-brain-spike.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_dopamine-brain-spike.jpg"
+  },
+  {
+    "id": "ev:eastory-frontline-map",
+    "suite": "explainer-video",
+    "slug": "eastory-frontline-map",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_eastory-frontline-map.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_eastory-frontline-map.jpg"
+  },
+  {
+    "id": "ev:empire-rank-timeline",
+    "suite": "explainer-video",
+    "slug": "empire-rank-timeline",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_empire-rank-timeline.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_empire-rank-timeline.jpg"
+  },
+  {
+    "id": "ev:empire-territory-timelapse",
+    "suite": "explainer-video",
+    "slug": "empire-territory-timelapse",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_empire-territory-timelapse.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_empire-territory-timelapse.jpg"
+  },
+  {
+    "id": "ev:engineering-force-diagram",
+    "suite": "explainer-video",
+    "slug": "engineering-force-diagram",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_engineering-force-diagram.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_engineering-force-diagram.jpg"
+  },
+  {
+    "id": "ev:epichistory-3d-campaign",
+    "suite": "explainer-video",
+    "slug": "epichistory-3d-campaign",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_epichistory-3d-campaign.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_epichistory-3d-campaign.jpg"
+  },
+  {
+    "id": "ev:evolution-agent-blobs",
+    "suite": "explainer-video",
+    "slug": "evolution-agent-blobs",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_evolution-agent-blobs.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_evolution-agent-blobs.jpg"
+  },
+  {
+    "id": "ev:exploded-3d",
+    "suite": "explainer-video",
+    "slug": "exploded-3d",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_exploded-3d.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_exploded-3d.jpg"
+  },
+  {
+    "id": "ev:fern-3d-crime-room",
+    "suite": "explainer-video",
+    "slug": "fern-3d-crime-room",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_fern-3d-crime-room.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_fern-3d-crime-room.jpg"
+  },
+  {
+    "id": "ev:flotilla-track-diagram",
+    "suite": "explainer-video",
+    "slug": "flotilla-track-diagram",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_flotilla-track-diagram.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_flotilla-track-diagram.jpg"
+  },
+  {
+    "id": "ev:founder-mrr-milestone",
+    "suite": "explainer-video",
+    "slug": "founder-mrr-milestone",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_founder-mrr-milestone.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_founder-mrr-milestone.jpg"
+  },
+  {
+    "id": "ev:geo-puzzle-diagram",
+    "suite": "explainer-video",
+    "slug": "geo-puzzle-diagram",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_geo-puzzle-diagram.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_geo-puzzle-diagram.jpg"
+  },
+  {
+    "id": "ev:geohistory-map-chronicle",
+    "suite": "explainer-video",
+    "slug": "geohistory-map-chronicle",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_geohistory-map-chronicle.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_geohistory-map-chronicle.jpg"
+  },
+  {
+    "id": "ev:geopolitics-chokepoint",
+    "suite": "explainer-video",
+    "slug": "geopolitics-chokepoint",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_geopolitics-chokepoint.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_geopolitics-chokepoint.jpg"
+  },
+  {
+    "id": "ev:github-3d-skyline",
+    "suite": "explainer-video",
+    "slug": "github-3d-skyline",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_github-3d-skyline.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_github-3d-skyline.jpg"
+  },
+  {
+    "id": "ev:globaldata-3d-scale",
+    "suite": "explainer-video",
+    "slug": "globaldata-3d-scale",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_globaldata-3d-scale.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_globaldata-3d-scale.jpg"
+  },
+  {
+    "id": "ev:heritage-architecture-walk",
+    "suite": "explainer-video",
+    "slug": "heritage-architecture-walk",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_heritage-architecture-walk.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_heritage-architecture-walk.jpg"
+  },
+  {
+    "id": "ev:hoog-3d-monolith",
+    "suite": "explainer-video",
+    "slug": "hoog-3d-monolith",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_hoog-3d-monolith.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_hoog-3d-monolith.jpg"
+  },
+  {
+    "id": "ev:illustrated-civilization-story",
+    "suite": "explainer-video",
+    "slug": "illustrated-civilization-story",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_illustrated-civilization-story.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_illustrated-civilization-story.jpg"
+  },
+  {
+    "id": "ev:industrial-flow-cutaway",
+    "suite": "explainer-video",
+    "slug": "industrial-flow-cutaway",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_industrial-flow-cutaway.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_industrial-flow-cutaway.jpg"
+  },
+  {
+    "id": "ev:inflation-basket-shrink",
+    "suite": "explainer-video",
+    "slug": "inflation-basket-shrink",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_inflation-basket-shrink.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_inflation-basket-shrink.jpg"
+  },
+  {
+    "id": "ev:infographics-flat-motion",
+    "suite": "explainer-video",
+    "slug": "infographics-flat-motion",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_infographics-flat-motion.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_infographics-flat-motion.jpg"
+  },
+  {
+    "id": "ev:intuitive-3d-physics",
+    "suite": "explainer-video",
+    "slug": "intuitive-3d-physics",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_intuitive-3d-physics.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_intuitive-3d-physics.jpg"
+  },
+  {
+    "id": "ev:iphone-spatial-reel",
+    "suite": "explainer-video",
+    "slug": "iphone-spatial-reel",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_iphone-spatial-reel.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_iphone-spatial-reel.jpg"
+  },
+  {
+    "id": "ev:kento-bento-blueprint",
+    "suite": "explainer-video",
+    "slug": "kento-bento-blueprint",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_kento-bento-blueprint.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_kento-bento-blueprint.jpg"
+  },
+  {
+    "id": "ev:kinetic-data-poster",
+    "suite": "explainer-video",
+    "slug": "kinetic-data-poster",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_kinetic-data-poster.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_kinetic-data-poster.jpg"
+  },
+  {
+    "id": "ev:kinetic-stomp-drums",
+    "suite": "explainer-video",
+    "slug": "kinetic-stomp-drums",
+    "ok": true,
+    "uses_three": false,
+    "thumb": "gallery/five_repos_all/thumbs/ev_kinetic-stomp-drums.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_kinetic-stomp-drums.jpg"
+  },
+  {
+    "id": "ev:kurzgesagt-cosmos",
+    "suite": "explainer-video",
+    "slug": "kurzgesagt-cosmos",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_kurzgesagt-cosmos.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_kurzgesagt-cosmos.jpg"
+  },
+  {
+    "id": "ev:lesics-engineering-3d",
+    "suite": "explainer-video",
+    "slug": "lesics-engineering-3d",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_lesics-engineering-3d.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_lesics-engineering-3d.jpg"
+  },
+  {
+    "id": "ev:liquid-glass-manifesto",
+    "suite": "explainer-video",
+    "slug": "liquid-glass-manifesto",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_liquid-glass-manifesto.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_liquid-glass-manifesto.jpg"
+  },
+  {
+    "id": "ev:llm-transformer-3d",
+    "suite": "explainer-video",
+    "slug": "llm-transformer-3d",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_llm-transformer-3d.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_llm-transformer-3d.jpg"
+  },
+  {
+    "id": "ev:local-vs-cloud-stack",
+    "suite": "explainer-video",
+    "slug": "local-vs-cloud-stack",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_local-vs-cloud-stack.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_local-vs-cloud-stack.jpg"
+  },
+  {
+    "id": "ev:macbook-3d-showcase",
+    "suite": "explainer-video",
+    "slug": "macbook-3d-showcase",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_macbook-3d-showcase.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_macbook-3d-showcase.jpg"
+  },
+  {
+    "id": "ev:machine-cutaway-3d",
+    "suite": "explainer-video",
+    "slug": "machine-cutaway-3d",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_machine-cutaway-3d.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_machine-cutaway-3d.jpg"
+  },
+  {
+    "id": "ev:macmave-3d-mystery",
+    "suite": "explainer-video",
+    "slug": "macmave-3d-mystery",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_macmave-3d-mystery.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_macmave-3d-mystery.jpg"
+  },
+  {
+    "id": "ev:macro-cycle-clock",
+    "suite": "explainer-video",
+    "slug": "macro-cycle-clock",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_macro-cycle-clock.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_macro-cycle-clock.jpg"
+  },
+  {
+    "id": "ev:metro-line-growth",
+    "suite": "explainer-video",
+    "slug": "metro-line-growth",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_metro-line-growth.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_metro-line-growth.jpg"
+  },
+  {
+    "id": "ev:military-toe-cards",
+    "suite": "explainer-video",
+    "slug": "military-toe-cards",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_military-toe-cards.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_military-toe-cards.jpg"
+  },
+  {
+    "id": "ev:mindset-minimal-ink",
+    "suite": "explainer-video",
+    "slug": "mindset-minimal-ink",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_mindset-minimal-ink.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_mindset-minimal-ink.jpg"
+  },
+  {
+    "id": "ev:motorsport-crash-replay",
+    "suite": "explainer-video",
+    "slug": "motorsport-crash-replay",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_motorsport-crash-replay.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_motorsport-crash-replay.jpg"
+  },
+  {
+    "id": "ev:nasa-cosmos-sim",
+    "suite": "explainer-video",
+    "slug": "nasa-cosmos-sim",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_nasa-cosmos-sim.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_nasa-cosmos-sim.jpg"
+  },
+  {
+    "id": "ev:nation-animated-chronicle",
+    "suite": "explainer-video",
+    "slug": "nation-animated-chronicle",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_nation-animated-chronicle.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_nation-animated-chronicle.jpg"
+  },
+  {
+    "id": "ev:nautical-diagram-cutaway",
+    "suite": "explainer-video",
+    "slug": "nautical-diagram-cutaway",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_nautical-diagram-cutaway.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_nautical-diagram-cutaway.jpg"
+  },
+  {
+    "id": "ev:naval-convoy-chart",
+    "suite": "explainer-video",
+    "slug": "naval-convoy-chart",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_naval-convoy-chart.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_naval-convoy-chart.jpg"
+  },
+  {
+    "id": "ev:old-vs-new-workflow",
+    "suite": "explainer-video",
+    "slug": "old-vs-new-workflow",
+    "ok": true,
+    "uses_three": false,
+    "thumb": "gallery/five_repos_all/thumbs/ev_old-vs-new-workflow.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_old-vs-new-workflow.jpg"
+  },
+  {
+    "id": "ev:ops-room-track",
+    "suite": "explainer-video",
+    "slug": "ops-room-track",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_ops-room-track.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_ops-room-track.jpg"
+  },
+  {
+    "id": "ev:organ-physiology-anim",
+    "suite": "explainer-video",
+    "slug": "organ-physiology-anim",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_organ-physiology-anim.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_organ-physiology-anim.jpg"
+  },
+  {
+    "id": "ev:oversimplified-history-stage",
+    "suite": "explainer-video",
+    "slug": "oversimplified-history-stage",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_oversimplified-history-stage.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_oversimplified-history-stage.jpg"
+  },
+  {
+    "id": "ev:pareto-80-20-lever",
+    "suite": "explainer-video",
+    "slug": "pareto-80-20-lever",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_pareto-80-20-lever.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_pareto-80-20-lever.jpg"
+  },
+  {
+    "id": "ev:pharma-moa-whiteboard",
+    "suite": "explainer-video",
+    "slug": "pharma-moa-whiteboard",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_pharma-moa-whiteboard.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_pharma-moa-whiteboard.jpg"
+  },
+  {
+    "id": "ev:polymatter-vector-econ",
+    "suite": "explainer-video",
+    "slug": "polymatter-vector-econ",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_polymatter-vector-econ.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_polymatter-vector-econ.jpg"
+  },
+  {
+    "id": "ev:ponzi-pyramid-collapse",
+    "suite": "explainer-video",
+    "slug": "ponzi-pyramid-collapse",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_ponzi-pyramid-collapse.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_ponzi-pyramid-collapse.jpg"
+  },
+  {
+    "id": "ev:pricing-tier-magnet",
+    "suite": "explainer-video",
+    "slug": "pricing-tier-magnet",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_pricing-tier-magnet.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_pricing-tier-magnet.jpg"
+  },
+  {
+    "id": "ev:product-hunt-teaser",
+    "suite": "explainer-video",
+    "slug": "product-hunt-teaser",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_product-hunt-teaser.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_product-hunt-teaser.jpg"
+  },
+  {
+    "id": "ev:prompt-to-profit-loop",
+    "suite": "explainer-video",
+    "slug": "prompt-to-profit-loop",
+    "ok": true,
+    "uses_three": false,
+    "thumb": "gallery/five_repos_all/thumbs/ev_prompt-to-profit-loop.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_prompt-to-profit-loop.jpg"
+  },
+  {
+    "id": "ev:quantum-fluid-shader",
+    "suite": "explainer-video",
+    "slug": "quantum-fluid-shader",
+    "ok": true,
+    "uses_three": false,
+    "thumb": "gallery/five_repos_all/thumbs/ev_quantum-fluid-shader.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_quantum-fluid-shader.jpg"
+  },
+  {
+    "id": "ev:quiz-countdown-hook",
+    "suite": "explainer-video",
+    "slug": "quiz-countdown-hook",
+    "ok": true,
+    "uses_three": false,
+    "thumb": "gallery/five_repos_all/thumbs/ev_quiz-countdown-hook.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_quiz-countdown-hook.jpg"
+  },
+  {
+    "id": "ev:realdata-3d-columns",
+    "suite": "explainer-video",
+    "slug": "realdata-3d-columns",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_realdata-3d-columns.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_realdata-3d-columns.jpg"
+  },
+  {
+    "id": "ev:rich-vs-broke-cashflow",
+    "suite": "explainer-video",
+    "slug": "rich-vs-broke-cashflow",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_rich-vs-broke-cashflow.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_rich-vs-broke-cashflow.jpg"
+  },
+  {
+    "id": "ev:rise-fall-map-essay",
+    "suite": "explainer-video",
+    "slug": "rise-fall-map-essay",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_rise-fall-map-essay.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_rise-fall-map-essay.jpg"
+  },
+  {
+    "id": "ev:saas-spatial-tour",
+    "suite": "explainer-video",
+    "slug": "saas-spatial-tour",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_saas-spatial-tour.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_saas-spatial-tour.jpg"
+  },
+  {
+    "id": "ev:satire-punch-explainer",
+    "suite": "explainer-video",
+    "slug": "satire-punch-explainer",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_satire-punch-explainer.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_satire-punch-explainer.jpg"
+  },
+  {
+    "id": "ev:schooloflife-vintage-collage",
+    "suite": "explainer-video",
+    "slug": "schooloflife-vintage-collage",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_schooloflife-vintage-collage.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_schooloflife-vintage-collage.jpg"
+  },
+  {
+    "id": "ev:science-scale-journeys",
+    "suite": "explainer-video",
+    "slug": "science-scale-journeys",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_science-scale-journeys.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_science-scale-journeys.jpg"
+  },
+  {
+    "id": "ev:side-hustle-scoreboard",
+    "suite": "explainer-video",
+    "slug": "side-hustle-scoreboard",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_side-hustle-scoreboard.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_side-hustle-scoreboard.jpg"
+  },
+  {
+    "id": "ev:social-thread-viral",
+    "suite": "explainer-video",
+    "slug": "social-thread-viral",
+    "ok": true,
+    "uses_three": false,
+    "thumb": "gallery/five_repos_all/thumbs/ev_social-thread-viral.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_social-thread-viral.jpg"
+  },
+  {
+    "id": "ev:spatial-command-k",
+    "suite": "explainer-video",
+    "slug": "spatial-command-k",
+    "ok": true,
+    "uses_three": false,
+    "thumb": "gallery/five_repos_all/thumbs/ev_spatial-command-k.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_spatial-command-k.jpg"
+  },
+  {
+    "id": "ev:speculative-ship-systems",
+    "suite": "explainer-video",
+    "slug": "speculative-ship-systems",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_speculative-ship-systems.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_speculative-ship-systems.jpg"
+  },
+  {
+    "id": "ev:split-timeline-heist",
+    "suite": "explainer-video",
+    "slug": "split-timeline-heist",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_split-timeline-heist.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_split-timeline-heist.jpg"
+  },
+  {
+    "id": "ev:sports-telestrator",
+    "suite": "explainer-video",
+    "slug": "sports-telestrator",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_sports-telestrator.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_sports-telestrator.jpg"
+  },
+  {
+    "id": "ev:spotlight-map-flyover",
+    "suite": "explainer-video",
+    "slug": "spotlight-map-flyover",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_spotlight-map-flyover.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_spotlight-map-flyover.jpg"
+  },
+  {
+    "id": "ev:stat-chart-race",
+    "suite": "explainer-video",
+    "slug": "stat-chart-race",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_stat-chart-race.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_stat-chart-race.jpg"
+  },
+  {
+    "id": "ev:stick-qa-history",
+    "suite": "explainer-video",
+    "slug": "stick-qa-history",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_stick-qa-history.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_stick-qa-history.jpg"
+  },
+  {
+    "id": "ev:structural-load-sketch",
+    "suite": "explainer-video",
+    "slug": "structural-load-sketch",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_structural-load-sketch.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_structural-load-sketch.jpg"
+  },
+  {
+    "id": "ev:sunnyv2-rise-fall",
+    "suite": "explainer-video",
+    "slug": "sunnyv2-rise-fall",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_sunnyv2-rise-fall.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_sunnyv2-rise-fall.jpg"
+  },
+  {
+    "id": "ev:swiss-kinetic",
+    "suite": "explainer-video",
+    "slug": "swiss-kinetic",
+    "ok": true,
+    "uses_three": false,
+    "thumb": "gallery/five_repos_all/thumbs/ev_swiss-kinetic.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_swiss-kinetic.jpg"
+  },
+  {
+    "id": "ev:system-arch-iso",
+    "suite": "explainer-video",
+    "slug": "system-arch-iso",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_system-arch-iso.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_system-arch-iso.jpg"
+  },
+  {
+    "id": "ev:teded-editorial-cutout",
+    "suite": "explainer-video",
+    "slug": "teded-editorial-cutout",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_teded-editorial-cutout.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_teded-editorial-cutout.jpg"
+  },
+  {
+    "id": "ev:token-senate-diagram",
+    "suite": "explainer-video",
+    "slug": "token-senate-diagram",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_token-senate-diagram.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_token-senate-diagram.jpg"
+  },
+  {
+    "id": "ev:tool-stack-blueprint",
+    "suite": "explainer-video",
+    "slug": "tool-stack-blueprint",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_tool-stack-blueprint.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_tool-stack-blueprint.jpg"
+  },
+  {
+    "id": "ev:viral-retention-hook",
+    "suite": "explainer-video",
+    "slug": "viral-retention-hook",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/ev_viral-retention-hook.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_viral-retention-hook.jpg"
+  },
+  {
+    "id": "ev:year-wrapped-recap",
+    "suite": "explainer-video",
+    "slug": "year-wrapped-recap",
+    "ok": true,
+    "uses_three": false,
+    "thumb": "gallery/five_repos_all/thumbs/ev_year-wrapped-recap.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/ev_year-wrapped-recap.jpg"
+  },
+  {
+    "id": "lo:art-deco",
+    "suite": "lemo-opuscar",
+    "slug": "art-deco",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_art-deco.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_art-deco.jpg"
+  },
+  {
+    "id": "lo:ascii-crt",
+    "suite": "lemo-opuscar",
+    "slug": "ascii-crt",
+    "ok": true,
+    "uses_three": false,
+    "thumb": "gallery/five_repos_all/thumbs/lo_ascii-crt.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_ascii-crt.jpg"
+  },
+  {
+    "id": "lo:assembly-line-diagram",
+    "suite": "lemo-opuscar",
+    "slug": "assembly-line-diagram",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_assembly-line-diagram.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_assembly-line-diagram.jpg"
+  },
+  {
+    "id": "lo:backrooms",
+    "suite": "lemo-opuscar",
+    "slug": "backrooms",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_backrooms.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_backrooms.jpg"
+  },
+  {
+    "id": "lo:bauhaus-shapes",
+    "suite": "lemo-opuscar",
+    "slug": "bauhaus-shapes",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_bauhaus-shapes.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_bauhaus-shapes.jpg"
+  },
+  {
+    "id": "lo:blueprint",
+    "suite": "lemo-opuscar",
+    "slug": "blueprint",
+    "ok": true,
+    "uses_three": false,
+    "thumb": "gallery/five_repos_all/thumbs/lo_blueprint.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_blueprint.jpg"
+  },
+  {
+    "id": "lo:circuit-board",
+    "suite": "lemo-opuscar",
+    "slug": "circuit-board",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_circuit-board.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_circuit-board.jpg"
+  },
+  {
+    "id": "lo:colored-pencil",
+    "suite": "lemo-opuscar",
+    "slug": "colored-pencil",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_colored-pencil.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_colored-pencil.jpg"
+  },
+  {
+    "id": "lo:countdown",
+    "suite": "lemo-opuscar",
+    "slug": "countdown",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_countdown.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_countdown.jpg"
+  },
+  {
+    "id": "lo:crayon-book",
+    "suite": "lemo-opuscar",
+    "slug": "crayon-book",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_crayon-book.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_crayon-book.jpg"
+  },
+  {
+    "id": "lo:crayon-world",
+    "suite": "lemo-opuscar",
+    "slug": "crayon-world",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_crayon-world.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_crayon-world.jpg"
+  },
+  {
+    "id": "lo:desktop-flythrough",
+    "suite": "lemo-opuscar",
+    "slug": "desktop-flythrough",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_desktop-flythrough.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_desktop-flythrough.jpg"
+  },
+  {
+    "id": "lo:impasto",
+    "suite": "lemo-opuscar",
+    "slug": "impasto",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_impasto.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_impasto.jpg"
+  },
+  {
+    "id": "lo:ink-wash",
+    "suite": "lemo-opuscar",
+    "slug": "ink-wash",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_ink-wash.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_ink-wash.jpg"
+  },
+  {
+    "id": "lo:instruction-manual",
+    "suite": "lemo-opuscar",
+    "slug": "instruction-manual",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_instruction-manual.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_instruction-manual.jpg"
+  },
+  {
+    "id": "lo:ipad-sketch",
+    "suite": "lemo-opuscar",
+    "slug": "ipad-sketch",
+    "ok": true,
+    "uses_three": false,
+    "thumb": "gallery/five_repos_all/thumbs/lo_ipad-sketch.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_ipad-sketch.jpg"
+  },
+  {
+    "id": "lo:iso-infographic",
+    "suite": "lemo-opuscar",
+    "slug": "iso-infographic",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_iso-infographic.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_iso-infographic.jpg"
+  },
+  {
+    "id": "lo:isometric-picture-book",
+    "suite": "lemo-opuscar",
+    "slug": "isometric-picture-book",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_isometric-picture-book.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_isometric-picture-book.jpg"
+  },
+  {
+    "id": "lo:marker-paper",
+    "suite": "lemo-opuscar",
+    "slug": "marker-paper",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_marker-paper.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_marker-paper.jpg"
+  },
+  {
+    "id": "lo:memphis-diorama",
+    "suite": "lemo-opuscar",
+    "slug": "memphis-diorama",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_memphis-diorama.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_memphis-diorama.jpg"
+  },
+  {
+    "id": "lo:microgame",
+    "suite": "lemo-opuscar",
+    "slug": "microgame",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_microgame.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_microgame.jpg"
+  },
+  {
+    "id": "lo:midcentury-toon",
+    "suite": "lemo-opuscar",
+    "slug": "midcentury-toon",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_midcentury-toon.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_midcentury-toon.jpg"
+  },
+  {
+    "id": "lo:neon-tubes",
+    "suite": "lemo-opuscar",
+    "slug": "neon-tubes",
+    "ok": true,
+    "uses_three": false,
+    "thumb": "gallery/five_repos_all/thumbs/lo_neon-tubes.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_neon-tubes.jpg"
+  },
+  {
+    "id": "lo:one-bit-dither",
+    "suite": "lemo-opuscar",
+    "slug": "one-bit-dither",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_one-bit-dither.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_one-bit-dither.jpg"
+  },
+  {
+    "id": "lo:one-line",
+    "suite": "lemo-opuscar",
+    "slug": "one-line",
+    "ok": true,
+    "uses_three": false,
+    "thumb": "gallery/five_repos_all/thumbs/lo_one-line.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_one-line.jpg"
+  },
+  {
+    "id": "lo:scifi-toon",
+    "suite": "lemo-opuscar",
+    "slug": "scifi-toon",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_scifi-toon.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_scifi-toon.jpg"
+  },
+  {
+    "id": "lo:scratch-film",
+    "suite": "lemo-opuscar",
+    "slug": "scratch-film",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_scratch-film.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_scratch-film.jpg"
+  },
+  {
+    "id": "lo:security-xray",
+    "suite": "lemo-opuscar",
+    "slug": "security-xray",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_security-xray.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_security-xray.jpg"
+  },
+  {
+    "id": "lo:shadow-puppet",
+    "suite": "lemo-opuscar",
+    "slug": "shadow-puppet",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_shadow-puppet.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_shadow-puppet.jpg"
+  },
+  {
+    "id": "lo:silent-film",
+    "suite": "lemo-opuscar",
+    "slug": "silent-film",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_silent-film.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_silent-film.jpg"
+  },
+  {
+    "id": "lo:silhouette-rhythm",
+    "suite": "lemo-opuscar",
+    "slug": "silhouette-rhythm",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_silhouette-rhythm.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_silhouette-rhythm.jpg"
+  },
+  {
+    "id": "lo:silkscreen-poster",
+    "suite": "lemo-opuscar",
+    "slug": "silkscreen-poster",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_silkscreen-poster.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_silkscreen-poster.jpg"
+  },
+  {
+    "id": "lo:sketchnote",
+    "suite": "lemo-opuscar",
+    "slug": "sketchnote",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_sketchnote.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_sketchnote.jpg"
+  },
+  {
+    "id": "lo:spreadsheet",
+    "suite": "lemo-opuscar",
+    "slug": "spreadsheet",
+    "ok": true,
+    "uses_three": false,
+    "thumb": "gallery/five_repos_all/thumbs/lo_spreadsheet.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_spreadsheet.jpg"
+  },
+  {
+    "id": "lo:stained-glass",
+    "suite": "lemo-opuscar",
+    "slug": "stained-glass",
+    "ok": true,
+    "uses_three": false,
+    "thumb": "gallery/five_repos_all/thumbs/lo_stained-glass.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_stained-glass.jpg"
+  },
+  {
+    "id": "lo:stick-explainer",
+    "suite": "lemo-opuscar",
+    "slug": "stick-explainer",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_stick-explainer.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_stick-explainer.jpg"
+  },
+  {
+    "id": "lo:swiss-motion",
+    "suite": "lemo-opuscar",
+    "slug": "swiss-motion",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_swiss-motion.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_swiss-motion.jpg"
+  },
+  {
+    "id": "lo:telestrator",
+    "suite": "lemo-opuscar",
+    "slug": "telestrator",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_telestrator.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_telestrator.jpg"
+  },
+  {
+    "id": "lo:thermal-camera",
+    "suite": "lemo-opuscar",
+    "slug": "thermal-camera",
+    "ok": true,
+    "uses_three": true,
+    "thumb": "gallery/five_repos_all/thumbs/lo_thermal-camera.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_thermal-camera.jpg"
+  },
+  {
+    "id": "lo:transit-map",
+    "suite": "lemo-opuscar",
+    "slug": "transit-map",
+    "ok": true,
+    "uses_three": false,
+    "thumb": "gallery/five_repos_all/thumbs/lo_transit-map.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_transit-map.jpg"
+  },
+  {
+    "id": "lo:whiteboard",
+    "suite": "lemo-opuscar",
+    "slug": "whiteboard",
+    "ok": true,
+    "uses_three": false,
+    "thumb": "gallery/five_repos_all/thumbs/lo_whiteboard.jpg",
+    "thumb_fs": "docs/gallery/five_repos_all/thumbs/lo_whiteboard.jpg"
+  }
+]
