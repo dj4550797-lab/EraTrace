@@ -1,0 +1,27 @@
+{
+  "title": "Beacon \u2014 optical sensor concept",
+  "mode": "FULL_RENDER",
+  "aspect": "16:9",
+  "preset_id": "cartoon_sunlit_fable",
+  "language": "en",
+  "audio": {
+    "use_espeak_draft": false,
+    "sfx_enabled": false
+  },
+  "scenes": [
+    {
+      "id": "beacon",
+      "duration_s": 5,
+      "text": "Beacon is a fictional optical measurement instrument. An illuminated sensor sits inside a transparent shell.",
+      "native_stage": {
+        "entry_id": "lo:glass-product",
+        "html": "native/sensor.html",
+        "spec": {
+          "title": "Beacon",
+          "description": "Optical measurement, made tangible. A transparent shell protects a compact sensor module.",
+          "accent": "#68dfc9"
+        }
+      }
+    }
+  ]
+}

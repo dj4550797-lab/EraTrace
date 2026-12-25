@@ -80,8 +80,12 @@ def build_unified_catalog() -> Dict[str, Any]:
         for g in json.load(open(GALLERY_INDEX, encoding="utf-8")):
             verified_map[g["id"]] = g
 
+    native_gallery = {g["native_entry_id"]: g for g in verified_map.values() if g.get("native_entry_id")}
+
     # 1. EraTrace Original Verified Studio Demos (Flixora MIT)
     for gid, g in verified_map.items():
+        if g.get("native_entry_id"):
+            continue
         register({
             "id": f"eratrace:{gid}",
             "slug": gid,
@@ -145,7 +149,7 @@ def build_unified_catalog() -> Dict[str, Any]:
                 "category": _guess_category(d, "explainer-video"),
                 "engine_mode": "pure_code" if ep.endswith((".html", ".js", ".ts", ".jsx", ".tsx", ".py")) else "hybrid_code_ai",
                 "entry_path": ep,
-                "status": "integrated_ready" if ep else "missing_entry",
+                "status": "source_imported" if ep else "missing_entry",
                 "video": "",
                 "thumb": "",
                 "gif": "",
@@ -172,7 +176,7 @@ def build_unified_catalog() -> Dict[str, Any]:
                 "category": _guess_category(d, "lemo-opuscar"),
                 "engine_mode": "pure_code",
                 "entry_path": ep,
-                "status": "integrated_ready" if ep else "missing_entry",
+                "status": "source_imported" if ep else "missing_entry",
                 "video": "",
                 "thumb": "",
                 "gif": "",
@@ -214,7 +218,7 @@ def build_unified_catalog() -> Dict[str, Any]:
                 "category": "Stickman & Explainer",
                 "engine_mode": "pure_code",
                 "entry_path": "engines_upstream/stickman-video-director/skills/directing-stickman-videos/scripts/autopilot.mjs",
-                "status": "integrated_ready",
+                "status": "source_imported",
                 "video": "",
                 "thumb": "",
                 "gif": "",
@@ -241,7 +245,7 @@ def build_unified_catalog() -> Dict[str, Any]:
                 "category": _guess_category(d, "claude-animation-skills"),
                 "engine_mode": "pure_code",
                 "entry_path": ep,
-                "status": "integrated_ready",
+                "status": "source_imported",
                 "video": "",
                 "thumb": "",
                 "gif": "",
@@ -256,6 +260,21 @@ def build_unified_catalog() -> Dict[str, Any]:
     pix_count = 0
     if os.path.isdir(pix_dir):
         pix_count = sum(1 for _, _, fs in os.walk(pix_dir) for f in fs if f.endswith((".js", ".ts", ".mjs")))
+
+    # Imported files are not equivalent to an executable story adapter.
+    from .native_stage import TEMPLATES
+    for e in entries:
+        if e["id"] in TEMPLATES:
+            e["status"] = "native_adapter_ready"
+            e["production_mode"] = "spec_template"
+        elif e["source_engine"] in ("explainer-video", "lemo-opuscar-code") and e["status"] == "source_imported":
+            e["production_mode"] = "author_stage_required"
+        g = native_gallery.get(e["id"])
+        if g:
+            e.update({k: g.get(k, "") for k in ("video", "thumb", "gif", "qa", "res", "dur", "prompt")})
+            e["status"] = "verified_mp4"
+            e["demo_id"] = g["id"]
+            e["demo_origin"] = "original_project_on_native_engine"
 
     # Detect overlapping aliases across engines
     aliases = {slug: ids for slug, ids in seen_slugs.items() if len(ids) > 1}

@@ -1,0 +1,12 @@
+{
+  "title": "A trip to the tide observatory",
+  "total_duration_s": 6.0,
+  "scenes": [
+    {
+      "id": "city_route",
+      "start_s": 0.0,
+      "duration_s": 6.0,
+      "cached": false
+    }
+  ]
+}

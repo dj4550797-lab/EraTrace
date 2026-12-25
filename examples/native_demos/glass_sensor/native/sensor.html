@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;background:#0b111b;overflow:hidden;color:#f3f7fd;font-family:Arial,sans-serif}canvas{display:block;width:100vw;height:100vh}#type{position:absolute;left:5%;top:9%;max-width:34%;pointer-events:none}#tag{font-size:clamp(10px,1.05vw,18px);letter-spacing:.25em;color:#8be8d9}h1{font-size:clamp(22px,4vw,76px);line-height:.95;margin:.5em 0 .3em;font-weight:600;letter-spacing:-.045em}p{font-size:clamp(11px,1.25vw,22px);line-height:1.45;color:#bdc8d1}#foot{position:absolute;bottom:8%;left:5%;font-size:clamp(10px,1vw,16px);letter-spacing:.12em;color:#cbd5df}#rule{width:54px;height:2px;background:#7fe8d7;margin:25px 0 16px}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script></head><body>
+<div id="type"><div id="tag">FLIXORA · DESIGN STUDY</div><h1 id="title"></h1><div id="rule"></div><p id="description"></p></div><div id="foot">01 / OPTICAL INSTRUMENT</div>
+<script type="module">
+import * as THREE from 'three';
+// Use the native upstream glass material and complete studio-light/floor system—not its product geometry or film.
+import { glass } from '/engine/styles/glass-product/demo/product.js';
+import { makeStudio } from '/engine/styles/glass-product/demo/studio.js';
+import { ss } from '/engine/core/lib.js';
+const cfg=window.ERATRACE_SCENE, S=cfg.spec, W=cfg.width, H=cfg.height;
+document.querySelector('#title').textContent=S.title || 'Beacon';
+document.querySelector('#description').textContent=S.description || 'A glass optical sensor concept.';
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(W,H);renderer.setPixelRatio(1);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;document.body.prepend(renderer.domElement);
+const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(32,W/H,1,1500);
+const studio=makeStudio(renderer,scene);scene.backgroundIntensity=.95;studio.updateEnv({left:1.5,right:1.2,top:1.15,front:.7,back:1.3});studio.U.uBgI.value=.8;studio.U.uRes.value.set(W,H);
+const group=new THREE.Group();scene.add(group);
+const brushed=new THREE.MeshStandardMaterial({color:'#b9b5a9',metalness:1,roughness:.27});
+const dark=new THREE.MeshStandardMaterial({color:'#17252e',metalness:.65,roughness:.32});
+const glow=new THREE.MeshStandardMaterial({color:S.accent || '#68dfc9',emissive:S.accent || '#68dfc9',emissiveIntensity:.65,roughness:.3});
+function mesh(g,m,y){const o=new THREE.Mesh(g,m);o.position.y=y;group.add(o);return o;}
+const profile=[[0,0],[21,0],[25,2],[27,7],[27,11],[26,13],[23,15],[0,15]].map(([x,y])=>new THREE.Vector2(x,y)); mesh(new THREE.LatheGeometry(profile,96),brushed,-14);
+mesh(new THREE.CylinderGeometry(24,25,3,96),dark,1.8);
+const shell=[[0,0],[22,0],[25,3],[27,12],[27,29],[25,37],[21,43],[13,46],[0,46]].map(([x,y])=>new THREE.Vector2(x,y));mesh(new THREE.LatheGeometry(shell,96),glass({color:'#c3f7f0',roughness:.055,transmission:1,thickness:2.5,dispersion:2,attenuationDistance:95}),4);
+mesh(new THREE.CylinderGeometry(12.8,15,17,64),dark,14);
+mesh(new THREE.CylinderGeometry(8.4,10,12,64),glow,27);
+for(let i=0;i<32;i++){const a=2*Math.PI*i/32;const blade=new THREE.Mesh(new THREE.BoxGeometry(1.4,18,3),brushed);blade.position.set(Math.sin(a)*16,16,Math.cos(a)*16);blade.rotation.y=a;group.add(blade);}
+for(let y of [7,21,34]){const ring=mesh(new THREE.TorusGeometry(y===34?20:22,.6,12,96),brushed,y);ring.rotation.x=Math.PI/2;}
+const led=mesh(new THREE.TorusGeometry(23,0.75,16,96),glow,2.7);led.rotation.x=Math.PI/2;
+let light=new THREE.PointLight('#98ffe5',22,90,1.7);light.position.set(0,29,5);group.add(light);
+const fill=new THREE.DirectionalLight('#d3eaff',1.8);fill.position.set(-70,90,80);scene.add(fill);
+window.render=async t=>{let u=ss(t/cfg.duration);const a=.65-u*.95;camera.position.set(118*Math.sin(a)+36,57-14*u,155*Math.cos(a)+35);camera.lookAt(-25,16,0);group.rotation.y=.25+u*.8;light.intensity=16+8*Math.sin(t*2.1);studio.U.uTime.value=t;studio.reflect(camera);renderer.render(scene,camera);document.getElementById('type').style.opacity=String(.8+.2*ss(t/.6));};window.READY=true;
+</script></body></html>

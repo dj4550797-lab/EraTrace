@@ -1,0 +1,43 @@
+{
+  "title": "Solar output through the workweek",
+  "mode": "FULL_RENDER",
+  "aspect": "9:16",
+  "hd": false,
+  "preset_id": "cartoon_sunlit_fable",
+  "language": "en",
+  "audio": {
+    "use_espeak_draft": false,
+    "sfx_enabled": false
+  },
+  "scenes": [
+    {
+      "id": "solar_output",
+      "duration_s": 6,
+      "text": "An illustrative solar array yields fourteen kilowatt-hours on Saturday.",
+      "native_stage": {
+        "entry_id": "ca:graph",
+        "spec": {
+          "label": "Solar output (illustrative)",
+          "values": [
+            2,
+            4,
+            8,
+            5,
+            11,
+            14
+          ],
+          "suffix": " kWh",
+          "labels": [
+            "M",
+            "T",
+            "W",
+            "T",
+            "F",
+            "S"
+          ],
+          "dark": true
+        }
+      }
+    }
+  ]
+}

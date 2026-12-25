@@ -31,3 +31,6 @@ Thumbs.db
 *.pem
 *.key
 private_research/
+
+eratrace/web/native-deps/node_modules/
+examples/native_demos/**/project_state.json

@@ -1,0 +1,12 @@
+{
+  "title": "Solar output through the workweek",
+  "total_duration_s": 6.0,
+  "scenes": [
+    {
+      "id": "solar_output",
+      "start_s": 0.0,
+      "duration_s": 6.0,
+      "cached": false
+    }
+  ]
+}

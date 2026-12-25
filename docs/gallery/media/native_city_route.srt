@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:01,980
+A fictional city route links
+
+2
+00:00:02,000 --> 00:00:03,980
+the harbour to the observatory,
+
+3
+00:00:04,000 --> 00:00:05,980
+two point four kilometres away.

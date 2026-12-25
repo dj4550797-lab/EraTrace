@@ -1,0 +1,55 @@
+{
+  "title": "How a handheld field sensor fits together",
+  "mode": "FULL_RENDER",
+  "aspect": "9:16",
+  "hd": false,
+  "preset_id": "cartoon_sunlit_fable",
+  "language": "en",
+  "audio": {
+    "use_espeak_draft": false,
+    "sfx_enabled": false
+  },
+  "scenes": [
+    {
+      "id": "device_layers",
+      "duration_s": 6,
+      "text": "Six layers protect the electronics inside our illustrative handheld field sensor.",
+      "native_stage": {
+        "entry_id": "ca:breakdown",
+        "spec": {
+          "title": "Field Sensor",
+          "subtitle": "Six layers",
+          "labels": [
+            [
+              "Cover lens",
+              "scratch shield"
+            ],
+            [
+              "Display",
+              "low-power panel"
+            ],
+            [
+              "Frame",
+              "sealed alloy"
+            ],
+            [
+              "Main board",
+              "sensor controller"
+            ],
+            [
+              "Battery",
+              "power module"
+            ],
+            [
+              "Rear housing",
+              "service cover"
+            ]
+          ],
+          "time": "10:08",
+          "date": "Field measurements",
+          "accent": "#54B89D"
+        }
+      }
+    }
+  ]
+}

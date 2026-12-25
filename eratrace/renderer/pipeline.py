@@ -53,6 +53,8 @@ def render_single_frame(
     lip_info: Optional[Dict[str, float]] = None,
 ) -> Image.Image:
     """Dispatch single frame to the appropriate free local rendering engine."""
+    if scene.get("native_stage") is not None:
+        raise ValueError("Native stages require the project timeline renderer, not a static-frame fallback")
     studio_eng = scene.get("studio_engine") or preset.get("style_params", {}).get("studio_engine")
     lip = lip_info or {"viseme": "EH" if lip_open > 0.25 else "REST", "open": lip_open, "wide": lip_wide, "teeth": 0.3, "tongue": 0.2}
     if studio_eng == "midcentury":
@@ -90,6 +92,7 @@ def _encode_scene_chunk(
     prev_tail: Optional[Image.Image] = None,
     threads: int = 2,
     crf: int = 23,
+    project_dir: str = ".",
 ) -> Tuple[int, Image.Image]:
     """Stream raw RGB frames straight into FFmpeg stdin (flat RAM usage!)."""
     ffmpeg = shutil.which("ffmpeg")
@@ -130,12 +133,16 @@ def _encode_scene_chunk(
     ]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE, shell=False)
     last_frame: Optional[Image.Image] = None
+    native_frames = None
     try:
         assert proc.stdin is not None
+        if scene.get("native_stage") is not None:
+            from ..native_stage import iter_native_frames
+            native_frames = iter_native_frames(scene["native_stage"], project_dir, width, height, fps, duration_s, scene=scene)
         for i in range(total_frames):
             t_local = i / float(fps)
             lip = lipsync[i] if i < len(lipsync) else {"open": 0.0, "wide": 0.5}
-            frame = render_single_frame(
+            frame = next(native_frames) if native_frames is not None else render_single_frame(
                 width,
                 height,
                 preset,
@@ -153,6 +160,10 @@ def _encode_scene_chunk(
                 frame = apply_transition(prev_tail, frame, trans_kind, u)
             proc.stdin.write(frame.tobytes())
             last_frame = frame
+        # Exhaust the generator so its motion QA runs before committing the chunk.
+        if native_frames is not None:
+            if next(native_frames, None) is not None:
+                raise RuntimeError("Native stage returned too many frames")
         proc.stdin.close()
         stderr = proc.stderr.read().decode(errors="ignore") if proc.stderr else ""
         rc = proc.wait()
@@ -168,6 +179,9 @@ def _encode_scene_chunk(
             except OSError:
                 pass
         raise
+    finally:
+        if native_frames is not None:
+            native_frames.close()
     assert last_frame is not None
     return total_frames, last_frame
 
@@ -263,9 +277,17 @@ def render_project(
     for idx, sc in enumerate(scenes):
         sid = sc.get("id") or f"scene_{idx + 1:03d}"
         dur_s = max(0.5, float(sc.get("duration_s", 3.0)))
+        native_hash = None
+        if sc.get("native_stage") is not None:
+            from ..native_stage import stage_fingerprint
+            try:
+                native_hash = stage_fingerprint(sc["native_stage"], project_dir)
+            except (ValueError, OSError) as exc:
+                return {"ok": False, "mode": effective_mode, "rendered": False, "failed_scene": sid, "error": str(exc)}
         sc_hash = canonical_hash(
             {
                 "scene": sc,
+                "native_source_hash": native_hash,
                 "preset": preset,
                 "width": width,
                 "height": height,
@@ -321,6 +343,7 @@ def render_project(
                     prev_tail=prev_tail,
                     threads=th,
                     crf=crf,
+                    project_dir=project_dir,
                 )
                 state.mark_scene_complete(sid, sc_hash, chunk_path, frames_written, dur_s)
                 rendered_count += 1

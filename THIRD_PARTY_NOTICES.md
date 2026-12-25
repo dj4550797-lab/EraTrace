@@ -51,3 +51,7 @@ To preserve high visual fidelity and avoid downgrading mature open-source render
 
 EraTrace makes no network requests during production rendering, sends no telemetry, requires no API keys, and contains no automatic fallback to paid image, video, or audio generation services. Any optional external AI-assisted scripts present in upstream folders are disabled in strict-free mode (`pure_code`).
 
+
+### Optional local native scene dependencies
+
+The native template runtime resolves pinned npm dependencies from `eratrace/web/native-deps/package-lock.json`. Three.js is MIT; Fontsource Inter, Inter Tight, Poppins and JetBrains Mono font files use their respective SIL Open Font License 1.1 notices; GSAP is installed separately under the license shipped with its npm package (not relicensed as MIT by EraTrace). These optional packages are not vendored by this update. Installation requires registry access, but capture is local and offline. Preserve the installed package licenses; review their terms before redistribution.

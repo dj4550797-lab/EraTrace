@@ -48,7 +48,7 @@ Load detailed reference files from `references/` only as needed for the active s
    Deliver a factual audit (never invented metrics), competitor framing, 10 trending-slot candidates (marked for live verification if offline), 10 evergreen topics, 10 niche opportunities, and custom topic entry with evidence-based scoring.
 3. **Topic Selection** → Persist chosen topic and check duplicates via `python3 -m eratrace topics`.
 4. **Production Settings** → Select aspect (`9:16`, `16:9`, `1:1`), duration tier (`short`, `standard` 5–10m, `documentary` 10–30m, `feature` 30m+), language, audio source (user recording / offline `espeak-ng` draft / silent + captions), optional licensed BGM (off by default), and mode (`PLAN_ONLY` / `PREVIEW` / `FULL_RENDER`).
-5. **Visual Selection or Original Theme** → Query verified presets via `python3 -m eratrace catalog` or design a custom theme matching `presets/schema.json`. Define persistent character sheets (`presets/characters/original_cast.json` or new original designs) before scripting shots.
+5. **Visual Selection or Original Theme** → Read `references/native-renderers.md` and the unified catalog; never substitute an approximate Cairo style for a requested native engine. Query verified presets via `python3 -m eratrace catalog` or design a custom theme matching `presets/schema.json`. Define persistent character sheets (`presets/characters/original_cast.json` or new original designs) before scripting shots.
 6. **Research & Script** → `references/storytelling-and-research.md`
    Fact-check factual claims (separate consensus vs. disputed vs. unverified). Draft structured beats scaled honestly to target duration. Keep spoken dialogue clean and copyable; keep stage directions separate in `project.json`.
 7. **Storyboard & Shot Contracts** → `references/cinematography.md`
@@ -85,3 +85,5 @@ python3 -m eratrace seo --project my_project/project.json --video my_project/out
 - `references/audio-and-captions.md` — Procedural SFX, offline TTS, supplied audio, overlay captions
 - `references/long-form-pipeline.md` — Caching, checkpoints, retries, crash recovery, budgets
 - `references/compliance-and-release.md` — Strict free engine, licenses, platform disclosures
+
+- `references/native-renderers.md` — Native template selection, original authored stages, render verification and strict-free installation

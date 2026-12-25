@@ -1,0 +1,36 @@
+{
+  "title": "A trip to the tide observatory",
+  "mode": "FULL_RENDER",
+  "aspect": "9:16",
+  "hd": false,
+  "preset_id": "cartoon_sunlit_fable",
+  "language": "en",
+  "audio": {
+    "use_espeak_draft": false,
+    "sfx_enabled": false
+  },
+  "scenes": [
+    {
+      "id": "city_route",
+      "duration_s": 6,
+      "text": "A fictional city route links the harbour to the observatory, two point four kilometres away.",
+      "native_stage": {
+        "entry_id": "ca:map-route",
+        "spec": {
+          "destination": "Tide Observatory",
+          "minutes": 9,
+          "distance": 2.4,
+          "places": [
+            "Sea Library",
+            "Cedar Market",
+            "Art Centre",
+            "Harbour Park",
+            "Pier 6"
+          ],
+          "accent": "#138f80",
+          "seed": 61
+        }
+      }
+    }
+  ]
+}

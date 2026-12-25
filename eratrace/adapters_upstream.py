@@ -69,13 +69,16 @@ def _start_local_server(engine_root: str):
 
 
 def find_catalog_entry(entry_id: str) -> Optional[Dict[str, Any]]:
-    if not os.path.exists(UNIFIED_CATALOG_PATH):
+    path = os.path.join(os.path.dirname(os.path.dirname(__file__)), UNIFIED_CATALOG_PATH)
+    if not os.path.exists(path):
         return None
-    cat = json.load(open(UNIFIED_CATALOG_PATH, encoding="utf-8"))
-    for e in cat.get("entries", []):
-        if e["id"] == entry_id or e["slug"] == entry_id:
+    with open(path, encoding="utf-8") as fh:
+        entries = json.load(fh).get("entries", [])
+    for e in entries:
+        if e["id"] == entry_id:
             return e
-    return None
+    matches = [e for e in entries if e["slug"] == entry_id]
+    return matches[0] if len(matches) == 1 else None
 
 
 def render_upstream_html_demo(
@@ -92,12 +95,14 @@ def render_upstream_html_demo(
     contact_sheet_jpg: Optional[str] = None,
     audio_wav: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """Render an isolated MIT upstream HTML/Canvas/WebGL engine into an original EraTrace MP4."""
-    from playwright.sync_api import sync_playwright
+    """Capture an upstream sample for internal diagnostics only, not a new original film."""
 
     entry = find_catalog_entry(entry_id)
     if not entry:
         return {"ok": False, "error": f"Unknown catalog entry: {entry_id}"}
+    if entry.get("status") == "excluded_trademark":
+        return {"ok": False, "error": "Excluded upstream entry"}
+    from playwright.sync_api import sync_playwright
     ep = entry.get("entry_path", "")
     if not ep or not ep.endswith(".html") or not os.path.exists(ep):
         return {"ok": False, "error": f"Entry '{entry_id}' does not expose a standalone HTML stage ({ep})."}
@@ -152,8 +157,8 @@ def render_upstream_html_demo(
             page.goto(url, wait_until="domcontentloaded", timeout=25000)
             try:
                 page.wait_for_function("window.READY === true || window.__STAGE_READY__ === true", timeout=8000)
-            except Exception:
-                page.wait_for_timeout(1200)
+            except Exception as exc:
+                raise RuntimeError("Upstream diagnostic did not expose a ready hook") from exc
 
             assert proc.stdin is not None
             for i in range(n_frames):
@@ -166,11 +171,12 @@ def render_upstream_html_demo(
                           else if (typeof window.renderFrame === 'function') window.renderFrame(tSec, tSec / 10, Math.round(tSec * 24));
                           else if (typeof window.setTime === 'function') window.setTime(tSec);
                           else if (typeof window.draw === 'function') window.draw(tSec);
+                          else throw Error('No deterministic render hook');
                         }""",
                         t,
                     )
-                except Exception:
-                    pass
+                except Exception as exc:
+                    raise RuntimeError(f"Upstream diagnostic seek failed: {exc}") from exc
                 png = page.screenshot(type="png", timeout=25000)
                 img = Image.open(io.BytesIO(png)).convert("RGB")
                 if thumb_png and not thumb_saved and i == int(n_frames * 0.45):
@@ -210,6 +216,7 @@ def render_upstream_html_demo(
     return {
         "ok": bool(media.get("ok") and (not sheet or sheet.get("ok"))),
         "entry_id": entry["id"],
+        "diagnostic_only": True,
         "source_engine": entry["source_engine"],
         "license": entry["license"],
         "video": out_mp4,

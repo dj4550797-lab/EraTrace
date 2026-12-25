@@ -1,0 +1,12 @@
+{
+  "title": "Beacon — optical sensor concept",
+  "total_duration_s": 5.0,
+  "scenes": [
+    {
+      "id": "beacon",
+      "start_s": 0.0,
+      "duration_s": 5.0,
+      "cached": false
+    }
+  ]
+}

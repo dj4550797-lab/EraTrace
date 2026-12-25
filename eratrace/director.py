@@ -126,6 +126,13 @@ def validate_project(project: Dict[str, Any]) -> Dict[str, Any]:
         if dur <= 0:
             issues.append(f"Scene '{sid}': duration_s must be > 0.")
 
+        if "native_stage" in sc:
+            from .native_stage import validate_native_stage
+            try:
+                validate_native_stage(sc["native_stage"])
+            except (ValueError, TypeError) as exc:
+                issues.append(f"Scene '{sid}': {exc}")
+
         cam = sc.get("camera", "DollyIn")
         if cam not in CAMERA_MOVES:
             warnings.append(f"Scene '{sid}': unknown camera '{cam}', will fall back to DollyIn.")

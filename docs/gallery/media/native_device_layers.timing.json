@@ -1,0 +1,12 @@
+{
+  "title": "How a handheld field sensor fits together",
+  "total_duration_s": 6.0,
+  "scenes": [
+    {
+      "id": "device_layers",
+      "start_s": 0.0,
+      "duration_s": 6.0,
+      "cached": false
+    }
+  ]
+}

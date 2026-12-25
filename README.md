@@ -25,6 +25,21 @@ Original sculpted outfits (belted trench coat, satchel, scarf, cap, glasses, bob
 
 ---
 
+## Native renderer correction — real source engines, not approximation
+
+The original Cairo demos remain available, but they are **not substitutes for native visual styles**. The main timeline can now render original scenes directly through native upstream templates and Three.js material/studio code. Source directories are left unchanged. Four new editable examples were actually rendered with local Chromium and FFmpeg; each includes a QA sheet and timed subtitles. These visual-only demos have silent audio, not narration.
+
+| Native production | Actual animated preview | Editable project |
+| --- | --- | --- |
+| Native animated solar graph | [![Graph](docs/gallery/previews/native_solar_output.gif)](docs/gallery/media/native_solar_output.mp4) | [Project](examples/native_demos/solar_output/project.json) |
+| Native 3D city route | [![Route](docs/gallery/previews/native_city_route.gif)](docs/gallery/media/native_city_route.mp4) | [Project](examples/native_demos/city_route/project.json) |
+| Native exploded field sensor | [![Exploded device](docs/gallery/previews/native_device_layers.gif)](docs/gallery/media/native_device_layers.mp4) | [Project](examples/native_demos/device_layers/project.json) |
+| Native glass-product material and lighting | [![Glass sensor](docs/gallery/previews/native_glass_sensor.gif)](docs/gallery/media/native_glass_sensor.mp4) | [Project](examples/native_demos/glass_sensor/project.json) |
+
+[See all playable demos and all indexed style statuses](https://dj4550797-lab.github.io/EraTrace/). Follow [native renderer setup and authoring](references/native-renderers.md) to render your own story. Do not run an upstream demo and call it an original production. A catalog entry or imported effect is not proof of an executable story adapter, and the unverified styles must still be authored, rendered, and inspected.
+
+---
+
 ## Real Rendered Studio v2 Benchmarks (No Mockups, No Paid APIs)
 
 All four productions below were rendered locally inside this repository using **strictly free local engines** (Cairo, NumPy, Three.js r188 WebGL2 via SwiftShader, eSpeak NG offline IPA/narration, and FFmpeg 6.1.1).
@@ -123,14 +138,14 @@ Host: Linux x86_64, 4 vCPUs, 15.64 GB RAM, CPU-only (SwiftShader software WebGL2
 
 | Metric | Value | Notes |
 | --- | --- | --- |
-| Unified Catalog Entries | **315** | `42` verified original MP4 demos + `272` integrated ready engines (Flixora Batch 3 + 8 MIT upstream suites) + `1` explicitly excluded trademarked demo (`living-screencast`/Clawd) |
-| Verified Original MP4 Demos | **42** | Live on GitHub Pages in [`docs/gallery/`](docs/gallery/) (**`30.21 MB` total**, largest `4.13 MB`) — zero upstream demo videos reused |
+| Unified Catalog Entries | **315** | 46 verified MP4; 260 source imported (not verified); 7 original engines awaiting demo; 1 native spec adapter awaiting demo; 1 excluded |
+| Verified Original MP4 Demos | **46** | Playable in [gallery](docs/gallery/) — zero upstream demo videos reused |
 | Isolated MIT Upstream Engines | **8** | `explainer-video` (`132/132`), `lemo-opuscar` (`98/98` MIT code only), `stickman-video-director` (`20` presets), `claude-animation-skills` (`15` dirs), `pixelfx` (`266` FX modules), `earshot`, `claude-animated-shorts`, `code-cartoon-skill` |
 | Production CLI Engines | **10** | `web3d`, `web2d`, `batch2`, `batch3`, `midcentury`, `papercut`, `documentary`, `three3d`, `blender`, `manim` |
 | Production Engine Modes | **3** | `pure_code` (default free local), `ai_assisted` (opt-in external), `hybrid_code_ai` |
 | Programmatic Camera Moves | **24** | [`eratrace/camera.py`](eratrace/camera.py) |
 | Phoneme Lip-Sync Visemes | **10 + REST** | Local `espeak-ng` IPA + energy alignment in [`eratrace/phonemes.py`](eratrace/phonemes.py) |
-| Expansion Status | **Batch 3 Complete** | Remaining original-story renders for the `272` integrated entries queued in resumable batches — **no stable `v1.0.0` release published yet**. |
+| Expansion Status | **Native integration in progress** | Imported sources require original-scene authoring and verification. No stable release or tag published. |
 
 ---
 

@@ -30,7 +30,7 @@
   .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
   .pill { background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; font-size: 0.8rem; cursor: pointer; }
   .pill.active { background: var(--accent); color: #0f141e; border-color: var(--accent); font-weight: 700; }
-  .tabs { display: flex; gap: 8px; margin-top: 16px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .tab { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 7px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
   .tab.active { background: var(--teal); color: #06131f; border-color: var(--teal); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; margin-bottom: 42px; }
@@ -50,7 +50,8 @@
   .modal-backdrop { position: fixed; inset: 0; background: rgba(4,7,14,0.88); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 50; }
   .modal-backdrop.open { display: flex; }
   .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 880px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 20px; }
-  .modal video { width: 100%; border-radius: 10px; background: #000; }
+  .media-box.portrait img { object-fit: contain; }
+  .modal video { max-height: 65vh; object-fit: contain; width: 100%; border-radius: 10px; background: #000; }
   .modal pre { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; font-size: 0.82rem; border: 1px solid var(--border); color: #bae6fd; }
   .close-btn { float: right; background: #26324a; color: #fff; border: none; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 700; }
   footer { border-top: 1px solid var(--border); padding: 24px 16px 40px; text-align: center; color: var(--muted); font-size: 0.84rem; }
@@ -71,7 +72,8 @@
     <div class="stats" id="stats"></div>
     <div class="tabs">
       <button class="tab active" onclick="switchTab('gallery', this)">Playable Style Gallery</button>
-      <button class="tab" onclick="switchTab('matrix', this)">267-Entry Capability Matrix</button>
+      <button class="tab" onclick="switchTab('catalog', this)">Full Style Catalog</button>
+      <button class="tab" onclick="switchTab('matrix', this)">Capability Matrix</button>
     </div>
   </div>
 </header>
@@ -89,6 +91,16 @@
     </div>
     <div class="pills" id="catPills"></div>
     <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="tab-catalog" class="hidden">
+    <p class="sub">Every indexed style is listed here. Imported source is not verified production output. Select a playable demo to inspect its real render.</p>
+    <div class="controls">
+      <input id="catalogSearch" type="search" aria-label="Search catalog" placeholder="Search styles or engine IDs" />
+      <select id="catalogStatus" aria-label="Filter by verification status"><option value="all">All statuses</option></select>
+    </div>
+    <p id="catalogCount" aria-live="polite"></p>
+    <div style="overflow-x:auto"><table><thead><tr><th>Style</th><th>Verification</th><th>Demo</th></tr></thead><tbody id="catalogBody"></tbody></table></div>
   </section>
 
   <section id="tab-matrix" class="hidden">
@@ -116,6 +128,30 @@
 <script>
 let STYLES = [];
 let MATRIX = null;
+let CATALOG = null;
+const STATUS = {verified_mp4:'Verified MP4', native_adapter_ready:'Native adapter; demo pending', source_imported:'Imported; render not verified', integrated_ready:'Original engine; demo pending', excluded_trademark:'Excluded', missing_entry:'Missing entry'};
+function renderCatalog() {
+  if (!CATALOG) return;
+  const query = document.getElementById('catalogSearch').value.toLowerCase();
+  const status = document.getElementById('catalogStatus').value;
+  const items = CATALOG.entries.filter(e => (status === 'all' || status === e.status) &&
+    [e.id,e.name,e.category,e.source_engine].join(' ').toLowerCase().includes(query));
+  document.getElementById('catalogCount').textContent = items.length + ' of ' + CATALOG.entries.length + ' indexed styles';
+  const rows = items.map(e => {
+    const tr = document.createElement('tr');
+    const style = document.createElement('td');
+    const title = document.createElement('strong'); title.textContent = e.name || e.id;
+    const identifier = document.createElement('div'); identifier.className = 'sub'; identifier.textContent = e.id;
+    style.append(title, identifier);
+    const st = document.createElement('td'); st.textContent = STATUS[e.status] || e.status;
+    const demo = document.createElement('td'); const g = STYLES.find(s => s.id === e.demo_id || (e.video && s.video === e.video));
+    if (g && e.status === 'verified_mp4') {
+      const b = document.createElement('button'); b.className = 'pill'; b.textContent = 'Play'; b.onclick = () => openModal(g.id); demo.append(b);
+    } else { demo.textContent = '—'; }
+    tr.append(style,st,demo); return tr;
+  });
+  document.getElementById('catalogBody').replaceChildren(...rows);
+}
 let activeCat = 'All';
 
 function switchTab(name, btn) {
@@ -123,14 +159,15 @@ function switchTab(name, btn) {
   btn.classList.add('active');
   document.getElementById('tab-gallery').classList.toggle('hidden', name !== 'gallery');
   document.getElementById('tab-matrix').classList.toggle('hidden', name !== 'matrix');
+  document.getElementById('tab-catalog').classList.toggle('hidden', name !== 'catalog');
 }
 
 function renderStats() {
   const verified = STYLES.length;
-  const researched = MATRIX ? MATRIX.inventory_summary.total_researched_entries : 267;
+  const indexed = CATALOG ? CATALOG.entries.length : "—";
   document.getElementById('stats').innerHTML = `
     <div class="stat"><strong>${verified}</strong> Verified Playable MP4 Demos</div>
-    <div class="stat"><strong>${researched}</strong> Researched Entries Mapped</div>
+    <div class="stat"><strong>${indexed}</strong> Indexed Styles (Not All Verified)</div>
     <div class="stat"><strong>24</strong> Camera Moves</div>
     <div class="stat"><strong>10</strong> Phoneme Visemes</div>
     <div class="stat"><strong>$0</strong> Mandatory API Cost</div>
@@ -157,7 +194,7 @@ function renderGrid() {
   });
   document.getElementById('grid').innerHTML = filtered.map((s, idx) => `
     <article class="card" onclick="openModal('${s.id}')">
-      <div class="media-box">
+      <div class="media-box ${s.res?.match(/^720x1280|^1080x1920/) ? 'portrait' : ''}">
         <img src="${s.gif || s.thumb}" alt="${s.name}" loading="lazy" />
         <span class="tag-verified">✓ VERIFIED MP4</span>
       </div>
@@ -178,13 +215,14 @@ function openModal(id) {
   const s = STYLES.find(x => x.id === id);
   if (!s) return;
   const videoHtml = s.video
-    ? `<video controls playsinline poster="${s.thumb}" src="${s.video}"></video>`
+    ? `<video controls playsinline poster="${s.thumb}" src="${s.video}">${s.vtt ? `<track kind="captions" src="${s.vtt}" srclang="en" label="English" />` : ''}</video>`
     : `<img src="${s.gif || s.thumb}" style="width:100%;border-radius:10px;" alt="${s.name}" />`;
   document.getElementById('modalBody').innerHTML = `
     <button class="close-btn" onclick="closeModal()">Close ✕</button>
     <span class="cat">${s.cat} • ${s.engine_mode}</span>
     <h2 style="margin:6px 0 12px;">${s.name}</h2>
     ${videoHtml}
+    ${s.audio_note ? `<p class="sub">${s.audio_note}</p>` : ''}
     <p style="margin:12px 0 6px;"><strong>Example Creation Prompt:</strong></p>
     <pre>${s.prompt}</pre>
     <p style="margin:12px 0 6px;"><strong>Verified Render Specifications & Measured Performance:</strong></p>
@@ -211,7 +249,14 @@ function closeModal() {
 async function init() {
   try { STYLES = await (await fetch('gallery/data/gallery_index.json')).json(); } catch(e) { STYLES = []; }
   try { MATRIX = await (await fetch('gallery/data/coverage_matrix.json')).json(); } catch(e) { MATRIX = null; }
-  renderStats(); renderPills(); renderGrid();
+  try { CATALOG = await (await fetch('gallery/data/unified_catalog.json')).json(); } catch(e) { CATALOG = null; }
+  if (CATALOG) {
+    for (const key of Object.keys(CATALOG.summary.by_status)) {
+      const opt = document.createElement('option'); opt.value = key; opt.textContent = STATUS[key] || key;
+      document.getElementById('catalogStatus').append(opt);
+    }
+  }
+  renderStats(); renderPills(); renderGrid(); renderCatalog();
   if (MATRIX) {
     document.getElementById('matrixBody').innerHTML = MATRIX.families.map(f => `
       <tr>
@@ -228,6 +273,8 @@ async function init() {
 
 document.getElementById('search').addEventListener('input', renderGrid);
 document.getElementById('modeFilter').addEventListener('change', renderGrid);
+document.getElementById('catalogSearch').addEventListener('input', renderCatalog);
+document.getElementById('catalogStatus').addEventListener('change', renderCatalog);
 init();
 </script>
 </body>
