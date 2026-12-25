@@ -17,7 +17,7 @@ from .capabilities import detect_capabilities
 from .channel import ChannelProfile, TopicHistory, audit_channel, build_topic_menu
 from .director import estimate_render_budget, scaffold_project, validate_project
 from .engines.adapters import adapter_status
-from .engines.studio import STUDIO_ENGINES, list_studio_engines, run_studio_render
+from .engines.studio import STUDIO_ENGINES, list_studio_engines, list_upstream_entries, run_studio_render
 from .presets import (
     VERIFIED_MANIFEST_PATH,
     list_presets,
@@ -230,6 +230,18 @@ def cmd_seo(args: argparse.Namespace) -> int:
 
 
 def cmd_studio(args: argparse.Namespace) -> int:
+    if args.list_upstream:
+        data = list_upstream_entries(only_pure_code=args.pure_code_only)
+        if args.json:
+            _print_json(data)
+            return 0
+        print(f"EraTrace v{__version__} — Isolated MIT Upstream Engines ({data['total']} shown)")
+        for eng, counts in data["summary"].items():
+            print(f"  [{eng}] {counts}")
+        for e in data["entries"]:
+            t3 = "3D" if e["uses_three"] else "2D"
+            print(f"  {e['id']:36s} [{t3}] [{e['class']}]")
+        return 0
     if args.list:
         info = list_studio_engines()
         if args.json:
@@ -239,13 +251,16 @@ def cmd_studio(args: argparse.Namespace) -> int:
         for eng, meta in info["engines"].items():
             print(f"  [{eng:11s}] {meta['description']}")
             print(f"     styles: {', '.join(meta['styles'])}")
+        print(f"  Upstream three@0.170.0 runtime: {'OK' if info.get('upstream_three_170_installed') else 'NOT INSTALLED (run npm --prefix engines_upstream/_runtime install three@0.170.0)'}")
+        if info.get("upstream_audit_summary"):
+            print(f"  Upstream audit summary        : {info['upstream_audit_summary']}")
         print("  Local runtime status:")
         for k, v in info["availability"].items():
             flag = "OK" if v.get("available") else "NOT INSTALLED"
             print(f"    - {k:22s}: {flag} ({v.get('license', 'external')})")
         return 0
     if not args.engine or not args.out:
-        print("error: --engine and --out are required unless --list is passed", file=sys.stderr)
+        print("error: --engine and --out are required unless --list or --list-upstream is passed", file=sys.stderr)
         return 2
     default_style = STUDIO_ENGINES[args.engine]["styles"][0]
     res = run_studio_render(
@@ -268,6 +283,8 @@ def cmd_studio(args: argparse.Namespace) -> int:
         gif_path=args.gif,
         contact_sheet_jpg=args.qa,
         blender_engine=args.blender_engine,
+        start_t=args.start_t,
+        use_dom_screenshot=args.dom_screenshot,
     )
     _print_json(res)
     return 0 if res.get("ok") else 1
@@ -363,8 +380,10 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--thumb-at", type=float, default=1.0)
     sp.set_defaults(func=cmd_seo)
 
-    sp = sub.add_parser("studio", help="Run any EraTrace Studio engine (web2d, web3d, batch2, midcentury, papercut, documentary, three3d, blender, manim)")
+    sp = sub.add_parser("studio", help="Run any EraTrace Studio engine (incl. batch3, blender, manim, and isolated MIT upstream ev:*/lo:*)")
     sp.add_argument("--list", action="store_true", help="List all engines, styles, and honest local availability")
+    sp.add_argument("--list-upstream", action="store_true", help="List all 230 audited explainer-video & lemo-opuscar upstream entries")
+    sp.add_argument("--pure-code-only", action="store_true", help="Filter --list-upstream to pure_code_webgl_or_canvas entries")
     sp.add_argument("--json", action="store_true")
     sp.add_argument("--engine", choices=list(STUDIO_ENGINES.keys()))
     sp.add_argument("--style")
@@ -373,6 +392,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--height", type=int)
     sp.add_argument("--fps", type=int)
     sp.add_argument("--duration", type=float, default=10.0)
+    sp.add_argument("--start-t", type=float, default=0.0, help="Start timestamp (seconds) for upstream engine playback")
+    sp.add_argument("--dom-screenshot", action="store_true", help="Capture full DOM overlays instead of canvas.toDataURL() for upstream engines")
     sp.add_argument("--profile", default="cpu", choices=["cpu", "gpu", "lightweight"])
     sp.add_argument("--engine-mode", default="pure_code", choices=["pure_code", "ai_assisted", "hybrid_code_ai"])
     sp.add_argument("--allow-optional-ai", action="store_true")

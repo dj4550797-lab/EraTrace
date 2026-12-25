@@ -24,6 +24,13 @@ python3 -m eratrace doctor
 ### Windows (WSL2 Recommended)
 Use WSL2 Ubuntu with the Linux commands above.
 
+### Optional: Isolated `three@0.170.0` Runtime (for `--engine upstream` WebGL2 Suites)
+Fresh clones omit `engines_upstream/_runtime/` (gitignored). To run all 214 audited pure-code MIT upstream HTML/Canvas/WebGL engines offline with `GTAOPass.js` support:
+```bash
+npm --prefix engines_upstream/_runtime install three@0.170.0
+python3 -m eratrace studio --list-upstream --pure-code-only
+```
+
 ## 2. Portable Agent Installation
 
 Use the bundled cross-agent installer from the repository root:

@@ -1,0 +1,79 @@
+[
+  {
+    "entry_id": "lo:bauhaus-shapes",
+    "file": "docs/gallery/upstream_demos/up_bauhaus_shapes.mp4",
+    "res": "960x540@8fps",
+    "dur": "4.0s",
+    "ok": true,
+    "size_bytes": 123165,
+    "elapsed_s": 10.03,
+    "license": "MIT code only (LemoLab, docs excluded)",
+    "errs": []
+  },
+  {
+    "entry_id": "lo:art-deco",
+    "file": "docs/gallery/upstream_demos/up_art_deco.mp4",
+    "res": "960x540@8fps",
+    "dur": "4.0s",
+    "ok": true,
+    "size_bytes": 325811,
+    "elapsed_s": 38.35,
+    "license": "MIT code only (LemoLab, docs excluded)",
+    "errs": []
+  },
+  {
+    "entry_id": "lo:crayon-world",
+    "file": "docs/gallery/upstream_demos/up_crayon_world.mp4",
+    "res": "960x540@8fps",
+    "dur": "4.0s",
+    "ok": true,
+    "size_bytes": 3640998,
+    "elapsed_s": 435.26,
+    "license": "MIT code only (LemoLab, docs excluded)",
+    "errs": []
+  },
+  {
+    "entry_id": "ev:3d-globe-network",
+    "file": "docs/gallery/upstream_demos/up_ev_3d_globe.mp4",
+    "res": "960x540@8fps",
+    "dur": "4.0s",
+    "ok": true,
+    "size_bytes": 246786,
+    "elapsed_s": 30.47,
+    "license": "MIT (upstream isolated)",
+    "errs": []
+  },
+  {
+    "entry_id": "ev:battle-map-tactics",
+    "file": "docs/gallery/upstream_demos/up_ev_battle_map.mp4",
+    "res": "960x540@8fps",
+    "dur": "4.0s",
+    "ok": true,
+    "size_bytes": 558244,
+    "elapsed_s": null,
+    "license": "MIT (explainer-video)",
+    "errs": []
+  },
+  {
+    "entry_id": "ev:ai-automation-pipeline",
+    "file": "docs/gallery/upstream_demos/up_ev_ai_pipeline.mp4",
+    "res": "960x540@8fps",
+    "dur": "4.0s",
+    "ok": true,
+    "size_bytes": 168478,
+    "elapsed_s": 202.71,
+    "license": "MIT (upstream isolated)",
+    "errs": []
+  },
+  {
+    "entry_id": "ev:amerra-medical-3d",
+    "file": "docs/gallery/upstream_demos/up_ev_medical_3d.mp4",
+    "res": "960x540@8fps",
+    "dur": "4.0s",
+    "ok": true,
+    "size_bytes": 120065,
+    "elapsed_s": 66.1,
+    "license": "MIT (upstream isolated)",
+    "errs": []
+  }
+]

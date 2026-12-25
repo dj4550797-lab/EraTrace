@@ -69,3 +69,36 @@ def test_parameterized_blender_builder_all_subjects(tmp_path):
         assert "scene.cycles.use_denoising = False" in code
         assert f'subject = "{subj}"' in code
         assert "bpy.ops.render.render(animation=True)" in code
+
+
+def test_upstream_230_audit_and_studio_cli_registry():
+    from eratrace.cli import main as cli_main
+    from eratrace.engines.studio import STUDIO_ENGINES, list_upstream_entries, lookup_upstream_audit_class
+
+    assert "upstream" in STUDIO_ENGINES
+    full = list_upstream_entries(only_pure_code=False)
+    pure = list_upstream_entries(only_pure_code=True)
+    assert full["summary"]["explainer-video"] == {"pure_code_webgl_or_canvas": 127, "embedded_raster_b64": 5}
+    assert full["summary"]["lemo-opuscar"] == {
+        "pure_code_webgl_or_canvas": 87,
+        "needs_local_img_assets": 8,
+        "needs_polyhaven_hdr": 2,
+        "no_html": 1,
+    }
+    assert pure["total"] == 214
+    assert lookup_upstream_audit_class("ev:finance-diorama-3d") == "embedded_raster_b64"
+    assert lookup_upstream_audit_class("lo:cel-anime-80s") == "pure_code_webgl_or_canvas"
+    assert cli_main(["studio", "--list-upstream", "--pure-code-only", "--json"]) == 0
+    assert cli_main(["studio", "--list", "--json"]) == 0
+
+
+def test_recorded_upstream_audit_videos_exist_if_listed():
+    manifest = "docs/gallery/upstream_demos/audit_videos.json"
+    if not os.path.exists(manifest):
+        return
+    items = json.load(open(manifest, encoding="utf-8"))
+    for it in items:
+        if it.get("ok"):
+            assert os.path.exists(it["file"]), f"Missing recorded upstream MP4: {it['file']}"
+            assert os.path.getsize(it["file"]) > 10_000, f"Empty/tiny MP4: {it['file']}"
+

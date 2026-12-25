@@ -71,6 +71,9 @@ python3 -m eratrace topics --project my_project --menu  # 10 trending / 10 everg
 python3 -m eratrace plan --project my_project/project.json
 python3 -m eratrace preview --project my_project/project.json
 python3 -m eratrace render --project my_project/project.json --resume
+python3 -m eratrace studio --list                       # List all 11 studio engines & host runtime availability
+python3 -m eratrace studio --list-upstream --pure-code-only  # List 214 audited pure-code MIT upstream engines (ev:*/lo:*)
+python3 -m eratrace studio --engine upstream --style ev:3d-globe-network --out out/globe.mp4
 python3 -m eratrace qa --video my_project/out.mp4 --project my_project/project.json
 python3 -m eratrace seo --project my_project/project.json --video my_project/out.mp4
 ```

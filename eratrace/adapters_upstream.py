@@ -1,13 +1,16 @@
 """Unified EraTrace Adapter Layer for isolated permissive MIT upstream rendering engines.
 
 Serves each upstream engine from its own root (`engines_upstream/<engine>/`),
-remaps `/node_modules/three/` to EraTrace's local MIT Three.js installation,
-stubs missing optional `fonts.css` cleanly, and blocks all outbound internet requests
-so every render stays 100% strict-free, local, and reproducible.
+remaps `/node_modules/three/` to isolated `three@0.170.0` (MIT, falling back to
+`eratrace/web/node_modules`), gracefully falls back when optional `.ttf`/`.woff2`
+font binaries are absent, blocks outbound network requests (strict-free local),
+and captures crisp deterministic frames via `window.READY` / `await window.render(t)`
+(`lemo-opuscar`) or `?capture=1&hud=0` (`explainer-video`).
 """
 
 from __future__ import annotations
 
+import base64
 import http.server
 import io
 import json
@@ -17,14 +20,42 @@ import socketserver
 import subprocess
 import threading
 import time
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
+import numpy as np
 from PIL import Image
 
 from .qa import extract_contact_sheet, probe_media
 from .unified_catalog import OUT_PATH as UNIFIED_CATALOG_PATH
 
+_REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+THREE_170_DIR = os.path.join(_REPO_ROOT, "engines_upstream", "_runtime", "node_modules")
 THREE_LOCAL_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "web", "node_modules"))
+
+# Graceful init script so omitted optional font files fall back cleanly to host system fonts
+_FONT_FALLBACK_JS = r"""
+(() => {
+  if (typeof FontFace !== 'undefined') {
+    const _origLoad = FontFace.prototype.load;
+    FontFace.prototype.load = function() {
+      return _origLoad.apply(this, arguments).catch(() => this);
+    };
+  }
+  if (document.fonts && typeof document.fonts.load === 'function') {
+    const _origFontsLoad = document.fonts.load.bind(document.fonts);
+    document.fonts.load = (...args) => _origFontsLoad(...args).catch(() => []);
+  }
+})();
+"""
+
+
+def _resolve_node_module(rel: str) -> Optional[str]:
+    for base in (THREE_170_DIR, THREE_LOCAL_DIR):
+        if os.path.isdir(base):
+            cand = os.path.normpath(os.path.join(base, rel))
+            if cand.startswith(base) and os.path.exists(cand):
+                return cand
+    return None
 
 
 def _make_upstream_handler(engine_root: str):
@@ -38,14 +69,17 @@ def _make_upstream_handler(engine_root: str):
         def translate_path(self, path: str) -> str:
             clean = path.split("?", 1)[0].split("#", 1)[0]
             if clean.startswith("/node_modules/"):
-                rel = clean[len("/node_modules/"):]
-                cand = os.path.normpath(os.path.join(THREE_LOCAL_DIR, rel))
-                if cand.startswith(THREE_LOCAL_DIR) and os.path.exists(cand):
-                    return cand
+                hit = _resolve_node_module(clean[len("/node_modules/"):])
+                if hit:
+                    return hit
             return super().translate_path(path)
 
         def do_GET(self):
             clean = self.path.split("?", 1)[0]
+            if clean.endswith("favicon.ico"):
+                self.send_response(204)
+                self.end_headers()
+                return
             if clean.endswith("fonts.css") and not os.path.exists(self.translate_path(self.path)):
                 body = b"/* EraTrace local font fallback */\n"
                 self.send_response(200)
@@ -81,6 +115,46 @@ def find_catalog_entry(entry_id: str) -> Optional[Dict[str, Any]]:
     return matches[0] if len(matches) == 1 else None
 
 
+def _grab_frame_rgb(page, width: int, height: int) -> Image.Image:
+    """Capture frame via fast deadlock-free offscreen canvas JPEG transfer, falling back to screenshot()."""
+    try:
+        data_url = page.evaluate(
+            """([tw, th]) => {
+              const canvases = [...document.querySelectorAll('canvas')];
+              if (!canvases.length) return null;
+              const best = canvases.sort((a,b) => (b.width*b.height) - (a.width*a.height))[0];
+              try {
+                if (best.width !== tw || best.height !== th) {
+                  let tmp = window.__ERATRACE_CAP__;
+                  if (!tmp || tmp.width !== tw || tmp.height !== th) {
+                    tmp = document.createElement('canvas');
+                    tmp.width = tw; tmp.height = th;
+                    window.__ERATRACE_CAP__ = tmp;
+                  }
+                  const ctx = tmp.getContext('2d');
+                  ctx.drawImage(best, 0, 0, tw, th);
+                  return tmp.toDataURL('image/jpeg', 0.93);
+                }
+                return best.toDataURL('image/jpeg', 0.93);
+              } catch (e) { return null; }
+            }""",
+            [width, height],
+        )
+        if data_url and "," in data_url:
+            raw = base64.b64decode(data_url.split(",", 1)[1])
+            im = Image.open(io.BytesIO(raw)).convert("RGB")
+            if im.size != (width, height):
+                im = im.resize((width, height), Image.Resampling.LANCZOS)
+            return im
+    except Exception:
+        pass
+    png = page.screenshot(type="png", timeout=18000)
+    im = Image.open(io.BytesIO(png)).convert("RGB")
+    if im.size != (width, height):
+        im = im.resize((width, height), Image.Resampling.LANCZOS)
+    return im
+
+
 def render_upstream_html_demo(
     entry_id: str,
     out_mp4: str,
@@ -89,13 +163,15 @@ def render_upstream_html_demo(
     height: int = 720,
     fps: int = 12,
     duration_s: float = 6.0,
+    start_t: float = 0.0,
     crf: int = 24,
     thumb_png: Optional[str] = None,
     gif_path: Optional[str] = None,
     contact_sheet_jpg: Optional[str] = None,
     audio_wav: Optional[str] = None,
+    use_dom_screenshot: bool = False,
 ) -> Dict[str, Any]:
-    """Capture an upstream sample for internal diagnostics only, not a new original film."""
+    """Capture an isolated MIT upstream HTML/Canvas/WebGL stage (diagnostic/audit only, not an original Flixora film)."""
 
     entry = find_catalog_entry(entry_id)
     if not entry:
@@ -111,7 +187,6 @@ def render_upstream_html_demo(
     if not ffmpeg:
         return {"ok": False, "error": "ffmpeg is required."}
 
-    # Determine the isolated engine root (engines_upstream/<engine>/)
     parts = ep.replace("\\", "/").split("/")
     if len(parts) < 3 or parts[0] != "engines_upstream":
         return {"ok": False, "error": f"Upstream adapter refuses path outside engines_upstream/: {ep}"}
@@ -137,6 +212,7 @@ def render_upstream_html_demo(
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE, shell=False)
     n_frames = max(2, int(round(duration_s * fps)))
     thumb_saved = False
+    errs: List[str] = []
 
     try:
         with sync_playwright() as p:
@@ -151,18 +227,20 @@ def render_upstream_html_demo(
                 ],
             )
             page = browser.new_page(viewport={"width": width, "height": height})
+            page.add_init_script(_FONT_FALLBACK_JS)
+            page.on("pageerror", lambda e: errs.append(str(e)[:120]))
             page.route("**/*", lambda route: route.continue_() if route.request.url.startswith((f"http://127.0.0.1:{port}", "data:", "blob:")) else route.abort())
             qs = "?capture=1&hud=0" if entry["source_engine"] == "explainer-video" else ""
             url = f"http://127.0.0.1:{port}/{rel_to_root}{qs}"
             page.goto(url, wait_until="domcontentloaded", timeout=25000)
             try:
-                page.wait_for_function("window.READY === true || window.__STAGE_READY__ === true", timeout=8000)
+                page.wait_for_function("window.READY === true || window.__STAGE_READY__ === true", timeout=10000)
             except Exception as exc:
                 raise RuntimeError("Upstream diagnostic did not expose a ready hook") from exc
 
             assert proc.stdin is not None
             for i in range(n_frames):
-                t = i / float(fps)
+                t = start_t + i / float(fps)
                 try:
                     page.evaluate(
                         """async (tSec) => {
@@ -177,23 +255,27 @@ def render_upstream_html_demo(
                     )
                 except Exception as exc:
                     raise RuntimeError(f"Upstream diagnostic seek failed: {exc}") from exc
-                png = page.screenshot(type="png", timeout=25000)
-                img = Image.open(io.BytesIO(png)).convert("RGB")
+                if use_dom_screenshot:
+                    png = page.screenshot(type="png", timeout=25000)
+                    img = Image.open(io.BytesIO(png)).convert("RGB")
+                    if img.size != (width, height):
+                        img = img.resize((width, height), Image.Resampling.LANCZOS)
+                else:
+                    img = _grab_frame_rgb(page, width, height)
                 if thumb_png and not thumb_saved and i == int(n_frames * 0.45):
                     os.makedirs(os.path.dirname(os.path.abspath(thumb_png)), exist_ok=True)
                     img.resize((640, int(640 * height / width)), Image.Resampling.LANCZOS).save(thumb_png)
                     thumb_saved = True
                 proc.stdin.write(img.tobytes())
-                page.wait_for_timeout(max(12, int(1000 / max(fps, 1)) // 3))
             browser.close()
 
         proc.stdin.close()
         err = proc.stderr.read().decode(errors="ignore") if proc.stderr else ""
         rc = proc.wait()
         if rc != 0:
-            return {"ok": False, "error": f"FFmpeg failed: {err[-300:]}"}
+            return {"ok": False, "error": f"FFmpeg failed: {err[-300:]}", "page_errors": errs[:4]}
     except Exception as exc:
-        return {"ok": False, "error": str(exc)}
+        return {"ok": False, "error": str(exc), "page_errors": errs[:4]}
     finally:
         httpd.shutdown()
         httpd.server_close()
@@ -225,4 +307,5 @@ def render_upstream_html_demo(
         "contact_sheet": sheet,
         "media": media,
         "elapsed_s": round(time.time() - t0, 2),
+        "page_errors": errs[:4],
     }

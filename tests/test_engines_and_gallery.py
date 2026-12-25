@@ -40,7 +40,8 @@ def test_coverage_matrix_and_gallery_index_integrity():
     assert m["inventory_summary"]["total_researched_entries"] == 267
     assert len(m["families"]) >= 20
     assert os.path.exists("docs/index.html")
-    # Ensure no competitor promo URLs leaked into public gallery
+    # Ensure no third-party promo/spam URLs leaked into public gallery while preserving legal MIT attribution link
     html = open("docs/index.html", encoding="utf-8").read().lower()
-    for bad in ("lemo-opuscar", "doorlessai", "cyberbara", "vidslab", "superprofile"):
+    for bad in ("cyberbara", "vidslab", "superprofile", "github.com/doorlessai", "github.com/lemomo-ai"):
         assert bad not in html
+    assert "third_party_notices.md" in html

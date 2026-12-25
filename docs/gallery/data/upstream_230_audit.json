@@ -1,0 +1,1384 @@
+{
+  "explainer-video": [
+    {
+      "slug": "3d-globe-network",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/3d-globe-network/demo/index.html"
+    },
+    {
+      "slug": "agent-swarm-orch",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/agent-swarm-orch/demo/index.html"
+    },
+    {
+      "slug": "ai-automation-pipeline",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/ai-automation-pipeline/demo/index.html"
+    },
+    {
+      "slug": "ai-risk-creature-fable",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/ai-risk-creature-fable/demo/index.html"
+    },
+    {
+      "slug": "algorithm-manim-canvas",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/algorithm-manim-canvas/demo/index.html"
+    },
+    {
+      "slug": "amerra-medical-3d",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/amerra-medical-3d/demo/index.html"
+    },
+    {
+      "slug": "anatomy-orbit-tutorial",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/anatomy-orbit-tutorial/demo/index.html"
+    },
+    {
+      "slug": "ancient-athens-3d",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/ancient-athens-3d/demo/index.html"
+    },
+    {
+      "slug": "ancient-civ-mapboard",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/ancient-civ-mapboard/demo/index.html"
+    },
+    {
+      "slug": "api-cost-showdown",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/api-cost-showdown/demo/index.html"
+    },
+    {
+      "slug": "astrum-space-odyssey",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/astrum-space-odyssey/demo/index.html"
+    },
+    {
+      "slug": "aviation-blackbox-radar",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/aviation-blackbox-radar/demo/index.html"
+    },
+    {
+      "slug": "aviation-design-chronicle",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/aviation-design-chronicle/demo/index.html"
+    },
+    {
+      "slug": "battle-map-tactics",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/battle-map-tactics/demo/index.html"
+    },
+    {
+      "slug": "bazbattles-war-parchment",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/bazbattles-war-parchment/demo/index.html"
+    },
+    {
+      "slug": "before-after-ux-slider",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/before-after-ux-slider/demo/index.html"
+    },
+    {
+      "slug": "bento-keynote",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/bento-keynote/demo/index.html"
+    },
+    {
+      "slug": "billion-dark-cinema",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/billion-dark-cinema/demo/index.html"
+    },
+    {
+      "slug": "bio-cellular-micro",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/bio-cellular-micro/demo/index.html"
+    },
+    {
+      "slug": "blackhole-glsl",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/blackhole-glsl/demo/index.html"
+    },
+    {
+      "slug": "border-microcartography",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/border-microcartography/demo/index.html"
+    },
+    {
+      "slug": "branch-hardware-3d",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/branch-hardware-3d/demo/index.html"
+    },
+    {
+      "slug": "canon-ship-turntable",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/canon-ship-turntable/demo/index.html"
+    },
+    {
+      "slug": "casually-minimal-doodle",
+      "class": "embedded_raster_b64",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/casually-minimal-doodle/demo/index.html"
+    },
+    {
+      "slug": "cellular-bio-3d",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/cellular-bio-3d/demo/index.html"
+    },
+    {
+      "slug": "cgpgrey-stick-logic",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/cgpgrey-stick-logic/demo/index.html"
+    },
+    {
+      "slug": "cinema-code-diff",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/explainer-video/styles/cinema-code-diff/demo/index.html"
+    },
+    {
+      "slug": "civic-infra-exploded",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/civic-infra-exploded/demo/index.html"
+    },
+    {
+      "slug": "clean-vector-explainer",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/clean-vector-explainer/demo/index.html"
+    },
+    {
+      "slug": "cli-terminal-launch",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/explainer-video/styles/cli-terminal-launch/demo/index.html"
+    },
+    {
+      "slug": "clinical-procedure-3d",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/clinical-procedure-3d/demo/index.html"
+    },
+    {
+      "slug": "coldfusion-empire",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/coldfusion-empire/demo/index.html"
+    },
+    {
+      "slug": "cosmos-ambient-odyssey",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/cosmos-ambient-odyssey/demo/index.html"
+    },
+    {
+      "slug": "crash-physics-3d",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/crash-physics-3d/demo/index.html"
+    },
+    {
+      "slug": "cyberpunk-glitch",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/explainer-video/styles/cyberpunk-glitch/demo/index.html"
+    },
+    {
+      "slug": "day30-challenge-tracker",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/explainer-video/styles/day30-challenge-tracker/demo/index.html"
+    },
+    {
+      "slug": "dayone-docu-essay",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/dayone-docu-essay/demo/index.html"
+    },
+    {
+      "slug": "desktop-stickman-studio",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/desktop-stickman-studio/demo/index.html"
+    },
+    {
+      "slug": "domain-knowledge-poster",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/domain-knowledge-poster/demo/index.html"
+    },
+    {
+      "slug": "domino-chain-3d",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/domino-chain-3d/demo/index.html"
+    },
+    {
+      "slug": "dopamine-brain-spike",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/dopamine-brain-spike/demo/index.html"
+    },
+    {
+      "slug": "eastory-frontline-map",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/eastory-frontline-map/demo/index.html"
+    },
+    {
+      "slug": "empire-rank-timeline",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/empire-rank-timeline/demo/index.html"
+    },
+    {
+      "slug": "empire-territory-timelapse",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/empire-territory-timelapse/demo/index.html"
+    },
+    {
+      "slug": "engineering-force-diagram",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/engineering-force-diagram/demo/index.html"
+    },
+    {
+      "slug": "epichistory-3d-campaign",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/epichistory-3d-campaign/demo/index.html"
+    },
+    {
+      "slug": "evolution-agent-blobs",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/evolution-agent-blobs/demo/index.html"
+    },
+    {
+      "slug": "exploded-3d",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/exploded-3d/demo/index.html"
+    },
+    {
+      "slug": "fern-3d-crime-room",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/fern-3d-crime-room/demo/index.html"
+    },
+    {
+      "slug": "finance-diorama-3d",
+      "class": "embedded_raster_b64",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/finance-diorama-3d/demo/index.html"
+    },
+    {
+      "slug": "flotilla-track-diagram",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/flotilla-track-diagram/demo/index.html"
+    },
+    {
+      "slug": "founder-mrr-milestone",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/founder-mrr-milestone/demo/index.html"
+    },
+    {
+      "slug": "geo-puzzle-diagram",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/geo-puzzle-diagram/demo/index.html"
+    },
+    {
+      "slug": "geohistory-map-chronicle",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/geohistory-map-chronicle/demo/index.html"
+    },
+    {
+      "slug": "geopolitics-chokepoint",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/geopolitics-chokepoint/demo/index.html"
+    },
+    {
+      "slug": "github-3d-skyline",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/github-3d-skyline/demo/index.html"
+    },
+    {
+      "slug": "globaldata-3d-scale",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/globaldata-3d-scale/demo/index.html"
+    },
+    {
+      "slug": "heritage-architecture-walk",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/heritage-architecture-walk/demo/index.html"
+    },
+    {
+      "slug": "hoog-3d-monolith",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/hoog-3d-monolith/demo/index.html"
+    },
+    {
+      "slug": "illustrated-civilization-story",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/illustrated-civilization-story/demo/index.html"
+    },
+    {
+      "slug": "industrial-flow-cutaway",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/industrial-flow-cutaway/demo/index.html"
+    },
+    {
+      "slug": "inflation-basket-shrink",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/inflation-basket-shrink/demo/index.html"
+    },
+    {
+      "slug": "infographics-flat-motion",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/infographics-flat-motion/demo/index.html"
+    },
+    {
+      "slug": "intuitive-3d-physics",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/intuitive-3d-physics/demo/index.html"
+    },
+    {
+      "slug": "iphone-spatial-reel",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/iphone-spatial-reel/demo/index.html"
+    },
+    {
+      "slug": "kento-bento-blueprint",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/kento-bento-blueprint/demo/index.html"
+    },
+    {
+      "slug": "kinetic-data-poster",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/kinetic-data-poster/demo/index.html"
+    },
+    {
+      "slug": "kinetic-stomp-drums",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/explainer-video/styles/kinetic-stomp-drums/demo/index.html"
+    },
+    {
+      "slug": "kurzgesagt-cosmos",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/kurzgesagt-cosmos/demo/index.html"
+    },
+    {
+      "slug": "lemmino-noir-dossier",
+      "class": "embedded_raster_b64",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/lemmino-noir-dossier/demo/index.html"
+    },
+    {
+      "slug": "lesics-engineering-3d",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/lesics-engineering-3d/demo/index.html"
+    },
+    {
+      "slug": "liquid-glass-manifesto",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/liquid-glass-manifesto/demo/index.html"
+    },
+    {
+      "slug": "llm-transformer-3d",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/llm-transformer-3d/demo/index.html"
+    },
+    {
+      "slug": "local-vs-cloud-stack",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/local-vs-cloud-stack/demo/index.html"
+    },
+    {
+      "slug": "macbook-3d-showcase",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/macbook-3d-showcase/demo/index.html"
+    },
+    {
+      "slug": "machine-cutaway-3d",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/machine-cutaway-3d/demo/index.html"
+    },
+    {
+      "slug": "macmave-3d-mystery",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/macmave-3d-mystery/demo/index.html"
+    },
+    {
+      "slug": "macro-cycle-clock",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/macro-cycle-clock/demo/index.html"
+    },
+    {
+      "slug": "magnates-corkboard",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/magnates-corkboard/demo/index.html"
+    },
+    {
+      "slug": "metro-line-growth",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/metro-line-growth/demo/index.html"
+    },
+    {
+      "slug": "military-toe-cards",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/military-toe-cards/demo/index.html"
+    },
+    {
+      "slug": "mindset-minimal-ink",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/mindset-minimal-ink/demo/index.html"
+    },
+    {
+      "slug": "motorsport-crash-replay",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/motorsport-crash-replay/demo/index.html"
+    },
+    {
+      "slug": "nasa-cosmos-sim",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/nasa-cosmos-sim/demo/index.html"
+    },
+    {
+      "slug": "nation-animated-chronicle",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/nation-animated-chronicle/demo/index.html"
+    },
+    {
+      "slug": "nautical-diagram-cutaway",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/nautical-diagram-cutaway/demo/index.html"
+    },
+    {
+      "slug": "naval-convoy-chart",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/naval-convoy-chart/demo/index.html"
+    },
+    {
+      "slug": "old-vs-new-workflow",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/explainer-video/styles/old-vs-new-workflow/demo/index.html"
+    },
+    {
+      "slug": "ops-room-track",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/ops-room-track/demo/index.html"
+    },
+    {
+      "slug": "organ-physiology-anim",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/organ-physiology-anim/demo/index.html"
+    },
+    {
+      "slug": "oversimplified-history-stage",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/oversimplified-history-stage/demo/index.html"
+    },
+    {
+      "slug": "pareto-80-20-lever",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/pareto-80-20-lever/demo/index.html"
+    },
+    {
+      "slug": "pharma-moa-whiteboard",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/pharma-moa-whiteboard/demo/index.html"
+    },
+    {
+      "slug": "polity-year-morph",
+      "class": "embedded_raster_b64",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/polity-year-morph/demo/index.html"
+    },
+    {
+      "slug": "polymatter-vector-econ",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/polymatter-vector-econ/demo/index.html"
+    },
+    {
+      "slug": "ponzi-pyramid-collapse",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/ponzi-pyramid-collapse/demo/index.html"
+    },
+    {
+      "slug": "pricing-tier-magnet",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/pricing-tier-magnet/demo/index.html"
+    },
+    {
+      "slug": "product-hunt-teaser",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/product-hunt-teaser/demo/index.html"
+    },
+    {
+      "slug": "prompt-to-profit-loop",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/explainer-video/styles/prompt-to-profit-loop/demo/index.html"
+    },
+    {
+      "slug": "quantum-fluid-shader",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/explainer-video/styles/quantum-fluid-shader/demo/index.html"
+    },
+    {
+      "slug": "quiz-countdown-hook",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/explainer-video/styles/quiz-countdown-hook/demo/index.html"
+    },
+    {
+      "slug": "quote-highlighter-reel",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/explainer-video/styles/quote-highlighter-reel/demo/index.html"
+    },
+    {
+      "slug": "realdata-3d-columns",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/realdata-3d-columns/demo/index.html"
+    },
+    {
+      "slug": "receipt-expose-scroll",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/receipt-expose-scroll/demo/index.html"
+    },
+    {
+      "slug": "rich-vs-broke-cashflow",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/rich-vs-broke-cashflow/demo/index.html"
+    },
+    {
+      "slug": "rise-fall-map-essay",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/rise-fall-map-essay/demo/index.html"
+    },
+    {
+      "slug": "saas-spatial-tour",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/saas-spatial-tour/demo/index.html"
+    },
+    {
+      "slug": "satire-punch-explainer",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/satire-punch-explainer/demo/index.html"
+    },
+    {
+      "slug": "schooloflife-vintage-collage",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/schooloflife-vintage-collage/demo/index.html"
+    },
+    {
+      "slug": "science-scale-journeys",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/science-scale-journeys/demo/index.html"
+    },
+    {
+      "slug": "side-hustle-scoreboard",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/side-hustle-scoreboard/demo/index.html"
+    },
+    {
+      "slug": "siege-fortress-diagram",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/siege-fortress-diagram/demo/index.html"
+    },
+    {
+      "slug": "social-thread-viral",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/explainer-video/styles/social-thread-viral/demo/index.html"
+    },
+    {
+      "slug": "spatial-command-k",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/explainer-video/styles/spatial-command-k/demo/index.html"
+    },
+    {
+      "slug": "speculative-ship-systems",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/speculative-ship-systems/demo/index.html"
+    },
+    {
+      "slug": "split-timeline-heist",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/split-timeline-heist/demo/index.html"
+    },
+    {
+      "slug": "sports-telestrator",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/sports-telestrator/demo/index.html"
+    },
+    {
+      "slug": "spotlight-map-flyover",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/spotlight-map-flyover/demo/index.html"
+    },
+    {
+      "slug": "stat-chart-race",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/stat-chart-race/demo/index.html"
+    },
+    {
+      "slug": "stick-qa-history",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/stick-qa-history/demo/index.html"
+    },
+    {
+      "slug": "structural-load-sketch",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/structural-load-sketch/demo/index.html"
+    },
+    {
+      "slug": "sunnyv2-rise-fall",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/sunnyv2-rise-fall/demo/index.html"
+    },
+    {
+      "slug": "swiss-kinetic",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/explainer-video/styles/swiss-kinetic/demo/index.html"
+    },
+    {
+      "slug": "system-arch-iso",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/system-arch-iso/demo/index.html"
+    },
+    {
+      "slug": "teded-editorial-cutout",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/teded-editorial-cutout/demo/index.html"
+    },
+    {
+      "slug": "token-senate-diagram",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/token-senate-diagram/demo/index.html"
+    },
+    {
+      "slug": "tool-stack-blueprint",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/tool-stack-blueprint/demo/index.html"
+    },
+    {
+      "slug": "viral-retention-hook",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/viral-retention-hook/demo/index.html"
+    },
+    {
+      "slug": "vox-halftone",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/vox-halftone/demo/index.html"
+    },
+    {
+      "slug": "wealth-compounding",
+      "class": "embedded_raster_b64",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/wealth-compounding/demo/index.html"
+    },
+    {
+      "slug": "wealth-scale-skyscraper",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/explainer-video/styles/wealth-scale-skyscraper/demo/index.html"
+    },
+    {
+      "slug": "year-wrapped-recap",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/explainer-video/styles/year-wrapped-recap/demo/index.html"
+    }
+  ],
+  "lemo-opuscar": [
+    {
+      "slug": "archive-lighttable",
+      "class": "needs_local_img_assets",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/archive-lighttable/demo/index.html"
+    },
+    {
+      "slug": "art-deco",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/art-deco/demo/index.html"
+    },
+    {
+      "slug": "ascii-crt",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/lemo-opuscar/styles/ascii-crt/demo/index.html"
+    },
+    {
+      "slug": "assembly-line-diagram",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/assembly-line-diagram/demo/index.html"
+    },
+    {
+      "slug": "backrooms",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/backrooms/demo/index.html"
+    },
+    {
+      "slug": "bauhaus-shapes",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/bauhaus-shapes/demo/index.html"
+    },
+    {
+      "slug": "blueprint",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/lemo-opuscar/styles/blueprint/demo/index.html"
+    },
+    {
+      "slug": "brick-toy",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/brick-toy/demo/index.html"
+    },
+    {
+      "slug": "briefing-board",
+      "class": "needs_local_img_assets",
+      "uses_three": false,
+      "entry": "engines_upstream/lemo-opuscar/styles/briefing-board/demo/index.html"
+    },
+    {
+      "slug": "caption-news",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/caption-news/demo/index.html"
+    },
+    {
+      "slug": "cel-anime-80s",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/cel-anime-80s/demo/index.html"
+    },
+    {
+      "slug": "chalkboard",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/chalkboard/demo/index.html"
+    },
+    {
+      "slug": "circuit-board",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/circuit-board/demo/index.html"
+    },
+    {
+      "slug": "city-symphony",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/lemo-opuscar/styles/city-symphony/demo/index.html"
+    },
+    {
+      "slug": "colored-pencil",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/colored-pencil/demo/index.html"
+    },
+    {
+      "slug": "comic-history",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/comic-history/demo/index.html"
+    },
+    {
+      "slug": "countdown",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/countdown/demo/index.html"
+    },
+    {
+      "slug": "crayon-book",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/crayon-book/demo/index.html"
+    },
+    {
+      "slug": "crayon-world",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/crayon-world/demo/index.html"
+    },
+    {
+      "slug": "dark-documentary",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/dark-documentary/demo/index.html"
+    },
+    {
+      "slug": "dark-keynote",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/dark-keynote/demo/index.html"
+    },
+    {
+      "slug": "data-physical",
+      "class": "needs_polyhaven_hdr",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/data-physical/demo/index.html"
+    },
+    {
+      "slug": "dataviz",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/dataviz/demo/index.html"
+    },
+    {
+      "slug": "desktop-flythrough",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/desktop-flythrough/demo/index.html"
+    },
+    {
+      "slug": "double-exposure",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/lemo-opuscar/styles/double-exposure/demo/index.html"
+    },
+    {
+      "slug": "engraving",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/engraving/demo/index.html"
+    },
+    {
+      "slug": "firefly-pointillism",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/lemo-opuscar/styles/firefly-pointillism/demo/readcheck/index.html"
+    },
+    {
+      "slug": "flat-space-explainer",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/flat-space-explainer/demo/index.html"
+    },
+    {
+      "slug": "flow-field",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/lemo-opuscar/styles/flow-field/demo/index.html"
+    },
+    {
+      "slug": "game-show",
+      "class": "needs_local_img_assets",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/game-show/demo/index.html"
+    },
+    {
+      "slug": "gilded-illumination",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/gilded-illumination/demo/index.html"
+    },
+    {
+      "slug": "glass-product",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/glass-product/demo/index.html"
+    },
+    {
+      "slug": "halftone-dossier",
+      "class": "needs_local_img_assets",
+      "uses_three": false,
+      "entry": "engines_upstream/lemo-opuscar/styles/halftone-dossier/demo/index.html"
+    },
+    {
+      "slug": "hardcore-info",
+      "class": "needs_local_img_assets",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/hardcore-info/demo/index.html"
+    },
+    {
+      "slug": "hd-2d",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/hd-2d/demo/index.html"
+    },
+    {
+      "slug": "hologram-hud",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/hologram-hud/demo/index.html"
+    },
+    {
+      "slug": "impasto",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/impasto/demo/index.html"
+    },
+    {
+      "slug": "ink-wash",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/ink-wash/demo/index.html"
+    },
+    {
+      "slug": "instruction-manual",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/instruction-manual/demo/index.html"
+    },
+    {
+      "slug": "ipad-sketch",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/lemo-opuscar/styles/ipad-sketch/demo/index.html"
+    },
+    {
+      "slug": "iso-infographic",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/iso-infographic/demo/index.html"
+    },
+    {
+      "slug": "isometric-picture-book",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/isometric-picture-book/demo/index.html"
+    },
+    {
+      "slug": "kino-montage",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/kino-montage/demo/index.html"
+    },
+    {
+      "slug": "lidar-survey",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/lidar-survey/demo/index.html"
+    },
+    {
+      "slug": "lowpoly-island",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/lowpoly-island/demo/index.html"
+    },
+    {
+      "slug": "manga-panels",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/manga-panels/demo/index.html"
+    },
+    {
+      "slug": "map-explainer",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/map-explainer/demo/index.html"
+    },
+    {
+      "slug": "marker-paper",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/marker-paper/demo/index.html"
+    },
+    {
+      "slug": "memphis-diorama",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/memphis-diorama/demo/index.html"
+    },
+    {
+      "slug": "microgame",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/microgame/demo/index.html"
+    },
+    {
+      "slug": "microscope",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/lemo-opuscar/styles/microscope/demo/index.html"
+    },
+    {
+      "slug": "midcentury-toon",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/midcentury-toon/demo/index.html"
+    },
+    {
+      "slug": "neon-tubes",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/lemo-opuscar/styles/neon-tubes/demo/index.html"
+    },
+    {
+      "slug": "news-package",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/news-package/demo/index.html"
+    },
+    {
+      "slug": "newsreel",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/lemo-opuscar/styles/newsreel/demo/index.html"
+    },
+    {
+      "slug": "one-bit-dither",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/one-bit-dither/demo/index.html"
+    },
+    {
+      "slug": "one-line",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/lemo-opuscar/styles/one-line/demo/index.html"
+    },
+    {
+      "slug": "oscilloscope-math",
+      "class": "no_html"
+    },
+    {
+      "slug": "paper-lantern",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/paper-lantern/demo/index.html"
+    },
+    {
+      "slug": "paper-popup",
+      "class": "needs_local_img_assets",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/paper-popup/demo/index.html"
+    },
+    {
+      "slug": "papercut-red",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/papercut-red/demo/index.html"
+    },
+    {
+      "slug": "pen-plotter",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/pen-plotter/demo/index.html"
+    },
+    {
+      "slug": "pictogram-motion",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/pictogram-motion/demo/index.html"
+    },
+    {
+      "slug": "pip-simulation",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/pip-simulation/demo/index.html"
+    },
+    {
+      "slug": "pixel-rpg",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/pixel-rpg/demo/index.html"
+    },
+    {
+      "slug": "pop-art",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/pop-art/demo/index.html"
+    },
+    {
+      "slug": "precise-mechanism",
+      "class": "needs_local_img_assets",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/precise-mechanism/demo/index.html"
+    },
+    {
+      "slug": "printed-long-take",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/printed-long-take/demo/index.html"
+    },
+    {
+      "slug": "risograph",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/risograph/demo/index.html"
+    },
+    {
+      "slug": "rubber-hose",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/rubber-hose/demo/index.html"
+    },
+    {
+      "slug": "satellite-briefing",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/lemo-opuscar/styles/satellite-briefing/demo/index.html"
+    },
+    {
+      "slug": "scifi-toon",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/scifi-toon/demo/index.html"
+    },
+    {
+      "slug": "scratch-film",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/scratch-film/demo/index.html"
+    },
+    {
+      "slug": "security-xray",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/security-xray/demo/index.html"
+    },
+    {
+      "slug": "shadow-puppet",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/shadow-puppet/demo/index.html"
+    },
+    {
+      "slug": "silent-film",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/silent-film/demo/index.html"
+    },
+    {
+      "slug": "silhouette-rhythm",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/silhouette-rhythm/demo/index.html"
+    },
+    {
+      "slug": "silkscreen-poster",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/silkscreen-poster/demo/index.html"
+    },
+    {
+      "slug": "sketchnote",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/sketchnote/demo/index.html"
+    },
+    {
+      "slug": "spreadsheet",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/lemo-opuscar/styles/spreadsheet/demo/index.html"
+    },
+    {
+      "slug": "spy-titles",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/spy-titles/demo/index.html"
+    },
+    {
+      "slug": "stained-glass",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/lemo-opuscar/styles/stained-glass/demo/index.html"
+    },
+    {
+      "slug": "stick-explainer",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/stick-explainer/demo/index.html"
+    },
+    {
+      "slug": "swiss-motion",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/swiss-motion/demo/index.html"
+    },
+    {
+      "slug": "teardown",
+      "class": "needs_polyhaven_hdr",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/teardown/demo/index.html"
+    },
+    {
+      "slug": "telestrator",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/telestrator/demo/index.html"
+    },
+    {
+      "slug": "text-flash-cuts",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/text-flash-cuts/demo/index.html"
+    },
+    {
+      "slug": "thermal-camera",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/thermal-camera/demo/index.html"
+    },
+    {
+      "slug": "tilt-shift",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/tilt-shift/demo/index.html"
+    },
+    {
+      "slug": "transit-map",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/lemo-opuscar/styles/transit-map/demo/index.html"
+    },
+    {
+      "slug": "ukiyoe",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/ukiyoe/demo/index.html"
+    },
+    {
+      "slug": "urban-sketch",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/lemo-opuscar/styles/urban-sketch/demo/index.html"
+    },
+    {
+      "slug": "vintage-collage",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/vintage-collage/demo/index.html"
+    },
+    {
+      "slug": "visual-investigation",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/visual-investigation/demo/index.html"
+    },
+    {
+      "slug": "watercolor",
+      "class": "needs_local_img_assets",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/watercolor/demo/index.html"
+    },
+    {
+      "slug": "white-model",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": true,
+      "entry": "engines_upstream/lemo-opuscar/styles/white-model/demo/index.html"
+    },
+    {
+      "slug": "whiteboard",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/lemo-opuscar/styles/whiteboard/demo/index.html"
+    },
+    {
+      "slug": "woodcut",
+      "class": "pure_code_webgl_or_canvas",
+      "uses_three": false,
+      "entry": "engines_upstream/lemo-opuscar/styles/woodcut/demo/index.html"
+    }
+  ]
+}

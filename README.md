@@ -118,6 +118,22 @@ Host: Linux x86_64, 4 vCPUs, 15.64 GB RAM, CPU-only (SwiftShader software WebGL2
 
 ---
 
+## Live MIT Upstream Engine Audit (Why We Wire Upstream Engines Directly)
+
+Instead of replacing mature upstream 3D/2D WebGL engines with simplified Cairo shapes, EraTrace runs the **real MIT-licensed upstream engines** inside [`engines_upstream/`](engines_upstream/) directly via `python3 -m eratrace studio --engine upstream --style <ev:slug|lo:slug>`:
+
+![Real MIT Upstream Engine Audit — 16 Live-Captured 1080p/4K Frames](assets/previews/upstream_engines_audit_board.png)
+
+> **Attribution & Honesty Notice:** The 16 frames above (and the recorded playable audit clips inside [`docs/gallery/upstream_demos/`](docs/gallery/upstream_demos/)) were captured **offline** from the real isolated MIT upstream suites (`lemomo-ai/lemo-opuscar` MIT code only & `doorlessai/explainer-video` MIT — full notices in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). They are **NOT** claimed as original Flixora artwork or stories.
+
+| Upstream Suite (Isolated MIT) | Total Audited | `pure_code_webgl_or_canvas` | `uses_three` | Non-Pure-Code / Asset Gaps (Reported Honestly) |
+| --- | --- | --- | --- | --- |
+| `doorlessai/explainer-video` | **132** | **127** | 118 | `5` `embedded_raster_b64` (`casually-minimal-doodle`, `finance-diorama-3d`, `lemmino-noir-dossier`, `polity-year-morph`, `wealth-compounding`) |
+| `lemomo-ai/lemo-opuscar` (MIT code only) | **98** | **87** | 77 | `8` `needs_local_img_assets`, `2` `needs_polyhaven_hdr` (`data-physical`, `teardown`), `1` `no_html` (`oscilloscope-math`); plus `1` excluded trademarked demo (`living-screencast`/Clawd) |
+| **Combined HTML/WebGL Audit** | **230** | **214 (93.0%)** | **195** | Full per-entry JSON at [`docs/gallery/data/upstream_230_audit.json`](docs/gallery/data/upstream_230_audit.json) |
+
+---
+
 ## Batch 2 — 16 Upgraded & New Verified Studio Demos (Blender Cycles, Manim & 1080p/720p Styles)
 
 **Batch 2** integrates every local renderer directly into the unified **`python3 -m eratrace studio`** CLI, executes **real headless Blender 4.0 Cycles CPU** and **Manim Community v0.22.1** renders, upgrades 4 Batch 1 styles (`arch_daylight`, `globe_satellite`, `watercolor_botanical`, `manga_action`), and adds **10 new distinct verified demos**:
@@ -138,14 +154,16 @@ Host: Linux x86_64, 4 vCPUs, 15.64 GB RAM, CPU-only (SwiftShader software WebGL2
 
 | Metric | Value | Notes |
 | --- | --- | --- |
-| Unified Catalog Entries | **315** | 46 verified MP4; 260 source imported (not verified); 7 original engines awaiting demo; 1 native spec adapter awaiting demo; 1 excluded |
-| Verified Original MP4 Demos | **46** | Playable in [gallery](docs/gallery/) — zero upstream demo videos reused |
-| Isolated MIT Upstream Engines | **8** | `explainer-video` (`132/132`), `lemo-opuscar` (`98/98` MIT code only), `stickman-video-director` (`20` presets), `claude-animation-skills` (`15` dirs), `pixelfx` (`266` FX modules), `earshot`, `claude-animated-shorts`, `code-cartoon-skill` |
-| Production CLI Engines | **10** | `web3d`, `web2d`, `batch2`, `batch3`, `midcentury`, `papercut`, `documentary`, `three3d`, `blender`, `manim` |
+| Unified Catalog Entries | **315** | `46` verified original MP4; `260` source imported (not verified); `7` original engines awaiting demo; `1` native spec adapter awaiting demo; `1` excluded (`living-screencast`/Clawd) |
+| Verified Original Flixora MP4 Demos | **46** | Playable in [gallery](docs/gallery/) — zero upstream demo videos mixed in |
+| Live MIT Upstream Audit MP4s | **7** | Recorded offline inside [`docs/gallery/upstream_demos/`](docs/gallery/upstream_demos/) for capability audit (MIT attributed — NOT claimed as original Flixora art) |
+| Audited Pure-Code MIT Upstream Engines | **214 / 230** | Directly executable via `--engine upstream --style <ev:*\|lo:*>` (full audit in [`upstream_230_audit.json`](docs/gallery/data/upstream_230_audit.json)) |
+| Isolated MIT Upstream Suites | **8** | `explainer-video` (`132`), `lemo-opuscar` (`98` MIT code only), `stickman-video-director` (`20` presets), `claude-animation-skills` (`15` dirs), `pixelfx` (`266` FX modules), `earshot`, `claude-animated-shorts`, `code-cartoon-skill` |
+| Production CLI Engines | **11** | `web3d`, `web2d`, `batch2`, `batch3`, `midcentury`, `papercut`, `documentary`, `three3d`, `blender`, `manim`, **`upstream`** |
 | Production Engine Modes | **3** | `pure_code` (default free local), `ai_assisted` (opt-in external), `hybrid_code_ai` |
 | Programmatic Camera Moves | **24** | [`eratrace/camera.py`](eratrace/camera.py) |
 | Phoneme Lip-Sync Visemes | **10 + REST** | Local `espeak-ng` IPA + energy alignment in [`eratrace/phonemes.py`](eratrace/phonemes.py) |
-| Expansion Status | **Native integration in progress** | Imported sources require original-scene authoring and verification. No stable release or tag published. |
+| Expansion Status | **Native & Upstream Integration in Progress** | Imported sources require original-scene authoring and verification — **no stable `v1.0.0` release published yet**. |
 
 ---
 
@@ -158,19 +176,26 @@ Host: Linux x86_64, 4 vCPUs, 15.64 GB RAM, CPU-only (SwiftShader software WebGL2
 ## Quick Start
 
 ```bash
-# 1. Check host capabilities (CPU, RAM, disk, FFmpeg, Cairo, RAQM, eSpeak NG, Node/Chrome)
+# 1. Check host capabilities (CPU, RAM, disk, FFmpeg, Cairo, RAQM, eSpeak NG, Node/Chrome, Blender, Manim)
 python3 -m eratrace doctor
 
-# 2. Validate a 30-minute blueprint with ZERO rendering (PLAN_ONLY)
+# 2. (Optional) Install isolated three@0.170.0 (MIT) for lemo-opuscar/explainer-video GTAOPass support
+npm --prefix engines_upstream/_runtime install three@0.170.0
+
+# 3. List all 11 studio engines or inspect the 214 pure-code MIT upstream engines
+python3 -m eratrace studio --list
+python3 -m eratrace studio --list-upstream --pure-code-only
+
+# 4. Render any audited MIT upstream engine directly offline
+python3 -m eratrace studio --engine upstream --style ev:3d-globe-network --duration 5 --out out/globe.mp4
+
+# 5. Validate a 30-minute blueprint with ZERO rendering (PLAN_ONLY)
 python3 -m eratrace plan --project examples/documentary_blueprint.json --mode PLAN_ONLY
 
-# 3. Render a fast preview + QA contact sheet + SRT/VTT/ASS
+# 6. Render a fast preview + QA contact sheet + SRT/VTT/ASS
 python3 -m eratrace preview --project examples/short_story.json --out out/short_preview.mp4
 
-# 4. Run the Studio v2 benchmark suite (2D 1080p, Paper-Cutout 1080p, 3D WebGL2 1080p, 3-min Doc)
-python3 scripts/render_benchmarks.py --only all
-
-# 5. Run automated tests
+# 7. Run automated tests
 python3 -m pytest -v
 ```
 

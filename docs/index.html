@@ -18,40 +18,46 @@
   .brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .brand-row img { height: 48px; border-radius: 10px; }
   h1 { margin: 0; font-size: 1.9rem; letter-spacing: -0.02em; }
-  .sub { color: var(--muted); margin: 8px 0 0; max-width: 760px; font-size: 0.96rem; }
-  .stats { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
-  .stat { background: rgba(21,30,48,0.9); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; font-size: 0.86rem; }
+  .sub { color: var(--muted); margin: 8px 0 0; max-width: 780px; font-size: 0.94rem; }
+  .stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .stat { background: rgba(21,30,48,0.9); border: 1px solid var(--border); border-radius: 10px; padding: 8px 13px; font-size: 0.84rem; }
   .stat strong { color: var(--accent); margin-right: 4px; }
-  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 14px; align-items: center; }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 14px; align-items: center; }
   input[type="search"], select {
     background: var(--surface); color: var(--text); border: 1px solid var(--border);
-    border-radius: 9px; padding: 10px 14px; font-size: 0.92rem; min-width: 180px; flex: 1 1 200px;
+    border-radius: 9px; padding: 10px 14px; font-size: 0.92rem; min-width: 170px; flex: 1 1 190px;
   }
   .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
   .pill { background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; font-size: 0.8rem; cursor: pointer; }
   .pill.active { background: var(--accent); color: #0f141e; border-color: var(--accent); font-weight: 700; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .tab { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 7px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .tabs { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .tab { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
   .tab.active { background: var(--teal); color: #06131f; border-color: var(--teal); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; margin-bottom: 42px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin-bottom: 36px; }
   .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; cursor: pointer; transition: transform 0.16s, border-color 0.16s; display: flex; flex-direction: column; }
   .card:hover { transform: translateY(-3px); border-color: var(--teal); }
   .media-box { position: relative; aspect-ratio: 16/9; background: #070b12; overflow: hidden; }
   .media-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .media-box.portrait img { object-fit: contain; }
   .tag-verified { position: absolute; top: 9px; right: 9px; background: rgba(6,78,59,0.92); color: #a7f3d0; font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 5px; letter-spacing: 0.4px; }
+  .tag-mit { position: absolute; top: 9px; right: 9px; background: rgba(30,58,138,0.94); color: #bfdbfe; font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 5px; letter-spacing: 0.3px; }
   .card-body { padding: 13px 15px 15px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
   .cat { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--teal); font-weight: 700; }
-  .card h3 { margin: 0; font-size: 1.02rem; }
+  .card h3 { margin: 0; font-size: 1.01rem; }
   .meta-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; }
   .chip { font-size: 0.71rem; padding: 2px 8px; border-radius: 5px; background: #1e2a40; color: #cbd5e1; border: 1px solid #2e405e; }
-  table { width: 100%; border-collapse: collapse; margin: 12px 0 42px; font-size: 0.88rem; background: var(--card); border-radius: 12px; overflow: hidden; }
-  th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; }
-  th { background: #1a263b; color: var(--teal); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.6px; }
+  .chip-ok { background: rgba(6,78,59,0.55); border-color: #059669; color: #a7f3d0; }
+  .chip-warn { background: rgba(120,53,15,0.55); border-color: #d97706; color: #fde68a; }
+  .callout { background: rgba(21,30,48,0.85); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 14px 16px; margin: 18px 0; font-size: 0.9rem; color: #e2e8f0; }
+  .audit-board { width: 100%; border-radius: 12px; border: 1px solid var(--border); margin: 10px 0 22px; display: block; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 42px; font-size: 0.85rem; background: var(--card); border-radius: 12px; overflow: hidden; }
+  th, td { padding: 10px 11px; border-bottom: 1px solid var(--border); text-align: left; word-break: break-word; }
+  th { background: #1a263b; color: var(--teal); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.6px; }
+  code { font-size: 0.8em; color: #bae6fd; }
   .modal-backdrop { position: fixed; inset: 0; background: rgba(4,7,14,0.88); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 50; }
   .modal-backdrop.open { display: flex; }
   .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 880px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 20px; }
-  .media-box.portrait img { object-fit: contain; }
-  .modal video { max-height: 65vh; object-fit: contain; width: 100%; border-radius: 10px; background: #000; }
+  .modal video { width: 100%; max-height: 68vh; border-radius: 10px; background: #000; }
   .modal pre { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; font-size: 0.82rem; border: 1px solid var(--border); color: #bae6fd; }
   .close-btn { float: right; background: #26324a; color: #fff; border: none; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 700; }
   footer { border-top: 1px solid var(--border); padding: 24px 16px 40px; text-align: center; color: var(--muted); font-size: 0.84rem; }
@@ -66,14 +72,15 @@
       <img src="gallery/brand/icon.png" alt="EraTrace logo" />
       <div>
         <h1>EraTrace Visual Studio Gallery</h1>
-        <p class="sub">by <strong>Flixora</strong> — Original open-source AI video production skill. Every <em>Verified</em> card below links to a genuinely rendered local MP4 demo, animated preview, and QA contact sheet. Strictly zero paid APIs required.</p>
+        <p class="sub">by <strong>Flixora</strong> — Unified open-source AI video production skill combining original Flixora engines with <strong>8 isolated, license-audited MIT upstream suites</strong> (<code>engines_upstream/</code>). Strictly zero paid APIs required.</p>
       </div>
     </div>
     <div class="stats" id="stats"></div>
     <div class="tabs">
-      <button class="tab active" onclick="switchTab('gallery', this)">Playable Style Gallery</button>
-      <button class="tab" onclick="switchTab('catalog', this)">Full Style Catalog</button>
-      <button class="tab" onclick="switchTab('matrix', this)">Capability Matrix</button>
+      <button class="tab active" onclick="switchTab('gallery', this)">Flixora Original Demos</button>
+      <button class="tab" onclick="switchTab('upstream', this)">MIT Upstream Audit (230)</button>
+      <button class="tab" onclick="switchTab('catalog', this)">Full Style Catalog (315)</button>
+      <button class="tab" onclick="switchTab('matrix', this)">267-Entry Matrix</button>
     </div>
   </div>
 </header>
@@ -81,7 +88,7 @@
 <main class="wrap">
   <section id="tab-gallery">
     <div class="controls">
-      <input type="search" id="search" placeholder="Search styles, engines, categories, or prompts..." />
+      <input type="search" id="search" placeholder="Search original Flixora demos, engines, or prompts..." />
       <select id="modeFilter">
         <option value="all">All Engine Modes</option>
         <option value="pure_code">Pure Code (100% Free Local)</option>
@@ -93,18 +100,63 @@
     <div class="grid" id="grid"></div>
   </section>
 
+  <section id="tab-upstream" class="hidden">
+    <div class="callout">
+      <strong>Attribution &amp; Honesty Notice:</strong> The videos and 16-frame board below are captured offline from the real isolated <strong>MIT-licensed upstream engines</strong> inside <code>engines_upstream/</code> (<code>lemomo-ai/lemo-opuscar</code> code-only MIT and <code>doorlessai/explainer-video</code> MIT; full notices in <a href="https://github.com/dj4550797-lab/EraTrace/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>). They are <strong>NOT</strong> claimed as original Flixora artwork or stories. EraTrace runs these exact engines directly via <code>python3 -m eratrace studio --engine upstream --style &lt;id&gt;</code> instead of replacing them with simplified Cairo approximations.
+    </div>
+    <h2 style="margin:12px 0 8px;">16 Live-Captured 1080p / 4K Upstream Engine Frames</h2>
+    <img class="audit-board" src="gallery/upstream_demos/audit_board.png" alt="16 live-captured MIT upstream engine frames" loading="lazy" />
+
+    <h2 style="margin:16px 0 8px;">Recorded Playable MIT Upstream Engine Demos</h2>
+    <div class="grid" id="upstreamGrid"></div>
+
+    <h2 style="margin:16px 0 6px;">Full Static &amp; Runtime Audit — 230 Upstream HTML/WebGL Entries</h2>
+    <div class="controls">
+      <input type="search" id="upSearch" placeholder="Filter 230 upstream entries (e.g. cel-anime, globe, finance)..." />
+      <select id="upEngine">
+        <option value="all">All Upstream Suites</option>
+        <option value="explainer-video">explainer-video (132)</option>
+        <option value="lemo-opuscar">lemo-opuscar MIT code (98)</option>
+      </select>
+      <select id="upClass">
+        <option value="all">All Audit Classes</option>
+        <option value="pure_code_webgl_or_canvas">pure_code_webgl_or_canvas (214)</option>
+        <option value="embedded_raster_b64">embedded_raster_b64 (5)</option>
+        <option value="needs_local_img_assets">needs_local_img_assets (8)</option>
+        <option value="needs_polyhaven_hdr">needs_polyhaven_hdr (2)</option>
+        <option value="no_html">no_html (1)</option>
+      </select>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Suite</th><th>Tech</th><th>Audit Class</th><th>CLI Render Command</th></tr>
+        </thead>
+        <tbody id="upBody"></tbody>
+      </table>
+    </div>
+  </section>
+
   <section id="tab-catalog" class="hidden">
     <p class="sub">Every indexed style is listed here. Imported source is not verified production output. Select a playable demo to inspect its real render.</p>
     <div class="controls">
-      <input id="catalogSearch" type="search" aria-label="Search catalog" placeholder="Search styles or engine IDs" />
+      <input id="catalogSearch" type="search" aria-label="Search catalog" placeholder="Search styles, sources, or engine IDs..." />
+      <select id="catalogSource" aria-label="Filter by source engine"><option value="all">All sources</option></select>
       <select id="catalogStatus" aria-label="Filter by verification status"><option value="all">All statuses</option></select>
     </div>
-    <p id="catalogCount" aria-live="polite"></p>
-    <div style="overflow-x:auto"><table><thead><tr><th>Style</th><th>Verification</th><th>Demo</th></tr></thead><tbody id="catalogBody"></tbody></table></div>
+    <p id="catalogCount" aria-live="polite" style="color:var(--muted);font-size:0.88rem;margin:0 0 8px;"></p>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>Style</th><th>Source / License</th><th>Verification</th><th>Demo</th></tr>
+        </thead>
+        <tbody id="catalogBody"></tbody>
+      </table>
+    </div>
   </section>
 
   <section id="tab-matrix" class="hidden">
-    <p style="color:var(--muted); margin-top:20px;">Capability-level mapping of all 267 researched reference entries into original EraTrace implementations. Competitor names and promotional links are omitted. Only styles with rendered &amp; inspected MP4 videos carry <code>verified_with_demo</code> status.</p>
+    <p style="color:var(--muted); margin-top:20px;">Capability-level mapping of all 267 researched reference entries into EraTrace. Only styles with rendered &amp; inspected MP4 videos carry <code>verified_with_demo</code> status.</p>
     <div style="overflow-x:auto;">
       <table>
         <thead>
@@ -122,54 +174,50 @@
 
 <footer>
   <strong>EraTrace</strong> by <strong>Flixora</strong> • MIT License for original code • Strict Free Local Engine •
-  <a href="https://github.com/dj4550797-lab/EraTrace/blob/main/docs/INSTALL.md">Install Guide</a> • <a href="https://github.com/dj4550797-lab/EraTrace/blob/main/docs/ARCHITECTURE.md">Architecture</a> • <a href="https://github.com/dj4550797-lab/EraTrace/blob/main/THIRD_PARTY_NOTICES.md">Third-Party Notices</a>
+  <a href="https://github.com/dj4550797-lab/EraTrace/blob/main/docs/INSTALL.md">Install Guide</a> •
+  <a href="https://github.com/dj4550797-lab/EraTrace/blob/main/docs/ARCHITECTURE.md">Architecture</a> •
+  <a href="https://github.com/dj4550797-lab/EraTrace/blob/main/THIRD_PARTY_NOTICES.md">Third-Party Notices</a>
 </footer>
 
 <script>
 let STYLES = [];
 let MATRIX = null;
 let CATALOG = null;
-const STATUS = {verified_mp4:'Verified MP4', native_adapter_ready:'Native adapter; demo pending', source_imported:'Imported; render not verified', integrated_ready:'Original engine; demo pending', excluded_trademark:'Excluded', missing_entry:'Missing entry'};
-function renderCatalog() {
-  if (!CATALOG) return;
-  const query = document.getElementById('catalogSearch').value.toLowerCase();
-  const status = document.getElementById('catalogStatus').value;
-  const items = CATALOG.entries.filter(e => (status === 'all' || status === e.status) &&
-    [e.id,e.name,e.category,e.source_engine].join(' ').toLowerCase().includes(query));
-  document.getElementById('catalogCount').textContent = items.length + ' of ' + CATALOG.entries.length + ' indexed styles';
-  const rows = items.map(e => {
-    const tr = document.createElement('tr');
-    const style = document.createElement('td');
-    const title = document.createElement('strong'); title.textContent = e.name || e.id;
-    const identifier = document.createElement('div'); identifier.className = 'sub'; identifier.textContent = e.id;
-    style.append(title, identifier);
-    const st = document.createElement('td'); st.textContent = STATUS[e.status] || e.status;
-    const demo = document.createElement('td'); const g = STYLES.find(s => s.id === e.demo_id || (e.video && s.video === e.video));
-    if (g && e.status === 'verified_mp4') {
-      const b = document.createElement('button'); b.className = 'pill'; b.textContent = 'Play'; b.onclick = () => openModal(g.id); demo.append(b);
-    } else { demo.textContent = '—'; }
-    tr.append(style,st,demo); return tr;
-  });
-  document.getElementById('catalogBody').replaceChildren(...rows);
-}
+let UP_AUDIT = {};
+let UP_VIDEOS = [];
 let activeCat = 'All';
+
+const STATUS = {
+  verified_mp4: 'Verified MP4',
+  native_adapter_ready: 'Native adapter; demo pending',
+  source_imported: 'Imported; render not verified',
+  integrated_ready: 'Original engine; demo pending',
+  excluded_trademark: 'Excluded',
+  missing_entry: 'Missing entry'
+};
+
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
 
 function switchTab(name, btn) {
   document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  document.getElementById('tab-gallery').classList.toggle('hidden', name !== 'gallery');
-  document.getElementById('tab-matrix').classList.toggle('hidden', name !== 'matrix');
-  document.getElementById('tab-catalog').classList.toggle('hidden', name !== 'catalog');
+  ['gallery','upstream','catalog','matrix'].forEach(id => {
+    document.getElementById('tab-' + id).classList.toggle('hidden', name !== id);
+  });
 }
 
 function renderStats() {
   const verified = STYLES.length;
-  const indexed = CATALOG ? CATALOG.entries.length : "—";
+  const indexed = CATALOG ? CATALOG.entries.length : '—';
+  const upFlat = Object.values(UP_AUDIT).flat();
+  const pureUp = upFlat.filter(x => x.class === 'pure_code_webgl_or_canvas').length;
   document.getElementById('stats').innerHTML = `
-    <div class="stat"><strong>${verified}</strong> Verified Playable MP4 Demos</div>
+    <div class="stat"><strong>${verified}</strong> Original Flixora MP4s</div>
+    <div class="stat"><strong>${UP_VIDEOS.filter(v=>v.ok).length}</strong> Live MIT Upstream MP4s</div>
+    <div class="stat"><strong>${pureUp}/230</strong> Pure-Code Upstream Engines</div>
     <div class="stat"><strong>${indexed}</strong> Indexed Styles (Not All Verified)</div>
-    <div class="stat"><strong>24</strong> Camera Moves</div>
-    <div class="stat"><strong>10</strong> Phoneme Visemes</div>
     <div class="stat"><strong>$0</strong> Mandatory API Cost</div>
   `;
 }
@@ -177,7 +225,7 @@ function renderStats() {
 function renderPills() {
   const cats = ['All', ...new Set(STYLES.map(s => s.cat))];
   document.getElementById('catPills').innerHTML = cats.map(c =>
-    `<button class="pill ${c===activeCat?'active':''}" onclick="setCat('${c}')">${c}</button>`
+    `<button class="pill ${c===activeCat?'active':''}" onclick="setCat('${esc(c)}')">${esc(c)}</button>`
   ).join('');
 }
 
@@ -192,51 +240,165 @@ function renderGrid() {
     if (q && !`${s.name} ${s.cat} ${s.engine} ${s.prompt} ${s.id}`.toLowerCase().includes(q)) return false;
     return true;
   });
-  document.getElementById('grid').innerHTML = filtered.map((s, idx) => `
-    <article class="card" onclick="openModal('${s.id}')">
+  document.getElementById('grid').innerHTML = filtered.map(s => `
+    <article class="card" onclick="openModal('${esc(s.id)}')">
       <div class="media-box ${s.res?.match(/^720x1280|^1080x1920/) ? 'portrait' : ''}">
-        <img src="${s.gif || s.thumb}" alt="${s.name}" loading="lazy" />
-        <span class="tag-verified">✓ VERIFIED MP4</span>
+        <img src="${esc(s.gif || s.thumb)}" alt="${esc(s.name)}" loading="lazy" />
+        <span class="tag-verified">✓ ORIGINAL MP4</span>
       </div>
       <div class="card-body">
-        <span class="cat">${s.cat}</span>
-        <h3>${s.name}</h3>
+        <span class="cat">${esc(s.cat)}</span>
+        <h3>${esc(s.name)}</h3>
         <div class="meta-row">
-          <span class="chip">${s.engine}</span>
-          <span class="chip">${s.hw}</span>
-          <span class="chip">${s.res || ''}</span>
+          <span class="chip">${esc(s.engine)}</span>
+          <span class="chip">${esc(s.hw)}</span>
+          <span class="chip">${esc(s.res || '')}</span>
         </div>
       </div>
     </article>
   `).join('');
 }
 
+function renderUpstreamVideos() {
+  const okVids = UP_VIDEOS.filter(v => v.ok);
+  const el = document.getElementById('upstreamGrid');
+  if (!okVids.length) {
+    el.innerHTML = `<p style="color:var(--muted);">No recorded upstream audit MP4s found in <code>gallery/upstream_demos/audit_videos.json</code>.</p>`;
+    return;
+  }
+  el.innerHTML = okVids.map(v => {
+    const webFile = v.file.replace(/^docs\//, '');
+    const slug = webFile.replace(/\.mp4$/, '');
+    const mb = v.size_bytes ? (v.size_bytes / 1048576).toFixed(2) + ' MB' : 'n/a';
+    return `
+    <article class="card" onclick="openUpstreamModal('${esc(v.entry_id)}')">
+      <div class="media-box">
+        <img src="${esc(slug)}.gif" onerror="this.src='${esc(slug)}.png'" alt="${esc(v.entry_id)}" loading="lazy" />
+        <span class="tag-mit">MIT UPSTREAM</span>
+      </div>
+      <div class="card-body">
+        <span class="cat">${esc(v.license || 'MIT')}</span>
+        <h3>${esc(v.entry_id)}</h3>
+        <div class="meta-row">
+          <span class="chip chip-ok">pure_code</span>
+          <span class="chip">${mb}</span>
+          <span class="chip">${esc(v.res || '960x540')}</span>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function openUpstreamModal(entryId) {
+  const v = UP_VIDEOS.find(x => x.entry_id === entryId);
+  if (!v) return;
+  const webFile = v.file.replace(/^docs\//, '');
+  const slug = webFile.replace(/\.mp4$/, '');
+  const mb = v.size_bytes ? (v.size_bytes / 1048576).toFixed(2) + ' MB' : 'n/a';
+  const cmd = `python3 -m eratrace studio --engine upstream --style ${v.entry_id} --out out.mp4`;
+  document.getElementById('modalBody').innerHTML = `
+    <button class="close-btn" onclick="closeModal()">Close ✕</button>
+    <span class="cat">MIT UPSTREAM ENGINE AUDIT • NOT FLIXORA ORIGINAL ART</span>
+    <h2 style="margin:6px 0 12px;">${esc(v.entry_id)}</h2>
+    <video controls playsinline poster="${esc(slug)}.png" src="${esc(webFile)}"></video>
+    <div class="meta-row" style="margin:12px 0;">
+      <span class="chip chip-ok">${esc(v.license || 'MIT')}</span>
+      <span class="chip">Size: ${mb}</span>
+      <span class="chip">Render Time: ${esc(v.elapsed_s ?? 'n/a')}s</span>
+      <span class="chip">Resolution: ${esc(v.res || '960x540')}</span>
+    </div>
+    <p style="margin:10px 0 6px;"><strong>Run directly inside EraTrace CLI:</strong></p>
+    <pre>${esc(cmd)}</pre>
+    <p><a href="${esc(slug)}_qa.jpg" target="_blank">Open 8-frame QA contact sheet</a></p>
+  `;
+  document.getElementById('modal').classList.add('open');
+}
+
+function renderUpstreamTable() {
+  const q = document.getElementById('upSearch').value.toLowerCase();
+  const eng = document.getElementById('upEngine').value;
+  const cls = document.getElementById('upClass').value;
+  const prefMap = {'explainer-video': 'ev', 'lemo-opuscar': 'lo'};
+  const rows = [];
+  for (const [suite, items] of Object.entries(UP_AUDIT)) {
+    if (eng !== 'all' && suite !== eng) continue;
+    for (const item of items) {
+      if (cls !== 'all' && item.class !== cls) continue;
+      const id = `${prefMap[suite] || suite}:${item.slug}`;
+      if (q && !`${id} ${suite} ${item.class}`.toLowerCase().includes(q)) continue;
+      const chipCls = item.class === 'pure_code_webgl_or_canvas' ? 'chip-ok' : 'chip-warn';
+      rows.push(`<tr>
+        <td><code>${esc(id)}</code></td>
+        <td>${esc(suite)}</td>
+        <td>${item.uses_three ? 'Three.js / WebGL' : 'Canvas 2D'}</td>
+        <td><span class="chip ${chipCls}">${esc(item.class)}</span></td>
+        <td><code>eratrace studio --engine upstream --style ${esc(id)} --out out.mp4</code></td>
+      </tr>`);
+    }
+  }
+  document.getElementById('upBody').innerHTML = rows.join('');
+}
+
+function renderCatalog() {
+  if (!CATALOG) return;
+  const query = document.getElementById('catalogSearch').value.toLowerCase();
+  const source = document.getElementById('catalogSource').value;
+  const status = document.getElementById('catalogStatus').value;
+  const items = CATALOG.entries.filter(e =>
+    (status === 'all' || status === e.status) &&
+    (source === 'all' || source === e.source_engine) &&
+    [e.id, e.name, e.category, e.source_engine, e.license].join(' ').toLowerCase().includes(query)
+  );
+  document.getElementById('catalogCount').textContent = items.length + ' of ' + CATALOG.entries.length + ' indexed styles';
+  const rows = items.map(e => {
+    const tr = document.createElement('tr');
+    const style = document.createElement('td');
+    const title = document.createElement('strong'); title.textContent = e.name || e.id;
+    const identifier = document.createElement('div'); identifier.className = 'sub'; identifier.style.margin = '2px 0 0'; identifier.textContent = e.id;
+    style.append(title, identifier);
+    const srcCell = document.createElement('td');
+    srcCell.innerHTML = `<code>${esc(e.source_engine)}</code><div class="sub" style="margin:2px 0 0;font-size:0.78rem;">${esc(e.license || '')}</div>`;
+    const st = document.createElement('td');
+    const chip = document.createElement('span');
+    chip.className = 'chip ' + (e.status === 'verified_mp4' ? 'chip-ok' : e.status === 'excluded_trademark' ? 'chip-warn' : '');
+    chip.textContent = STATUS[e.status] || e.status;
+    st.append(chip);
+    const demo = document.createElement('td');
+    const g = STYLES.find(s => s.id === e.demo_id || (e.video && s.video === e.video));
+    if (g && e.status === 'verified_mp4') {
+      const b = document.createElement('button'); b.className = 'pill'; b.textContent = 'Play'; b.onclick = () => openModal(g.id); demo.append(b);
+    } else { demo.textContent = '—'; }
+    tr.append(style, srcCell, st, demo);
+    return tr;
+  });
+  document.getElementById('catalogBody').replaceChildren(...rows);
+}
+
 function openModal(id) {
   const s = STYLES.find(x => x.id === id);
   if (!s) return;
   const videoHtml = s.video
-    ? `<video controls playsinline poster="${s.thumb}" src="${s.video}">${s.vtt ? `<track kind="captions" src="${s.vtt}" srclang="en" label="English" />` : ''}</video>`
-    : `<img src="${s.gif || s.thumb}" style="width:100%;border-radius:10px;" alt="${s.name}" />`;
+    ? `<video controls playsinline poster="${esc(s.thumb)}" src="${esc(s.video)}">${s.vtt ? `<track kind="captions" src="${esc(s.vtt)}" srclang="en" label="English" />` : ''}</video>`
+    : `<img src="${esc(s.gif || s.thumb)}" style="width:100%;border-radius:10px;" alt="${esc(s.name)}" />`;
   document.getElementById('modalBody').innerHTML = `
     <button class="close-btn" onclick="closeModal()">Close ✕</button>
-    <span class="cat">${s.cat} • ${s.engine_mode}</span>
-    <h2 style="margin:6px 0 12px;">${s.name}</h2>
+    <span class="cat">${esc(s.cat)} • ${esc(s.engine_mode)}</span>
+    <h2 style="margin:6px 0 12px;">${esc(s.name)}</h2>
     ${videoHtml}
-    ${s.audio_note ? `<p class="sub">${s.audio_note}</p>` : ''}
     <p style="margin:12px 0 6px;"><strong>Example Creation Prompt:</strong></p>
-    <pre>${s.prompt}</pre>
-    <p style="margin:12px 0 6px;"><strong>Verified Render Specifications & Measured Performance:</strong></p>
+    <pre>${esc(s.prompt)}</pre>
+    <p style="margin:12px 0 6px;"><strong>Verified Render Specifications &amp; Measured Performance:</strong></p>
     <div class="meta-row" style="margin-bottom:10px;">
-      <span class="chip">Engine: ${s.engine}</span>
-      <span class="chip">Resolution: ${s.res}</span>
-      <span class="chip">Duration: ${s.dur}</span>
-      <span class="chip">Hardware: ${s.hw}</span>
-      <span class="chip">Size: ${s.size || 'n/a'}</span>
-      <span class="chip">A/V Δ: ${s.av_delta ?? '0.0'}s</span>
+      <span class="chip">Engine: ${esc(s.engine)}</span>
+      <span class="chip">Resolution: ${esc(s.res)}</span>
+      <span class="chip">Duration: ${esc(s.dur)}</span>
+      <span class="chip">Hardware: ${esc(s.hw)}</span>
+      <span class="chip">Size: ${esc(s.size || 'n/a')}</span>
+      <span class="chip">A/V Δ: ${esc(s.av_delta ?? '0.0')}s</span>
     </div>
-    <p style="margin:12px 0 6px;"><strong>Editable Source & Render Command:</strong></p>
-    <pre>Source: ${s.source}\nCommand: ${s.cmd}</pre>
-    ${s.qa ? `<p><strong>QA Contact Sheet:</strong> <a href="${s.qa}" target="_blank">Open 8-frame inspection sheet</a></p>` : ''}
+    <p style="margin:12px 0 6px;"><strong>Editable Source &amp; Render Command:</strong></p>
+    <pre>Source: ${esc(s.source)}\nCommand: ${esc(s.cmd)}</pre>
+    ${s.qa ? `<p><strong>QA Contact Sheet:</strong> <a href="${esc(s.qa)}" target="_blank">Open 8-frame inspection sheet</a></p>` : ''}
   `;
   document.getElementById('modal').classList.add('open');
 }
@@ -249,32 +411,39 @@ function closeModal() {
 async function init() {
   try { STYLES = await (await fetch('gallery/data/gallery_index.json')).json(); } catch(e) { STYLES = []; }
   try { MATRIX = await (await fetch('gallery/data/coverage_matrix.json')).json(); } catch(e) { MATRIX = null; }
-  try { CATALOG = await (await fetch('gallery/data/unified_catalog.json')).json(); } catch(e) { CATALOG = null; }
-  if (CATALOG) {
-    for (const key of Object.keys(CATALOG.summary.by_status)) {
+  try { UP_AUDIT = await (await fetch('gallery/data/upstream_230_audit.json')).json(); } catch(e) { UP_AUDIT = {}; }
+  try { UP_VIDEOS = await (await fetch('gallery/upstream_demos/audit_videos.json')).json(); } catch(e) { UP_VIDEOS = []; }
+  try {
+    CATALOG = await (await fetch('gallery/data/unified_catalog.json')).json();
+    for (const key of Object.keys(CATALOG.summary.by_status || {})) {
       const opt = document.createElement('option'); opt.value = key; opt.textContent = STATUS[key] || key;
       document.getElementById('catalogStatus').append(opt);
     }
-  }
-  renderStats(); renderPills(); renderGrid(); renderCatalog();
+    const srcs = [...new Set((CATALOG.entries || []).map(e => e.source_engine))].sort();
+    for (const src of srcs) {
+      const opt = document.createElement('option'); opt.value = src; opt.textContent = src;
+      document.getElementById('catalogSource').append(opt);
+    }
+  } catch(e) { CATALOG = null; }
+
+  renderStats(); renderPills(); renderGrid(); renderUpstreamVideos(); renderUpstreamTable(); renderCatalog();
   if (MATRIX) {
     document.getElementById('matrixBody').innerHTML = MATRIX.families.map(f => `
       <tr>
-        <td><strong>${f.label}</strong></td>
-        <td>${f.researched_entries}</td>
-        <td><code>${f.engine}</code></td>
-        <td><code>${f.engine_mode}</code></td>
-        <td><code>${f.status}</code></td>
-        <td style="color:var(--muted);">${f.notes}</td>
+        <td><strong>${esc(f.label)}</strong></td>
+        <td>${esc(f.researched_entries)}</td>
+        <td><code>${esc(f.engine)}</code></td>
+        <td><code>${esc(f.engine_mode)}</code></td>
+        <td><code>${esc(f.status)}</code></td>
+        <td style="color:var(--muted);">${esc(f.notes)}</td>
       </tr>
     `).join('');
   }
 }
 
-document.getElementById('search').addEventListener('input', renderGrid);
-document.getElementById('modeFilter').addEventListener('change', renderGrid);
-document.getElementById('catalogSearch').addEventListener('input', renderCatalog);
-document.getElementById('catalogStatus').addEventListener('change', renderCatalog);
+['search','modeFilter'].forEach(id => document.getElementById(id).addEventListener('input', renderGrid));
+['upSearch','upEngine','upClass'].forEach(id => document.getElementById(id).addEventListener('input', renderUpstreamTable));
+['catalogSearch','catalogSource','catalogStatus'].forEach(id => document.getElementById(id).addEventListener('input', renderCatalog));
 init();
 </script>
 </body>
