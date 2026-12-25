@@ -24,8 +24,8 @@ python3 -m eratrace doctor
 ### Windows (WSL2 Recommended)
 Use WSL2 Ubuntu with the Linux commands above.
 
-### Optional: Isolated 5-Repo JS Runtime (All 5 Core MIT Upstream Engines)
-Fresh clones omit `engines_upstream/_runtime/` (gitignored for license hygiene). To run all 5 isolated MIT upstream engines (`explainer-video`, `stickman-video-director`, `claude-animation-skills`, `lemo-opuscar`, `code-cartoon-skill`) identically offline:
+### Optional: Isolated JS Runtime (All 5 EraTrace Native Suites)
+Fresh clones omit `engines_upstream/_runtime/` (gitignored for license hygiene). To run all 5 built-in EraTrace suites (**Explainer**, **Stickman**, **Motion**, **Cinema**, **Cartoon**) identically offline:
 ```bash
 bash scripts/setup_runtime.sh
 # Or manually:

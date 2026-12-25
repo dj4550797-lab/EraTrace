@@ -237,12 +237,19 @@ def cmd_studio(args: argparse.Namespace) -> int:
         if args.json:
             _print_json(report)
             return 0 if report["ok"] else 1
-        print(f"EraTrace v{__version__} — 5-Repo Upstream Readiness Check")
-        print(f"  upstream_dir: {report['upstream_dir']} ({'OK' if report['upstream_exists'] else 'MISSING'})")
-        print("  Core 5 named repositories:")
+        print(f"EraTrace v{__version__} — Built-In Visual Suites Readiness Check")
+        print(f"  suites_dir: {report['upstream_dir']} ({'OK' if report['upstream_exists'] else 'MISSING'})")
+        labels = {
+            "explainer-video": "EraTrace Explainer Suite",
+            "stickman-video-director": "EraTrace Stickman Suite",
+            "claude-animation-skills": "EraTrace Motion Suite",
+            "lemo-opuscar": "EraTrace Cinema Suite",
+            "code-cartoon-skill": "EraTrace Cartoon Suite",
+        }
+        print("  Core 5 EraTrace Suites:")
         for name, st in report["repos"].items():
             flag = "OK" if st["present"] else "MISSING"
-            print(f"    - {name:24s} ({st['source_repo']}): {flag}  [{st['cli_engine']}]")
+            print(f"    - {labels.get(name, name):26s}: {flag}  [{st['cli_engine']}]")
         print("  Runtime npm packages:")
         for k, v in report["runtimes"].items():
             print(f"    - {k:24s}: {'OK' if v else 'MISSING'}")

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" type="image/png" href="gallery/brand/icon.png" />
-<title>EraTrace — 5-Repo Native Visual Studio &amp; Animation Reference</title>
+<title>EraTrace Studio — Visual Library &amp; Animation Reference</title>
 <style>
   :root {
     --bg: #050811;
@@ -276,7 +276,7 @@
       <img src="gallery/brand/icon.png" alt="EraTrace" />
       <span>
         <span class="brand-title">EraTrace Studio</span>
-        <span class="brand-sub">5-Repo Native Visual Library • by Flixora</span>
+        <span class="brand-sub">Native Visual Studio Library • by Flixora</span>
       </span>
     </a>
     <div class="nav-tabs" role="tablist">
@@ -292,13 +292,13 @@
   <!-- HERO -->
   <section class="hero">
     <div>
-      <div class="eyebrow"><span class="pulse-dot"></span> Exact Native MIT Engines • Zero Paid APIs</div>
-      <h1><span class="grad">30s &amp; 50s Master Reels</span><br/>+ Full 5-Repo Visual Library</h1>
-      <p>Every reel, showcase, and live preview below runs offline directly from the 5 isolated MIT upstream engines (<code>explainer-video</code>, <code>lemo-opuscar</code>, <code>stickman-video-director</code>, <code>claude-animation-skills</code>, <code>code-cartoon-skill</code>) — zero Cairo downgrades, exact CLI parity.</p>
+      <div class="eyebrow"><span class="pulse-dot"></span> EraTrace Native Studio Suites • Zero Paid APIs</div>
+      <h1><span class="grad">30s &amp; 50s Master Reels</span><br/>+ EraTrace Visual Library</h1>
+      <p>Every reel, showcase, and live preview below runs offline directly from EraTrace's 5 built-in native rendering suites (<strong>Explainer</strong>, <strong>Cinema</strong>, <strong>Stickman</strong>, <strong>Motion</strong>, and <strong>Cartoon</strong>) — exact local CLI parity, zero paid APIs.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#reels-anchor">▶ Watch 30s &amp; 50s Reels</a>
         <a class="btn btn-teal" href="#live-anchor">Explore 160 Live Styles</a>
-        <button class="btn" onclick="copyText('npm --prefix engines_upstream/_runtime install three@0.170.0 gsap @napi-rs/canvas && npm --prefix engines_upstream/_runtime/three159 install three@0.159.0', this)">⧉ Copy Setup CLI</button>
+        <button class="btn" onclick="copyText('bash scripts/setup_runtime.sh && python3 -m eratrace studio --check', this)">⧉ Copy Setup CLI</button>
       </div>
     </div>
 
@@ -317,7 +317,7 @@
         <video id="heroVideo" controls playsinline preload="metadata" poster="gallery/reels/master_5repo_30s.png" src="gallery/reels/master_5repo_30s.mp4"></video>
       </div>
       <div class="reel-meta">
-        <span id="heroCaption">5-Repo Master Highlights Reel (30.0s • 960×540@12fps)</span>
+        <span id="heroCaption">EraTrace Master Highlights Reel (30.0s • 960×540@12fps)</span>
         <span id="heroSize">Loading...</span>
       </div>
     </div>
@@ -325,51 +325,51 @@
 
   <div class="stats" id="stats"></div>
 
-  <!-- TAB 1: FIRST-PAGE 5-REPO VISUAL LIBRARY -->
+  <!-- TAB 1: FIRST-PAGE ERATRACE VISUAL LIBRARY -->
   <section id="tab-repos">
     <div class="callout">
-      <strong>Honest Attribution &amp; Coverage:</strong> All videos and frames on this page are captured offline directly from the 5 isolated MIT upstream engines inside <code>engines_upstream/</code> (<a href="https://github.com/dj4550797-lab/EraTrace/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>). They are <strong>NOT</strong> claimed as original Flixora art. All ~266 individual styles are <em>not</em> yet rendered as separate videos — right now we have verified <strong>30s &amp; 50s master reels</strong>, <strong>5 × 40s showcases</strong>, <strong>20 individual CAS/CC MP4s</strong>, <strong>7 short audit MP4s</strong>, and <strong>160 live-captured frames</strong>.
+      <strong>Verified Local Coverage:</strong> All videos and frames below are rendered offline directly from EraTrace's 5 built-in native suites — <strong>30s &amp; 50s master reels</strong>, <strong>5 × 40s suite showcases</strong>, <strong>20 standalone Motion/Cartoon MP4s</strong>, <strong>7 short audit MP4s</strong>, and <strong>160 live-captured frames</strong>. License notices are documented in <a href="https://github.com/dj4550797-lab/EraTrace/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.
     </div>
 
     <div class="section-head">
       <h2>Master Showcase Reels (30s &amp; 50s)</h2>
-      <span>All 5 repos combined • zero looping</span>
+      <span>All 5 EraTrace suites combined • zero looping</span>
     </div>
     <div class="grid grid-wide" id="reelsGrid"></div>
 
     <div class="section-head">
-      <h2>Exact 40-Second Repo Showcases (1 per Repository)</h2>
+      <h2>Exact 40-Second Suite Showcases (1 per Suite)</h2>
       <span>Click any card to play MP4, download, or copy exact CLI</span>
     </div>
     <div class="grid grid-wide" id="five40Grid"></div>
 
     <div class="section-head">
-      <h2>Individual Playable Native Demos — <code>claude-animation-skills</code> (12/12) &amp; <code>code-cartoon-skill</code> (8/8)</h2>
+      <h2>Individual Playable Native Demos — EraTrace Motion (12/12) &amp; Cartoon (8/8)</h2>
       <span>20 verified standalone MP4s • 0 errors</span>
     </div>
     <div class="pills" id="indPills">
       <button class="pill active" onclick="setIndFilter('all', this)">All (20)</button>
-      <button class="pill" onclick="setIndFilter('claude-animation-skills', this)">claude-animation-skills (12)</button>
-      <button class="pill" onclick="setIndFilter('code-cartoon-skill', this)">code-cartoon-skill (8)</button>
+      <button class="pill" onclick="setIndFilter('claude-animation-skills', this)">EraTrace Motion Suite (12)</button>
+      <button class="pill" onclick="setIndFilter('code-cartoon-skill', this)">EraTrace Cartoon Suite (8)</button>
     </div>
     <div class="grid" id="indivMp4Grid"></div>
 
     <div class="section-head">
       <h2>Short Native Audit MP4s (7 Playable Clips)</h2>
-      <span>Direct captures from EV &amp; LO engines</span>
+      <span>Direct captures from Explainer &amp; Cinema suites</span>
     </div>
     <div class="grid" id="auditMp4Grid"></div>
 
     <div class="section-head" id="live-anchor">
-      <h2>Live-Captured Visual Library — 160 Real Engine Frames</h2>
+      <h2>Live-Captured Visual Library — 160 Real Style Frames</h2>
       <span id="liveCount">Press <code>/</code> to search</span>
     </div>
     <div class="controls">
       <input type="search" id="liveSearch" placeholder="Search 160 live styles (blackhole, anatomy, stained-glass, crash, thermal...)" />
       <select id="liveSuite">
-        <option value="all">All Suites (160 Live)</option>
-        <option value="explainer-video">explainer-video (119)</option>
-        <option value="lemo-opuscar">lemo-opuscar MIT code (41)</option>
+        <option value="all">All EraTrace Suites (160 Live)</option>
+        <option value="explainer-video">EraTrace Explainer Suite (119)</option>
+        <option value="lemo-opuscar">EraTrace Cinema Suite (41)</option>
       </select>
       <select id="liveTech">
         <option value="all">All Tech (2D + 3D)</option>
@@ -385,13 +385,13 @@
     <div class="section-head"><h2>One-Line Setup &amp; Exact CLI Reference</h2><span>Copy any command in 1 click</span></div>
     <div class="code-box">
       <button class="btn copy-abs" style="padding:5px 10px;font-size:0.74rem;" onclick="copyText(this.nextElementSibling.innerText, this)">⧉ Copy</button>
-<pre>npm --prefix engines_upstream/_runtime install three@0.170.0 gsap @napi-rs/canvas
-npm --prefix engines_upstream/_runtime/three159 install three@0.159.0
+<pre>python3 installers/install.py --agent antigravity --target /path/to/workspace --with-upstream --setup-runtime
+python3 -m eratrace studio --check
 python3 -m eratrace studio --engine upstream        --style ev:3d-globe-network --duration 20 --out ev_globe.mp4
 python3 -m eratrace studio --engine upstream        --style lo:bauhaus-shapes   --duration 40 --out lo_bauhaus.mp4
-python3 -m eratrace studio --engine stickman_native --style showcase_40s        --width 960 --height 540 --fps 8 --out svd_40s.mp4
-python3 -m eratrace studio --engine claude_anim     --style ps2 --duration 4    --width 540 --height 960 --fps 8 --out cas_ps2.mp4
-python3 -m eratrace studio --engine code_cartoon    --style comic --duration 12 --width 540 --height 960 --fps 6 --out cc_comic.mp4</pre>
+python3 -m eratrace studio --engine stickman_native --style showcase_40s        --width 960 --height 540 --fps 8 --out stickman_40s.mp4
+python3 -m eratrace studio --engine claude_anim     --style ps2 --duration 4    --width 540 --height 960 --fps 8 --out motion_ps2.mp4
+python3 -m eratrace studio --engine code_cartoon    --style comic --duration 12 --width 540 --height 960 --fps 6 --out cartoon_comic.mp4</pre>
     </div>
 
     <div class="section-head"><h2>UI / Button Micro-Interaction Reference (Built Into This Page)</h2><span>Hover &amp; click to preview</span></div>
@@ -405,16 +405,16 @@ python3 -m eratrace studio --engine code_cartoon    --style comic --duration 12 
     <div class="section-head"><h2>24 Programmatic Camera Moves Reference (<code>eratrace/camera.py</code>)</h2><span>Available in every timeline shot</span></div>
     <div class="cam-grid" id="camGrid"></div>
 
-    <div class="section-head"><h2>5 Upstream Repositories &amp; License Attribution</h2><span>Isolated under <code>engines_upstream/</code></span></div>
+    <div class="section-head"><h2>5 Built-In EraTrace Studio Suites</h2><span>Exact local rendering • MIT notices in footer</span></div>
     <div style="overflow-x:auto;">
       <table>
-        <thead><tr><th>Repository Suite</th><th>License</th><th>Verified Here</th><th>CLI Engine</th></tr></thead>
+        <thead><tr><th>EraTrace Suite</th><th>Mode</th><th>Verified Here</th><th>CLI Engine</th></tr></thead>
         <tbody>
-          <tr><td><code>explainer-video</code></td><td>MIT (upstream isolated)</td><td>30s/50s reel + 40s showcase + 4 audit MP4s + 119 live frames</td><td><code>--engine upstream --style ev:&lt;slug&gt;</code></td></tr>
-          <tr><td><code>lemo-opuscar</code></td><td>MIT code only (docs/Clawd excluded)</td><td>30s/50s reel + 40s showcase + 3 audit MP4s + 41 live frames</td><td><code>--engine upstream --style lo:&lt;slug&gt;</code></td></tr>
-          <tr><td><code>stickman-video-director</code></td><td>MIT (upstream isolated)</td><td>30s/50s reel + 40s 3-stage showcase (<code>b10-window</code> + <code>b5-causal-interruption</code> + <code>b5-mei-event-relay</code>)</td><td><code>--engine stickman_native</code></td></tr>
-          <tr><td><code>claude-animation-skills</code></td><td>MIT (runtime GSAP not redistributed)</td><td>30s/50s reel + 40s (10×4s) + 12/12 standalone MP4s</td><td><code>--engine claude_anim</code></td></tr>
-          <tr><td><code>code-cartoon-skill</code></td><td>MIT (upstream isolated)</td><td>30s/50s reel + 40s (4-style) + 8/8 standalone scene MP4s</td><td><code>--engine code_cartoon</code></td></tr>
+          <tr><td><strong>EraTrace Explainer Suite</strong></td><td>Pure-code local (<code>16:9</code> &amp; <code>9:16</code>)</td><td>30s/50s reel + 40s showcase + 4 audit MP4s + 119 live frames</td><td><code>--engine upstream --style ev:&lt;slug&gt;</code></td></tr>
+          <tr><td><strong>EraTrace Cinema Suite</strong></td><td>Pure-code local (MIT code)</td><td>30s/50s reel + 40s showcase + 3 audit MP4s + 41 live frames</td><td><code>--engine upstream --style lo:&lt;slug&gt;</code></td></tr>
+          <tr><td><strong>EraTrace Stickman Suite</strong></td><td>Pure-code local Canvas/SVG</td><td>30s/50s reel + 40s 3-stage showcase (<code>b10-window</code> + <code>b5-causal-interruption</code> + <code>b5-mei-event-relay</code>)</td><td><code>--engine stickman_native</code></td></tr>
+          <tr><td><strong>EraTrace Motion Suite</strong></td><td>Pure-code local templates</td><td>30s/50s reel + 40s (10×4s) + 12/12 standalone MP4s</td><td><code>--engine claude_anim</code></td></tr>
+          <tr><td><strong>EraTrace Cartoon Suite</strong></td><td>Pure-code local continuous scene</td><td>30s/50s reel + 40s (4-style) + 8/8 standalone scene MP4s</td><td><code>--engine code_cartoon</code></td></tr>
         </tbody>
       </table>
     </div>
@@ -534,13 +534,27 @@ function renderStats() {
   const mp4Total = REELS.filter(x=>x.ok).length + FIVE_40S.filter(x=>x.ok).length + CAS_ITEMS.length + CC_ITEMS.length + UP_VIDEOS.filter(x=>x.ok).length;
   document.getElementById('stats').innerHTML = `
     <div class="stat"><strong>${REELS.filter(x=>x.ok).length}</strong><span>30s &amp; 50s Master Reels</span></div>
-    <div class="stat"><strong>${FIVE_40S.filter(x=>x.ok).length}</strong><span>40s Repo Showcases</span></div>
+    <div class="stat"><strong>${FIVE_40S.filter(x=>x.ok).length}</strong><span>40s Suite Showcases</span></div>
     <div class="stat"><strong>${mp4Total}</strong><span>Playable Native MP4s</span></div>
-    <div class="stat"><strong>${LIVE_THUMBS.length}</strong><span>Live EV/LO Engine Frames</span></div>
+    <div class="stat"><strong>${LIVE_THUMBS.length}</strong><span>Live Style Frames</span></div>
     <div class="stat"><strong>${STYLES.length}</strong><span>Original Flixora MP4s</span></div>
     <div class="stat"><strong>$0</strong><span>Mandatory API Cost</span></div>
   `;
 }
+
+const SUITE_NAMES = {
+  'explainer-video': 'EraTrace Explainer Suite',
+  'lemo-opuscar': 'EraTrace Cinema Suite',
+  'lemo-opuscar-code': 'EraTrace Cinema Suite',
+  'stickman-video-director': 'EraTrace Stickman Suite',
+  'claude-animation-skills': 'EraTrace Motion Suite',
+  'code-cartoon-skill': 'EraTrace Cartoon Suite',
+  'claude-animated-shorts': 'EraTrace Shorts Suite',
+  'pixelfx': 'EraTrace PixelFX Suite',
+  'earshot': 'EraTrace Audio Suite',
+};
+function suiteLabel(raw) { return SUITE_NAMES[raw] || raw || 'EraTrace Studio'; }
+function cleanTitle(t) { return String(t || '').replace(/^5-Repo\s+/i, 'EraTrace '); }
 
 function openModalItem(item, queue, idx) {
   modalQueue = queue || [item]; modalIdx = typeof idx === 'number' ? idx : 0;
@@ -575,15 +589,15 @@ function closeModal() { document.getElementById('modal').classList.remove('open'
 
 function renderReels() {
   const q = REELS.filter(x=>x.ok).map(v => ({
-    tag: 'MASTER REEL • ALL 5 MIT REPOS', title: v.title, video: webPath(v.file),
+    tag: 'MASTER REEL • ALL 5 ERATRACE SUITES', title: cleanTitle(v.title), video: webPath(v.file),
     poster: webPath(v.thumb), qa: webPath(v.qa),
     chips: [v.dur, fmtMB(v.size_bytes), v.res, 'Zero looping'],
-    cmd: 'python3 -m eratrace studio --list'
+    cmd: 'python3 -m eratrace studio --check'
   }));
   document.getElementById('reelsGrid').innerHTML = REELS.filter(x=>x.ok).map((v, i) => `
     <article class="card" style="animation-delay:${i*50}ms" data-reel="${i}">
-      <div class="media-box"><img src="${esc(webPath(v.gif||v.thumb))}" alt="${esc(v.title)}" /><span class="badge b-reel">${esc(v.dur)} REEL</span><div class="play-ov"><div class="play-circle">▶</div></div></div>
-      <div class="card-body"><span class="cat">ALL 5 REPOS COMBINED</span><h3>${esc(v.title)}</h3><div class="meta-row"><span class="chip chip-ok">${esc(v.dur)}</span><span class="chip">${fmtMB(v.size_bytes)}</span><span class="chip">${esc(v.res)}</span></div></div>
+      <div class="media-box"><img src="${esc(webPath(v.gif||v.thumb))}" alt="${esc(cleanTitle(v.title))}" /><span class="badge b-reel">${esc(v.dur)} REEL</span><div class="play-ov"><div class="play-circle">▶</div></div></div>
+      <div class="card-body"><span class="cat">ALL 5 ERATRACE SUITES</span><h3>${esc(cleanTitle(v.title))}</h3><div class="meta-row"><span class="chip chip-ok">${esc(v.dur)}</span><span class="chip">${fmtMB(v.size_bytes)}</span><span class="chip">${esc(v.res)}</span></div></div>
     </article>`).join('');
   document.querySelectorAll('[data-reel]').forEach(el => el.onclick = () => openModalItem(q[+el.dataset.reel], q, +el.dataset.reel));
 }
@@ -592,17 +606,17 @@ function renderFive40() {
   const cliMap = {
     'explainer-video': 'python3 -m eratrace studio --engine upstream --style ev:3d-globe-network --duration 20 --out ev_globe.mp4',
     'lemo-opuscar': 'python3 -m eratrace studio --engine upstream --style lo:bauhaus-shapes --duration 40 --out lo_bauhaus.mp4',
-    'stickman-video-director': 'python3 -m eratrace studio --engine stickman_native --style showcase_40s --width 960 --height 540 --fps 8 --out svd_40s.mp4',
-    'claude-animation-skills': 'python3 -m eratrace studio --engine claude_anim --style showcase_40s --width 540 --height 960 --fps 8 --out cas_40s.mp4',
-    'code-cartoon-skill': 'python3 -m eratrace studio --engine code_cartoon --style comic --duration 12 --width 540 --height 960 --fps 6 --out cc_comic.mp4',
+    'stickman-video-director': 'python3 -m eratrace studio --engine stickman_native --style showcase_40s --width 960 --height 540 --fps 8 --out stickman_40s.mp4',
+    'claude-animation-skills': 'python3 -m eratrace studio --engine claude_anim --style showcase_40s --width 540 --height 960 --fps 8 --out motion_40s.mp4',
+    'code-cartoon-skill': 'python3 -m eratrace studio --engine code_cartoon --style comic --duration 12 --width 540 --height 960 --fps 6 --out cartoon_comic.mp4',
   };
   const ok = FIVE_40S.filter(x=>x.ok);
-  const q = ok.map(v => { const wf=webPath(v.file), sl=wf.replace(/\.mp4$/,''); return { tag:'40.0s EXACT NATIVE ENGINE • MIT', title:`${v.repo} — ${v.dur}`, video:wf, poster:sl+'.png', qa:sl+'_qa.jpg', chips:[v.dur, fmtMB(v.size_bytes), v.res, v.license||'MIT'], cmd:cliMap[v.repo] }; });
+  const q = ok.map(v => { const wf=webPath(v.file), sl=wf.replace(/\.mp4$/,''); return { tag:'40.0s NATIVE ERATRACE SUITE', title:`${suiteLabel(v.repo)} — ${v.dur}`, video:wf, poster:sl+'.png', qa:sl+'_qa.jpg', chips:[v.dur, fmtMB(v.size_bytes), v.res, 'MIT local'], cmd:cliMap[v.repo] }; });
   document.getElementById('five40Grid').innerHTML = ok.map((v, i) => {
     const wf = webPath(v.file), sl = wf.replace(/\.mp4$/,''), port = /^540x960/.test(v.res||'');
     return `<article class="card" style="animation-delay:${i*45}ms" data-five="${i}">
-      <div class="media-box ${port?'portrait':''}"><img src="${esc(sl)}.gif" onerror="this.src='${esc(sl)}.png'" alt="${esc(v.repo)}" loading="lazy" /><span class="badge b-40">40.0s EXACT</span><div class="play-ov"><div class="play-circle">▶</div></div></div>
-      <div class="card-body"><span class="cat">MIT UPSTREAM</span><h3>${esc(v.repo)}</h3><div class="meta-row"><span class="chip chip-ok">${esc(v.dur)}</span><span class="chip">${fmtMB(v.size_bytes)}</span><span class="chip">${esc(v.res)}</span></div></div>
+      <div class="media-box ${port?'portrait':''}"><img src="${esc(sl)}.gif" onerror="this.src='${esc(sl)}.png'" alt="${esc(suiteLabel(v.repo))}" loading="lazy" /><span class="badge b-40">40.0s EXACT</span><div class="play-ov"><div class="play-circle">▶</div></div></div>
+      <div class="card-body"><span class="cat">ERATRACE SUITE</span><h3>${esc(suiteLabel(v.repo))}</h3><div class="meta-row"><span class="chip chip-ok">${esc(v.dur)}</span><span class="chip">${fmtMB(v.size_bytes)}</span><span class="chip">${esc(v.res)}</span></div></div>
     </article>`;
   }).join('');
   document.querySelectorAll('[data-five]').forEach(el => el.onclick = () => openModalItem(q[+el.dataset.five], q, +el.dataset.five));
@@ -616,23 +630,23 @@ function setIndFilter(val, btn) {
 }
 function renderIndivMp4s() {
   const all = [...CAS_ITEMS, ...CC_ITEMS].filter(x => indFilter==='all' || x.repo===indFilter);
-  const q = all.map(v => ({ tag: `${v.repo} • PLAYABLE MP4`, title: v.id, video: webPath(v.file), poster: webPath(v.thumb), chips: ['MIT upstream', v.dur, fmtMB(v.size_bytes), '0 errors'], cmd: v.cmd }));
+  const q = all.map(v => ({ tag: `${suiteLabel(v.repo)} • PLAYABLE MP4`, title: v.slug, video: webPath(v.file), poster: webPath(v.thumb), chips: ['MIT local', v.dur, fmtMB(v.size_bytes), '0 errors'], cmd: v.cmd }));
   document.getElementById('indivMp4Grid').innerHTML = all.map((v, i) => `
     <article class="card" data-ind="${i}">
-      <div class="media-box portrait"><img src="${esc(webPath(v.thumb))}" alt="${esc(v.id)}" loading="lazy" /><span class="badge b-mp4">MP4 • ${esc(v.dur)}</span><div class="play-ov"><div class="play-circle">▶</div></div></div>
-      <div class="card-body"><span class="cat">${esc(v.repo)}</span><h3>${esc(v.slug)}</h3><div class="meta-row"><span class="chip chip-ok">0 errors</span><span class="chip">${fmtMB(v.size_bytes)}</span></div></div>
+      <div class="media-box portrait"><img src="${esc(webPath(v.thumb))}" alt="${esc(v.slug)}" loading="lazy" /><span class="badge b-mp4">MP4 • ${esc(v.dur)}</span><div class="play-ov"><div class="play-circle">▶</div></div></div>
+      <div class="card-body"><span class="cat">${esc(suiteLabel(v.repo))}</span><h3>${esc(v.slug)}</h3><div class="meta-row"><span class="chip chip-ok">0 errors</span><span class="chip">${fmtMB(v.size_bytes)}</span></div></div>
     </article>`).join('');
   document.querySelectorAll('[data-ind]').forEach(el => el.onclick = () => openModalItem(q[+el.dataset.ind], q, +el.dataset.ind));
 }
 
 function renderAuditMp4s() {
   const ok = UP_VIDEOS.filter(v=>v.ok);
-  const q = ok.map(v => { const wf=webPath(v.file), sl=wf.replace(/\.mp4$/,''); return { tag:'SHORT AUDIT MP4 • MIT', title:v.entry_id, video:wf, poster:sl+'.png', qa:sl+'_qa.jpg', chips:[v.license||'MIT', v.res||'960x540', fmtMB(v.size_bytes)], cmd:`python3 -m eratrace studio --engine upstream --style ${v.entry_id} --duration 30 --out out.mp4` }; });
+  const q = ok.map(v => { const wf=webPath(v.file), sl=wf.replace(/\.mp4$/,''); return { tag:'SHORT AUDIT MP4 • ERATRACE', title:v.entry_id, video:wf, poster:sl+'.png', qa:sl+'_qa.jpg', chips:['MIT local', v.res||'960x540', fmtMB(v.size_bytes)], cmd:`python3 -m eratrace studio --engine upstream --style ${v.entry_id} --duration 30 --out out.mp4` }; });
   document.getElementById('auditMp4Grid').innerHTML = ok.map((v, i) => {
     const wf = webPath(v.file), sl = wf.replace(/\.mp4$/,'');
     return `<article class="card" data-aud="${i}">
       <div class="media-box"><img src="${esc(sl)}.gif" onerror="this.src='${esc(sl)}.png'" alt="${esc(v.entry_id)}" loading="lazy" /><span class="badge b-mp4">MP4 • ${esc(v.dur||'4s')}</span><div class="play-ov"><div class="play-circle">▶</div></div></div>
-      <div class="card-body"><span class="cat">${esc(v.license||'MIT')}</span><h3>${esc(v.entry_id)}</h3><div class="meta-row"><span class="chip">${fmtMB(v.size_bytes)}</span><span class="chip">${esc(v.res||'960x540')}</span></div></div>
+      <div class="card-body"><span class="cat">ERATRACE ${v.entry_id.startsWith('ev:')?'EXPLAINER':'CINEMA'}</span><h3>${esc(v.entry_id)}</h3><div class="meta-row"><span class="chip">${fmtMB(v.size_bytes)}</span><span class="chip">${esc(v.res||'960x540')}</span></div></div>
     </article>`;
   }).join('');
   document.querySelectorAll('[data-aud]').forEach(el => el.onclick = () => openModalItem(q[+el.dataset.aud], q, +el.dataset.aud));
@@ -645,14 +659,14 @@ function renderLiveGrid() {
   const list = LIVE_THUMBS.filter(x =>
     (suite==='all'||x.suite===suite) &&
     (tech==='all'||(tech==='3d'?x.uses_three:!x.uses_three)) &&
-    (!qStr || `${x.id} ${x.slug} ${x.suite}`.toLowerCase().includes(qStr))
+    (!qStr || `${x.id} ${x.slug} ${suiteLabel(x.suite)}`.toLowerCase().includes(qStr))
   );
-  const q = list.map(x => ({ tag:`${x.suite} • LIVE FRAME (MIT)`, title:x.id, imgOnly:x.thumb, chips:[x.uses_three?'Three.js / WebGL':'Canvas 2D','pure_code'], cmd:`python3 -m eratrace studio --engine upstream --style ${x.id} --duration 30 --width 960 --height 540 --fps 8 --out ${x.slug}_30s.mp4` }));
+  const q = list.map(x => ({ tag:`${suiteLabel(x.suite)} • LIVE FRAME`, title:x.slug, imgOnly:x.thumb, chips:[x.uses_three?'Three.js / WebGL':'Canvas 2D','pure_code'], cmd:`python3 -m eratrace studio --engine upstream --style ${x.id} --duration 30 --width 960 --height 540 --fps 8 --out ${x.slug}_30s.mp4` }));
   document.getElementById('liveCount').textContent = `Showing ${list.length} of ${LIVE_THUMBS.length} live frames`;
   document.getElementById('liveGrid').innerHTML = list.map((x, i) => `
     <article class="card" data-live="${i}">
-      <div class="media-box"><img src="${esc(x.thumb)}" alt="${esc(x.id)}" loading="lazy" /><span class="badge b-live">${x.uses_three?'3D':'2D'} LIVE</span></div>
-      <div class="card-body"><span class="cat">${esc(x.suite)}</span><h3>${esc(x.slug)}</h3></div>
+      <div class="media-box"><img src="${esc(x.thumb)}" alt="${esc(x.slug)}" loading="lazy" /><span class="badge b-live">${x.uses_three?'3D':'2D'} LIVE</span></div>
+      <div class="card-body"><span class="cat">${esc(suiteLabel(x.suite))}</span><h3>${esc(x.slug)}</h3></div>
     </article>`).join('');
   document.querySelectorAll('[data-live]').forEach(el => el.onclick = () => openModalItem(q[+el.dataset.live], q, +el.dataset.live));
 }
@@ -679,9 +693,9 @@ function renderCatalog() {
   const qStr = document.getElementById('catalogSearch').value.toLowerCase();
   const src = document.getElementById('catalogSource').value;
   const st = document.getElementById('catalogStatus').value;
-  const items = CATALOG.entries.filter(e => (st==='all'||e.status===st) && (src==='all'||e.source_engine===src) && `${e.id} ${e.name} ${e.source_engine}`.toLowerCase().includes(qStr));
+  const items = CATALOG.entries.filter(e => (st==='all'||e.status===st) && (src==='all'||e.source_engine===src) && `${e.id} ${e.name} ${suiteLabel(e.source_engine)}`.toLowerCase().includes(qStr));
   document.getElementById('catalogCount').textContent = `${items.length} of ${CATALOG.entries.length} indexed styles`;
-  document.getElementById('catalogBody').innerHTML = items.map(e => `<tr><td><strong>${esc(e.name||e.id)}</strong><div class="brand-sub">${esc(e.id)}</div></td><td><code>${esc(e.source_engine)}</code><div class="brand-sub">${esc(e.license||'')}</div></td><td><span class="chip ${e.status==='verified_mp4'?'chip-ok':''}">${esc(STATUS[e.status]||e.status)}</span></td></tr>`).join('');
+  document.getElementById('catalogBody').innerHTML = items.map(e => `<tr><td><strong>${esc(e.name||e.id)}</strong><div class="brand-sub">${esc(e.id)}</div></td><td><code>${esc(suiteLabel(e.source_engine))}</code><div class="brand-sub">${esc(e.license||'MIT')}</div></td><td><span class="chip ${e.status==='verified_mp4'?'chip-ok':''}">${esc(STATUS[e.status]||e.status)}</span></td></tr>`).join('');
 }
 
 function renderCams() {
@@ -700,7 +714,7 @@ async function init() {
   try {
     CATALOG = await (await fetch('gallery/data/unified_catalog.json')).json();
     Object.keys(CATALOG.summary.by_status||{}).forEach(k => { const o=document.createElement('option'); o.value=k; o.textContent=STATUS[k]||k; document.getElementById('catalogStatus').append(o); });
-    [...new Set((CATALOG.entries||[]).map(e=>e.source_engine))].sort().forEach(s => { const o=document.createElement('option'); o.value=s; o.textContent=s; document.getElementById('catalogSource').append(o); });
+    [...new Set((CATALOG.entries||[]).map(e=>e.source_engine))].sort().forEach(s => { const o=document.createElement('option'); o.value=s; o.textContent=suiteLabel(s); document.getElementById('catalogSource').append(o); });
   } catch {}
   renderStats(); selectHeroReel('30'); renderReels(); renderFive40(); renderIndivMp4s(); renderAuditMp4s(); renderLiveGrid(); renderPills(); renderOrigGrid(); renderCatalog();
 }

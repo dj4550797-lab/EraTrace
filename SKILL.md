@@ -84,19 +84,21 @@ python3 -m eratrace qa --video my_project/out.mp4 --project my_project/project.j
 python3 -m eratrace seo --project my_project/project.json --video my_project/out.mp4
 ```
 
-## 5 Named Core Upstream Visual Engines (`engines_upstream/`)
+## 5 Built-In EraTrace Native Visual Suites
 
-Always read `references/five-repo-engines.md` and run `python3 -m eratrace studio --check` when a user asks for exact visuals from any of these 5 named MIT repositories (never silently substitute Cairo):
+Always read `references/five-repo-engines.md` and run `python3 -m eratrace studio --check` when a user asks for exact visuals from any EraTrace native suite (never silently substitute Cairo):
 
-| Name | Source Repo | CLI Engine | Verified Pure-Code / Status |
+| EraTrace Suite | CLI Engine | Exact Style Access | Verified Pure-Code / Status |
 | --- | --- | --- | --- |
-| `explainer-video` | `doorlessai/explainer-video` | `--engine upstream --style ev:<slug>` | `127/132` pure-code (`5` embedded raster); native `16:9` & `9:16` `ExplainerStage` |
-| `stickman-video-director` | `doorlessai/stickman-video-director` | `--engine stickman_native` | `b10-window` + `b5-causal-interruption` + `b5-mei-event-relay` (`@napi-rs/canvas`) |
-| `claude-animation-skills` | `artemnovitckii/claude-animation-skills` | `--engine claude_anim` | `12/13` verified (`vox` offline asset; runtime `gsap` + `three@0.170.0`) |
-| `lemo-opuscar` | `lemomo-ai/lemo-opuscar` | `--engine upstream --style lo:<slug>` | `87/98` pure-code MIT code (`CC-BY-NC-4.0` docs & Clawd excluded) |
-| `code-cartoon-skill` | `krisuuu2/code-cartoon-skill` | `--engine code_cartoon` | `8/16` CPU-fast scenes (`balloon.html`; `book`/`chrome` need GPU; `three@0.159.0`) |
+| **EraTrace Explainer Suite** | `--engine upstream --style ev:<slug>` | `3d-globe-network`, `battle-map-tactics`, `satire-punch-explainer`, `rich-vs-broke-cashflow`… | `127/132` pure-code (`5` embedded raster); native `16:9` & `9:16` `ExplainerStage` |
+| **EraTrace Stickman Suite** | `--engine stickman_native` | `showcase_40s`, `b10-window`, `b5-causal-interruption`, `b5-mei-event-relay` | Verified (`@napi-rs/canvas` + SVG) |
+| **EraTrace Motion Suite** | `--engine claude_anim` | `kurzgesagt`, `anthropic`, `dan-koe`, `graph`, `ps2`, `map-route`, `minecraft`, `roblox`, `sims`… | `12/13` verified (`vox` offline asset; runtime `gsap` + `three@0.170.0`) |
+| **EraTrace Cinema Suite** | `--engine upstream --style lo:<slug>` | `bauhaus-shapes`, `art-deco`, `crayon-world`, `cel-anime-80s`… | `87/98` pure-code MIT code (`8` local img, `2` HDR, `1` no HTML) |
+| **EraTrace Cartoon Suite** | `--engine code_cartoon` | `comic`, `pixel`, `bauhaus`, `flow`, `ascii`, `lowpoly`, `drawing`, `end` | `8/16` CPU-fast scenes (`book`/`chrome` need GPU; `three@0.159.0`) |
 
-**Custom topics & `9:16` Shorts in any repo's visual style:** Build on that repository's real native runtime (for example, `explainer-video`'s `ExplainerStage` + `motion.js` with `?aspect=9:16&capture=1&hud=0`), mux offline `espeak-ng` narration + procedural SFX from `eratrace/audio.py`, and run visual QA on the contact sheet before delivering.
+> All third-party MIT copyright and license notices remain preserved in `THIRD_PARTY_NOTICES.md` and inside each isolated suite directory.
+
+**Custom topics & `9:16` Shorts in any suite's visual style:** Build on that suite's real native runtime (for example, `ExplainerStage` + `motion.js` with `?aspect=9:16&capture=1&hud=0`), mux offline `espeak-ng` narration + procedural SFX from `eratrace/audio.py`, and run visual QA on the contact sheet before delivering.
 
 ## Progressive Reference Index
 
