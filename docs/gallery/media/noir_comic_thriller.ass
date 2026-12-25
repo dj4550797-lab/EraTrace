@@ -1,0 +1,13 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,39,&H0038D4FF,&H00FFFFFF,&H0010141A,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,2,60,60,115,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.98,Default,,0,0,0,,Rain swept past the blinds
+Dialogue: 0,0:00:04.00,0:00:07.98,Default,,0,0,0,,before the witness arrived.

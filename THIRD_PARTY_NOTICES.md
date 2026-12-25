@@ -32,6 +32,22 @@ EraTrace does **not** bundle proprietary assets, paid templates, or third-party 
 
 When rendering text and captions, EraTrace resolves open-licensed fonts already installed on the host system (such as **Noto Sans**, **DejaVu Sans**, **Liberation Sans**, or **FreeSans**). Noto fonts are licensed under the SIL Open Font License 1.1; DejaVu fonts are under the Bitstream Vera / DejaVu license. Users who supply custom fonts are responsible for ensuring they hold the rights to use and redistribute them.
 
+## Isolated Permissive Upstream Engines (`engines_upstream/`)
+
+To preserve high visual fidelity and avoid downgrading mature open-source renderers, EraTrace isolates permissive third-party executable code inside `engines_upstream/` (separate from Flixora's original `eratrace/` code), accessed via EraTrace's adapter layer (`eratrace/adapters_upstream.py` and `eratrace/unified_catalog.py`). Each subdirectory retains its original upstream `LICENSE` (and `NOTICE.md` where present). Upstream demo videos, posters, stills, and voice tracks are **not** redistributed.
+
+| Subdirectory | Upstream Source | License | Included Scope & Exclusions |
+| --- | --- | --- | --- |
+| `engines_upstream/explainer-video/` | `doorlessai/explainer-video` | **MIT** | `core/`, `styles/` (132 executable styles), `package.json`, `LICENSE`. Demo media and duplicated `docs/` excluded. |
+| `engines_upstream/stickman-video-director/` | `doorlessai/stickman-video-director` | **MIT** | `skills/directing-stickman-videos/` scripts & assets (20 style presets), `LICENSE`. Demo media & `.md` docs excluded. |
+| `engines_upstream/claude-animation-skills/` | `artemnovitckii/claude-animation-skills` | **MIT** | `kit/`, `skills/` (15 style dirs), `LICENSE`. Demo media & `.md` docs excluded. |
+| `engines_upstream/lemo-opuscar/` | `lemomo-ai/lemo-opuscar` (`Copyright (c) 2026 SecondFirst Pty Ltd, trading as LemoLab`) | **MIT (code only)** | `core/`, `tools/`, `styles/*/demo/` (98 code-only styles), `LICENSE`, `LICENSES/MIT.txt`. Strictly **excluded** per `REUSE.toml`: all `*.md` docs (`CC-BY-NC-4.0`), `prompts/`, `style_suffix.txt`, `sheets.json`, `styles/living-screencast/` (Anthropic `Clawd` + third-party trademarks), upstream demo films/stills/posters/subtitles, voice tracks, and large `CC-BY-4.0`/`CC0` asset packs. |
+| `engines_upstream/pixelfx/` | `patch-gg/pixelfx` | **MIT** | `src/` (244+ pixel-art code effects), `package.json`, `LICENSE`, `NOTICE.md`. |
+| `engines_upstream/earshot/` | `Leonxlnx/earshot` | **MIT** | `earshot/` procedural SFX synthesis code & data, `pyproject.toml`, `LICENSE`. |
+| `engines_upstream/claude-animated-shorts/` | `mromidev/claude-animated-shorts` | **MIT** | `templates/`, `LICENSE`. Demo media & `.md` docs excluded. |
+| `engines_upstream/code-cartoon-skill/` | `krisuuu2/code-cartoon-skill` | **MIT** | `example/`, `LICENSE`. Demo media & `.md` docs excluded. |
+
 ## Zero Paid APIs / Zero Telemetry
 
-EraTrace makes no network requests during production rendering, sends no telemetry, requires no API keys, and contains no automatic fallback to paid image, video, or audio generation services.
+EraTrace makes no network requests during production rendering, sends no telemetry, requires no API keys, and contains no automatic fallback to paid image, video, or audio generation services. Any optional external AI-assisted scripts present in upstream folders are disabled in strict-free mode (`pure_code`).
+

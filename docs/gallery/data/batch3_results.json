@@ -1,0 +1,65 @@
+{
+  "noir_comic_thriller": {
+    "ok": true,
+    "name": "Noir Comic Thriller",
+    "cat": "Horror & Suspense",
+    "source": "eratrace/renderer/studio_styles.py::noir_comic_thriller",
+    "prompt": "Rain swept past the blinds before the witness arrived."
+  },
+  "cel_anime_80s": {
+    "ok": true,
+    "name": "80s Cel Anime Skyline",
+    "cat": "Anime & Cartoon",
+    "source": "eratrace/renderer/studio_styles.py::cel_anime_80s",
+    "prompt": "Neon towers awakened as the harbor sun slipped below."
+  },
+  "briefing_board": {
+    "ok": true,
+    "name": "Tactical Briefing Board",
+    "cat": "Documentary & History",
+    "source": "eratrace/renderer/studio_styles.py::briefing_board",
+    "prompt": "Structured intelligence briefing cards with live progress."
+  },
+  "battle_map_tactics": {
+    "ok": true,
+    "name": "Topographic Battle Map",
+    "cat": "Maps & Space",
+    "source": "eratrace/renderer/studio_styles.py::battle_map_tactics",
+    "prompt": "Animated flanking arrows across elevation contours."
+  },
+  "ai_automation_pipeline": {
+    "ok": true,
+    "name": "AI Automation Pipeline Graph",
+    "cat": "Engineering & Tech",
+    "source": "eratrace/renderer/studio_styles.py::ai_automation_pipeline",
+    "prompt": "Live data packets traversing modular pipeline nodes."
+  },
+  "art_deco_cinema": {
+    "ok": true,
+    "name": "Art Deco Cinema Title",
+    "cat": "Motion & Editorial",
+    "source": "eratrace/renderer/studio_styles.py::art_deco_cinema",
+    "prompt": "Brushed-brass sunburst arches & shimmer sweep."
+  },
+  "bauhaus_shapes": {
+    "ok": true,
+    "name": "Bauhaus Kinetic Poster",
+    "cat": "Motion & Editorial",
+    "source": "eratrace/renderer/studio_styles.py::bauhaus_shapes",
+    "prompt": "Primary geometric choreography on archival cream stock."
+  },
+  "chalkboard_lecture": {
+    "ok": true,
+    "name": "Chalkboard Lecture Notes",
+    "cat": "Data & Math",
+    "source": "eratrace/renderer/studio_styles.py::chalkboard_lecture",
+    "prompt": "Progressive chalk handwriting with wave diagram."
+  },
+  "ascii_crt": {
+    "ok": true,
+    "name": "Phosphor ASCII CRT Terminal",
+    "cat": "Voxel, Pixel & Retro",
+    "source": "eratrace/renderer/studio_styles.py::ascii_crt",
+    "prompt": "Curved amber phosphor CRT with live typing cursor."
+  }
+}

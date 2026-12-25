@@ -11,7 +11,7 @@
     "additional_executable_presets": 57,
     "optional_ai_assisted_capabilities": 1,
     "remaining_deep_expansion_batches": "tracked_resumable",
-    "verified_demo_videos": 29,
+    "verified_demo_videos": 42,
     "engines_active_and_verified": [
       "cairo_studio",
       "three_js",
@@ -20,7 +20,9 @@
       "batch2",
       "manim",
       "blender"
-    ]
+    ],
+    "unified_catalog_entries": 315,
+    "pixelfx_code_effects": 266
   },
   "families": [
     {

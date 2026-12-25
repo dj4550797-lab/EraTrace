@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:03,980
+Curved amber phosphor CRT with
+
+2
+00:00:04,000 --> 00:00:07,980
+live typing cursor.

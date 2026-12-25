@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:01,313
+In nineteen seventy nine, three
+
+2
+00:00:01,333 --> 00:00:02,647
+archived logs recorded the exact
+
+3
+00:00:02,667 --> 00:00:03,980
+same echo.
+
+4
+00:00:04,000 --> 00:00:05,313
+Fluorescent relays flickered down the
+
+5
+00:00:05,333 --> 00:00:06,647
+empty corridor before anyone reached
+
+6
+00:00:06,667 --> 00:00:07,980
+the door.
+
+7
+00:00:08,000 --> 00:00:09,313
+One minute later, the beacon
+
+8
+00:00:09,333 --> 00:00:10,647
+vanished from both radar and
+
+9
+00:00:10,667 --> 00:00:11,980
+black-box tape.

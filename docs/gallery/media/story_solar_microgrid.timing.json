@@ -1,0 +1,24 @@
+{
+  "title": "How a Solar Microgrid Routes Power",
+  "total_duration_s": 12.0,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "duration_s": 4.0,
+      "cached": false
+    },
+    {
+      "id": "s2",
+      "start_s": 4.0,
+      "duration_s": 4.0,
+      "cached": false
+    },
+    {
+      "id": "s3",
+      "start_s": 8.0,
+      "duration_s": 4.0,
+      "cached": false
+    }
+  ]
+}

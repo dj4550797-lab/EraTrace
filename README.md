@@ -85,21 +85,31 @@ Host: Linux x86_64, 4 vCPUs, 15.64 GB RAM, CPU-only (SwiftShader software WebGL2
 
 ---
 
+## Batch 3 — Unified Visual Studio (8 Isolated MIT Upstream Suites + 3 Full 1080p@30fps Original Stories)
+
+**Batch 3** shifts EraTrace into a **unified, adapter-driven studio** combining Flixora's original engines with **8 isolated, license-verified MIT upstream executable engines** under [`engines_upstream/`](engines_upstream/) (preserving every upstream `LICENSE`/`NOTICE.md` and strictly excluding non-MIT docs, `Clawd`/trademarked demos, and upstream media — see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)):
+
+- **16 new reusable, JSON-configurable Cairo engines** ([`eratrace/renderer/studio_styles.py`](eratrace/renderer/studio_styles.py)) wired directly into the main [`pipeline.py`](eratrace/renderer/pipeline.py) timeline (narration, phoneme lip-sync, subtitles, transitions, SFX, SHA-256 resume caching, and QA): `stickman_story`, `backrooms_horror`, `noir_comic_thriller`, `cel_anime_80s`, `kurzgesagt_vector`, `archive_lighttable`, `briefing_board`, `battle_map_tactics`, `assembly_line_diagram`, `circuit_board`, `aviation_blackbox_radar`, `ai_automation_pipeline`, `art_deco_cinema`, `bauhaus_shapes`, `chalkboard_lecture`, `ascii_crt`.
+- **Parameterized Blender 4.0 Cycles CGI builder** ([`eratrace/engines/blender_scenes.py`](eratrace/engines/blender_scenes.py)) supporting configurable `subject`, `lighting`, and `camera_move` (`product_capsule` + `cyber_neon` + `dolly_in` rendered & inspected!).
+- **3 original `1920×1080 @ 30fps` narrated & subtitled multi-scene stories** proving true reusability across stickman dialogue, horror/archive/radar switching, and science/engineering switching in one project JSON.
+- **Unified Catalog & Adapter Layer:** [`eratrace/unified_catalog.py`](eratrace/unified_catalog.py) (`315` total entries, `266` PixelFX code effects) + [`eratrace/adapters_upstream.py`](eratrace/adapters_upstream.py) (strict-offline Chromium runner supporting native `window.READY`/`window.render(t)` and `?capture=1&hud=0` hooks).
+
+![EraTrace Studio Batch 3 — Reusable Pipeline Stories & Engines](assets/previews/batch3_showcase_board.png)
+
+> **Honest Visual QA Notes Found in Batch 3:**
+> - On `story_sleep_stickman`, fixed a `ctx.line_width` typo and shifted the Act 1 study desk behind center-gap so neither stickman clips behind the desk.
+> - On `blender_product_capsule`, the glowing cyan lens sphere slightly touches the middle gold ring; queued for minor radius/Z polish in the next CGI batch.
+> - On the 13 YouTube reference URLs, automated browser discovery hit Google's bot-verification gate (`HTTP 429`, `/sorry/index`), so no automated bypass or scraping was attempted.
+
+---
+
 ## Batch 2 — 16 Upgraded & New Verified Studio Demos (Blender Cycles, Manim & 1080p/720p Styles)
 
-**Batch 2** integrates every local renderer directly into the unified **`python3 -m eratrace studio`** CLI, executes **real headless Blender 4.0 Cycles CPU** and **Manim Community v0.22.1** renders, upgrades 4 Batch 1 styles (`arch_daylight`, `globe_satellite`, `watercolor_botanical`, `manga_action`), and adds **10 new distinct verified demos** — bringing the live searchable mobile gallery to **29 playable MP4 videos** (`23.52 MB` total, largest `4.33 MB`):
+**Batch 2** integrates every local renderer directly into the unified **`python3 -m eratrace studio`** CLI, executes **real headless Blender 4.0 Cycles CPU** and **Manim Community v0.22.1** renders, upgrades 4 Batch 1 styles (`arch_daylight`, `globe_satellite`, `watercolor_botanical`, `manga_action`), and adds **10 new distinct verified demos**:
 
 ![EraTrace Studio Batch 2 — 16 Upgraded & New Verified Demos](assets/previews/batch2_showcase_board.png)
 
 > **Live Gallery (GitHub Pages):** https://dj4550797-lab.github.io/EraTrace/
->
-> **Visual QA Loop Fixes Applied in Batch 2:**
-> - **Blender Cycles (`blender_cycles_studio`)**: disabled `OpenImageDenoiser` (`scene.cycles.use_denoising = False`) for compatibility with Ubuntu Blender 4.0 builds, and adjusted orbit camera framing in [`adapters.py`](eratrace/engines/adapters.py).
-> - **Manim (`manim_harmonics`)**: switched `MathTex` labels to Unicode `Text` so mathematical animations render cleanly without a multi-GB LaTeX install.
-> - **Architectural Pavilion (`arch_daylight`)**: replaced dotted shimmer spots with flowing sunlit caustic ripple webbing and subtle submerged tile grid.
-> - **Watercolor (`watercolor_botanical`)**: anchored twigs to exact cubic Bézier bough points so nothing floats detached during growth.
-> - **Manga (`manga_action`)**: upgraded hero bust to three-quarter inked illustration with curved hair locks, expressive eyes, draped haori, billowing scarf, and crescent slash (cutting 1080p@24fps file size from `11.27 MB` → `2.82 MB`).
-> - **Pixel RPG (`pixel_rpg_town`) & Stickman (`stickman_narrative`)**: rebuilt `pixel_rpg_town` into a `256×144` twilight village with chimneys, smoke, lantern, moon reflection, and articulated walking hero sprite; shifted the stickman idea burst clear of the leaping hand.
 
 ---
 
@@ -109,20 +119,18 @@ Host: Linux x86_64, 4 vCPUs, 15.64 GB RAM, CPU-only (SwiftShader software WebGL2
 
 ---
 
-## Honest Studio Metrics & Coverage Matrix
+## Honest Studio Metrics & Unified Catalog
 
 | Metric | Value | Notes |
 | --- | --- | --- |
-| Inventoried Reference Capabilities | **267** | Capability-level summary in [`presets/coverage_matrix.json`](presets/coverage_matrix.json) (private per-entry mapping kept outside repo; zero competitor links in public gallery) |
-| Verified Playable MP4 Demos | **29** | 4 Studio v2 films + 13 Batch 1 + 10 Batch 2 + 1 real Manim + 1 real Blender Cycles in [`docs/gallery/`](docs/gallery/) (`23.52 MB` total) |
-| Production CLI Engines | **9** | `web3d`, `web2d`, `batch2`, `midcentury`, `papercut`, `documentary`, `three3d`, `blender`, `manim` via `python3 -m eratrace studio` |
+| Unified Catalog Entries | **315** | `42` verified original MP4 demos + `272` integrated ready engines (Flixora Batch 3 + 8 MIT upstream suites) + `1` explicitly excluded trademarked demo (`living-screencast`/Clawd) |
+| Verified Original MP4 Demos | **42** | Live on GitHub Pages in [`docs/gallery/`](docs/gallery/) (**`30.21 MB` total**, largest `4.13 MB`) — zero upstream demo videos reused |
+| Isolated MIT Upstream Engines | **8** | `explainer-video` (`132/132`), `lemo-opuscar` (`98/98` MIT code only), `stickman-video-director` (`20` presets), `claude-animation-skills` (`15` dirs), `pixelfx` (`266` FX modules), `earshot`, `claude-animated-shorts`, `code-cartoon-skill` |
+| Production CLI Engines | **10** | `web3d`, `web2d`, `batch2`, `batch3`, `midcentury`, `papercut`, `documentary`, `three3d`, `blender`, `manim` |
 | Production Engine Modes | **3** | `pure_code` (default free local), `ai_assisted` (opt-in external), `hybrid_code_ai` |
-| Hardware Profiles | **3** | `cpu`, `gpu`, `lightweight` + real Blender & Manim subprocess runners |
-| Core Executable Preset Library | **57** | 19 categories, 19 hero frames render-verified in [`presets/verified_manifest.json`](presets/verified_manifest.json) |
 | Programmatic Camera Moves | **24** | [`eratrace/camera.py`](eratrace/camera.py) |
 | Phoneme Lip-Sync Visemes | **10 + REST** | Local `espeak-ng` IPA + energy alignment in [`eratrace/phonemes.py`](eratrace/phonemes.py) |
-| Procedural SFX / Foley Types | **9** | Pure Python/NumPy in [`eratrace/audio.py`](eratrace/audio.py) |
-| Expansion Status | **Batch 2 Complete** | Remaining researched style variations queued in resumable future batches — **no stable `v1.0.0` release published yet**. |
+| Expansion Status | **Batch 3 Complete** | Remaining original-story renders for the `272` integrated entries queued in resumable batches — **no stable `v1.0.0` release published yet**. |
 
 ---
 

@@ -48,3 +48,8 @@ eratrace = "eratrace.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["eratrace*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["engines_upstream", "benchmark_renders", "dist", ".git"]
+

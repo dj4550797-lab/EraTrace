@@ -64,6 +64,10 @@ def render_single_frame(
     if studio_eng == "documentary_v2":
         from .documentary_v2 import render_documentary_frame
         return render_documentary_frame(width, height, scene, cast, t_local, duration_s, frame_idx, lip_info=lip)
+    if studio_eng:
+        from .studio_styles import STUDIO_STYLE_REGISTRY, render_studio_style_frame
+        if studio_eng in STUDIO_STYLE_REGISTRY:
+            return render_studio_style_frame(width, height, studio_eng, scene, cast, t_local, duration_s, frame_idx, lip_info=lip)
 
     engine = preset.get("engine", "cairo")
     if engine == "pixel":
@@ -142,6 +146,7 @@ def _encode_scene_chunk(
                 frame_idx=i,
                 lip_open=float(lip.get("open", 0.0)),
                 lip_wide=float(lip.get("wide", 0.5)),
+                lip_info=lip,
             )
             if prev_tail is not None and i < trans_frames:
                 u = (i + 1) / float(trans_frames + 1)
