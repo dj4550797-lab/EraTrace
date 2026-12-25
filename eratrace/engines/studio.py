@@ -195,12 +195,16 @@ def list_upstream_entries(only_pure_code: bool = False) -> Dict[str, Any]:
 
 def list_studio_engines() -> Dict[str, Any]:
     """Return all registered studio engines, their styles, and real host availability."""
+    from .upstream_locator import check_upstream_readiness, runtime_paths
+
     up = list_upstream_entries(only_pure_code=False)
-    three_runtime = os.path.isdir(
-        os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "engines_upstream", "_runtime", "node_modules", "three"))
-    )
+    rp = runtime_paths()
+    readiness = check_upstream_readiness(rp["upstream_dir"])
+    three_runtime = readiness["runtimes"]["three@0.170.0"]
     return {
         "engines": STUDIO_ENGINES,
+        "upstream_dir": readiness["upstream_dir"],
+        "upstream_readiness": readiness,
         "availability": detect_optional_engines(),
         "adapters": adapter_status(),
         "upstream_audit_summary": up["summary"],

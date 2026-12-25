@@ -25,11 +25,12 @@ from typing import Any, Dict, List, Optional
 import numpy as np
 from PIL import Image
 
+from .engines.upstream_locator import resolve_repo_root, resolve_upstream_dir, runtime_paths
 from .qa import extract_contact_sheet, probe_media
 from .unified_catalog import OUT_PATH as UNIFIED_CATALOG_PATH
 
-_REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-THREE_170_DIR = os.path.join(_REPO_ROOT, "engines_upstream", "_runtime", "node_modules")
+_REPO_ROOT = str(resolve_repo_root())
+THREE_170_DIR = str(runtime_paths()["runtime_nm"])
 THREE_LOCAL_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "web", "node_modules"))
 
 # Graceful init script so omitted optional font files fall back cleanly to host system fonts
@@ -180,18 +181,20 @@ def render_upstream_html_demo(
         return {"ok": False, "error": "Excluded upstream entry"}
     from playwright.sync_api import sync_playwright
     ep = entry.get("entry_path", "")
-    if not ep or not ep.endswith(".html") or not os.path.exists(ep):
-        return {"ok": False, "error": f"Entry '{entry_id}' does not expose a standalone HTML stage ({ep})."}
+    parts = ep.replace("\\", "/").split("/")
+    if len(parts) < 3 or parts[0] != "engines_upstream":
+        return {"ok": False, "error": f"Upstream adapter refuses path outside engines_upstream/: {ep}"}
+    up_dir = str(resolve_upstream_dir())
+    engine_root = os.path.abspath(os.path.join(up_dir, parts[1]))
+    abs_ep = os.path.abspath(os.path.join(up_dir, *parts[1:]))
+    if not ep.endswith(".html") or not os.path.exists(abs_ep):
+        return {"ok": False, "error": f"Entry '{entry_id}' does not expose a standalone HTML stage ({abs_ep})."}
 
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
         return {"ok": False, "error": "ffmpeg is required."}
 
-    parts = ep.replace("\\", "/").split("/")
-    if len(parts) < 3 or parts[0] != "engines_upstream":
-        return {"ok": False, "error": f"Upstream adapter refuses path outside engines_upstream/: {ep}"}
-    engine_root = os.path.abspath(os.path.join(parts[0], parts[1]))
-    rel_to_root = os.path.relpath(os.path.abspath(ep), engine_root).replace("\\", "/")
+    rel_to_root = os.path.relpath(abs_ep, engine_root).replace("\\", "/")
 
     t0 = time.time()
     os.makedirs(os.path.dirname(os.path.abspath(out_mp4)), exist_ok=True)

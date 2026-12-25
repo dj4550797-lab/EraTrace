@@ -230,6 +230,30 @@ def cmd_seo(args: argparse.Namespace) -> int:
 
 
 def cmd_studio(args: argparse.Namespace) -> int:
+    if args.check:
+        from .engines.upstream_locator import check_upstream_readiness
+
+        report = check_upstream_readiness()
+        if args.json:
+            _print_json(report)
+            return 0 if report["ok"] else 1
+        print(f"EraTrace v{__version__} — 5-Repo Upstream Readiness Check")
+        print(f"  upstream_dir: {report['upstream_dir']} ({'OK' if report['upstream_exists'] else 'MISSING'})")
+        print("  Core 5 named repositories:")
+        for name, st in report["repos"].items():
+            flag = "OK" if st["present"] else "MISSING"
+            print(f"    - {name:24s} ({st['source_repo']}): {flag}  [{st['cli_engine']}]")
+        print("  Runtime npm packages:")
+        for k, v in report["runtimes"].items():
+            print(f"    - {k:24s}: {'OK' if v else 'MISSING'}")
+        print("  Host tools:")
+        for k, v in report["tools"].items():
+            print(f"    - {k:24s}: {'OK' if v else 'MISSING'}")
+        if report["fix_commands"]:
+            print("  One-time runtime setup:")
+            for cmd in report["fix_commands"]:
+                print(f"    {cmd}")
+        return 0 if report["ok"] else 1
     if args.list_upstream:
         data = list_upstream_entries(only_pure_code=args.pure_code_only)
         if args.json:
@@ -251,6 +275,7 @@ def cmd_studio(args: argparse.Namespace) -> int:
         for eng, meta in info["engines"].items():
             print(f"  [{eng:11s}] {meta['description']}")
             print(f"     styles: {', '.join(meta['styles'])}")
+        print(f"  Upstream dir                 : {info.get('upstream_dir')}")
         print(f"  Upstream three@0.170.0 runtime: {'OK' if info.get('upstream_three_170_installed') else 'NOT INSTALLED (run npm --prefix engines_upstream/_runtime install three@0.170.0)'}")
         if info.get("upstream_audit_summary"):
             print(f"  Upstream audit summary        : {info['upstream_audit_summary']}")
@@ -260,7 +285,7 @@ def cmd_studio(args: argparse.Namespace) -> int:
             print(f"    - {k:22s}: {flag} ({v.get('license', 'external')})")
         return 0
     if not args.engine or not args.out:
-        print("error: --engine and --out are required unless --list or --list-upstream is passed", file=sys.stderr)
+        print("error: --engine and --out are required unless --list, --list-upstream, or --check is passed", file=sys.stderr)
         return 2
     default_style = STUDIO_ENGINES[args.engine]["styles"][0]
     res = run_studio_render(
@@ -382,6 +407,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sp = sub.add_parser("studio", help="Run any EraTrace Studio engine (incl. batch3, blender, manim, and isolated MIT upstream ev:*/lo:*)")
     sp.add_argument("--list", action="store_true", help="List all engines, styles, and honest local availability")
+    sp.add_argument("--check", action="store_true", help="Check all 5 named upstream repos, npm runtimes, and host tools")
     sp.add_argument("--list-upstream", action="store_true", help="List all 230 audited explainer-video & lemo-opuscar upstream entries")
     sp.add_argument("--pure-code-only", action="store_true", help="Filter --list-upstream to pure_code_webgl_or_canvas entries")
     sp.add_argument("--json", action="store_true")

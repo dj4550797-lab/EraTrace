@@ -24,37 +24,45 @@ python3 -m eratrace doctor
 ### Windows (WSL2 Recommended)
 Use WSL2 Ubuntu with the Linux commands above.
 
-### Optional: Isolated `three@0.170.0` Runtime (for `--engine upstream` WebGL2 Suites)
-Fresh clones omit `engines_upstream/_runtime/` (gitignored). To run all 214 audited pure-code MIT upstream HTML/Canvas/WebGL engines offline with `GTAOPass.js` support:
+### Optional: Isolated 5-Repo JS Runtime (All 5 Core MIT Upstream Engines)
+Fresh clones omit `engines_upstream/_runtime/` (gitignored for license hygiene). To run all 5 isolated MIT upstream engines (`explainer-video`, `stickman-video-director`, `claude-animation-skills`, `lemo-opuscar`, `code-cartoon-skill`) identically offline:
 ```bash
-npm --prefix engines_upstream/_runtime install three@0.170.0
-python3 -m eratrace studio --list-upstream --pure-code-only
+bash scripts/setup_runtime.sh
+# Or manually:
+npm --prefix engines_upstream/_runtime install three@0.170.0 gsap @napi-rs/canvas
+npm --prefix engines_upstream/_runtime/three159 install three@0.159.0
+python3 -m eratrace studio --check
 ```
 
 ## 2. Portable Agent Installation
 
-Use the bundled cross-agent installer from the repository root:
+Use the bundled cross-agent installer from the repository root. By default, it writes `.eratrace_repo.json` pointing to this clone's `engines_upstream/` so installed agents in other workspaces find all 5 upstream engines automatically. Add **`--with-upstream`** (~63 MB, excludes `_runtime/`) for a self-contained copy, and **`--setup-runtime`** to install the optional JS runtime deps in one step:
 
 ```bash
 # Google Antigravity / OpenAI Codex (.agents/skills/eratrace/)
-python3 installers/install.py --agent antigravity --target /path/to/your/workspace
-python3 installers/install.py --agent codex --target /path/to/your/workspace
+python3 installers/install.py --agent antigravity --target /path/to/your/workspace --with-upstream --setup-runtime
+python3 installers/install.py --agent codex       --target /path/to/your/workspace --with-upstream
 
 # Claude Code (.claude/skills/eratrace/)
-python3 installers/install.py --agent claude --target /path/to/your/workspace
+python3 installers/install.py --agent claude      --target /path/to/your/workspace --with-upstream
 
 # Gemini CLI (.gemini/skills/eratrace/)
-python3 installers/install.py --agent gemini --target /path/to/your/workspace
+python3 installers/install.py --agent gemini      --target /path/to/your/workspace --with-upstream
 
 # Cursor (.cursor/rules/eratrace.mdc + .agents/skills/eratrace/)
-python3 installers/install.py --agent cursor --target /path/to/your/workspace
+python3 installers/install.py --agent cursor      --target /path/to/your/workspace --with-upstream
 
-# ChatGPT / Non-Execution Hosts (generates portable instruction pack)
-python3 installers/install.py --agent chatgpt --target /path/to/output
+# Verify readiness anytime from any directory
+python3 installers/install.py --check
+
+# ChatGPT / Non-Execution Hosts (generates portable instruction pack — PLAN_ONLY mode)
+python3 installers/install.py --agent chatgpt     --target /path/to/output
 
 # Generic Agent Skills Host
-python3 installers/install.py --agent generic --target /path/to/skills
+python3 installers/install.py --agent generic     --target /path/to/skills --with-upstream
 ```
+
+> Override the upstream engine location anytime with `ERATRACE_UPSTREAM_DIR=/path/to/engines_upstream`.
 
 ## 3. Workspace Discovery in This Repository
 

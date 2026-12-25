@@ -31,12 +31,14 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from PIL import Image
 
 from ..qa import extract_contact_sheet, probe_media
+from .upstream_locator import resolve_repo_root, runtime_paths
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-RUNTIME_NM = REPO_ROOT / "engines_upstream" / "_runtime" / "node_modules"
-THREE159_DIR = REPO_ROOT / "engines_upstream" / "_runtime" / "three159" / "node_modules" / "three"
-THREE170_DIR = RUNTIME_NM / "three"
-GSAP_MIN = RUNTIME_NM / "gsap" / "dist" / "gsap.min.js"
+_RP = runtime_paths()
+REPO_ROOT = resolve_repo_root()
+RUNTIME_NM = _RP["runtime_nm"]
+THREE159_DIR = _RP["three_159"]
+THREE170_DIR = _RP["three_170"]
+GSAP_MIN = _RP["gsap_min"]
 
 FONT_STUB_JS = r"""
 (() => {

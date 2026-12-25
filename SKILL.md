@@ -71,6 +71,7 @@ python3 -m eratrace topics --project my_project --menu  # 10 trending / 10 everg
 python3 -m eratrace plan --project my_project/project.json
 python3 -m eratrace preview --project my_project/project.json
 python3 -m eratrace render --project my_project/project.json --resume
+python3 -m eratrace studio --check                      # Verify all 5 named upstream repos, npm runtimes, and host tools
 python3 -m eratrace studio --list                       # List all 14 studio engines & host runtime availability
 python3 -m eratrace studio --list-upstream --pure-code-only  # List 214 audited pure-code MIT upstream engines (ev:*/lo:*)
 python3 -m eratrace studio --engine upstream --style ev:3d-globe-network --duration 20 --out out/globe.mp4
@@ -83,8 +84,23 @@ python3 -m eratrace qa --video my_project/out.mp4 --project my_project/project.j
 python3 -m eratrace seo --project my_project/project.json --video my_project/out.mp4
 ```
 
+## 5 Named Core Upstream Visual Engines (`engines_upstream/`)
+
+Always read `references/five-repo-engines.md` and run `python3 -m eratrace studio --check` when a user asks for exact visuals from any of these 5 named MIT repositories (never silently substitute Cairo):
+
+| Name | Source Repo | CLI Engine | Verified Pure-Code / Status |
+| --- | --- | --- | --- |
+| `explainer-video` | `doorlessai/explainer-video` | `--engine upstream --style ev:<slug>` | `127/132` pure-code (`5` embedded raster); native `16:9` & `9:16` `ExplainerStage` |
+| `stickman-video-director` | `doorlessai/stickman-video-director` | `--engine stickman_native` | `b10-window` + `b5-causal-interruption` + `b5-mei-event-relay` (`@napi-rs/canvas`) |
+| `claude-animation-skills` | `artemnovitckii/claude-animation-skills` | `--engine claude_anim` | `12/13` verified (`vox` offline asset; runtime `gsap` + `three@0.170.0`) |
+| `lemo-opuscar` | `lemomo-ai/lemo-opuscar` | `--engine upstream --style lo:<slug>` | `87/98` pure-code MIT code (`CC-BY-NC-4.0` docs & Clawd excluded) |
+| `code-cartoon-skill` | `krisuuu2/code-cartoon-skill` | `--engine code_cartoon` | `8/16` CPU-fast scenes (`balloon.html`; `book`/`chrome` need GPU; `three@0.159.0`) |
+
+**Custom topics & `9:16` Shorts in any repo's visual style:** Build on that repository's real native runtime (for example, `explainer-video`'s `ExplainerStage` + `motion.js` with `?aspect=9:16&capture=1&hud=0`), mux offline `espeak-ng` narration + procedural SFX from `eratrace/audio.py`, and run visual QA on the contact sheet before delivering.
+
 ## Progressive Reference Index
 
+- `references/five-repo-engines.md` — All 5 named MIT upstream engines, exact CLI, custom authoring, honest limits & runtime setup
 - `references/workflow.md` — 11-stage conversation pacing & state resumption rules
 - `references/channel-intelligence.md` — Onboarding fields, audit, anti-fabrication, topic rubric
 - `references/storytelling-and-research.md` — Fact-checking, narrative arcs, duration scaling
@@ -93,5 +109,4 @@ python3 -m eratrace seo --project my_project/project.json --video my_project/out
 - `references/audio-and-captions.md` — Procedural SFX, offline TTS, supplied audio, overlay captions
 - `references/long-form-pipeline.md` — Caching, checkpoints, retries, crash recovery, budgets
 - `references/compliance-and-release.md` — Strict free engine, licenses, platform disclosures
-
 - `references/native-renderers.md` — Native template selection, original authored stages, render verification and strict-free installation
