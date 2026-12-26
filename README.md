@@ -49,11 +49,11 @@
 ![EraTrace Cinema Suite — 41 real live-captured styles](docs/gallery/five_repos_all/board_lemo_opuscar_all.jpg)
 
 #### 3. EraTrace Motion Suite — **12 / 12** Individual Playable MP4 Demos (0 Errors)
-Play every individual MP4 directly in the [interactive gallery](https://dj4550797-lab.github.io/EraTrace/) (`kurzgesagt`, `anthropic`, `dan-koe`, `graph`, `minimalistic-graphics`, `ps2`, `map-route`, `low-poly`, `minecraft`, `breakdown`, `roblox`, `sims`):
+Play every individual MP4 directly in the [interactive gallery](https://dj4550797-lab.github.io/EraTrace/) (`Vector Orbit Explainer`, `Warm Editorial Horizon`, `Monoline Focus Grid`, `Kinetic Chart Motion`, `Minimal Shape Rhythm`, `Retro Night City Drive`, `Animated Route Tracer`, `Faceted Terrain Glide`, `Blocky Voxel Frontier`, `Layered Object Breakdown`, `Playroom Avatar Stage`, `Cozy Life Sim Room`):
 ![EraTrace Motion Suite — All 12 verified individual MP4 demos](docs/gallery/five_repos_all/board_cas_all.jpg)
 
 #### 4. EraTrace Cartoon Suite — **8 / 8** Individual Playable Scene MP4 Demos (0 Errors)
-Play every scene MP4 directly in the [interactive gallery](https://dj4550797-lab.github.io/EraTrace/) (`comic`, `pixel`, `bauhaus`, `flow`, `ascii`, `lowpoly`, `drawing`, `end`):
+Play every scene MP4 directly in the [interactive gallery](https://dj4550797-lab.github.io/EraTrace/) (`Comic Halftone Chase`, `Sunset Pixel Balloon`, `Poster Form Cartoon`, `Kinetic Ribbon Flow`, `Terminal Glyph Cartoon`, `Low-Poly Sky Ascent`, `Hand-Sketched Draft Reel`, `Cartoon Finale Card`):
 ![EraTrace Cartoon Suite — 8 verified individual scene MP4 demos](docs/gallery/five_repos_all/board_cc_all.jpg)
 
 ---
@@ -68,14 +68,15 @@ python3 installers/install.py --agent antigravity --target /path/to/workspace --
 bash scripts/setup_runtime.sh
 python3 -m eratrace studio --check
 
-# 2. Render exact outputs directly from any EraTrace suite
-python3 -m eratrace studio --engine upstream        --style ev:3d-globe-network --duration 20 --out ev_globe.mp4
-python3 -m eratrace studio --engine upstream        --style lo:bauhaus-shapes   --duration 40 --out lo_bauhaus.mp4
-python3 -m eratrace studio --engine stickman_native --style showcase_40s        --width 960 --height 540 --fps 8 --out stickman_40s.mp4
-python3 -m eratrace studio --engine claude_anim     --style ps2 --duration 4    --width 540 --height 960 --fps 8 --out motion_ps2.mp4
-python3 -m eratrace studio --engine code_cartoon    --style comic --duration 12 --width 540 --height 960 --fps 6 --out cartoon_comic.mp4
+# 2. Find or render ANY of the 254 unique EraTrace Style Names directly!
+python3 -m eratrace studio --find-style "Atlantic Data Globe"
+python3 -m eratrace studio --style-name "Atlantic Data Globe"      --duration 20 --out ev_globe.mp4
+python3 -m eratrace studio --style-name "Bauhaus Geometric Motion" --duration 40 --out lo_bauhaus.mp4
+python3 -m eratrace studio --style-name "Stickman Studio Anthology" --width 960 --height 540 --fps 8 --out stickman_40s.mp4
+python3 -m eratrace studio --style-name "Retro Night City Drive"   --duration 12 --width 540 --height 960 --fps 8 --out motion_city.mp4
+python3 -m eratrace studio --style-name "Comic Halftone Chase"     --duration 12 --width 540 --height 960 --fps 6 --out cartoon_comic.mp4
 
-# 3. Inspect all 214 audited pure-code styles or run a resumable 40s batch
+# 3. Browse all 254 unique names & codes → references/style-directory.md
 python3 -m eratrace studio --list-upstream --pure-code-only
 python3 scripts/render_all_266_40s.py --dry-run
 ```
@@ -99,9 +100,10 @@ python3 scripts/render_all_266_40s.py --dry-run
 | Live-Captured Style Frames | **160** | `119/127` Explainer Suite + `41/87` Cinema Suite (on page 1 above & gallery) |
 | Playable Suite MP4s | **34** | `2` master reels + `5` × `40.0s` showcases + `12` Motion + `8` Cartoon + `7` audit MP4s |
 | Production CLI Engines | **14** | `upstream`, `code_cartoon`, `claude_anim`, `stickman_native`, `blender`, `manim`, `web3d`, `web2d`, `batch2`, `batch3`, `midcentury`, `papercut`, `documentary`, `three3d` |
+| Unique Named Visual Styles | **254** | Zero duplicates, zero creator names — full directory in [`references/style-directory.md`](references/style-directory.md) |
 | Unified Catalog Entries | **315** | Full status ledger in [`presets/unified_catalog.json`](presets/unified_catalog.json) |
 | Verified Original Flixora MP4 Demos | **46** | Dedicated `Flixora Original (46)` tab in [interactive gallery](https://dj4550797-lab.github.io/EraTrace/) |
-| Automated Tests | **50 passed** | `python3 -m pytest -v` (zero paid APIs, strict license hygiene) |
+| Automated Tests | **50+ passed** | `python3 -m pytest -v` (zero paid APIs, strict license hygiene) |
 | Release Status | **Pre-release** | No stable `v1.0.0` release or tag published yet |
 
 ### Install Into Any Compatible Agent
@@ -143,7 +145,7 @@ Four editable original native-stage examples (`examples/native_demos/`):
 
 ## Documentation & License
 
-- [Installation Guide](docs/INSTALL.md) · [5 Studio Suites Reference](references/five-repo-engines.md) · [Native Renderers](references/native-renderers.md) · [Usage Examples](docs/USAGE.md)
+- [Unique Style Directory (254 Names)](references/style-directory.md) · [Installation Guide](docs/INSTALL.md) · [5 Studio Suites Reference](references/five-repo-engines.md) · [Native Renderers](references/native-renderers.md)
 - [Architecture](docs/ARCHITECTURE.md) · [Visual Catalog](docs/VISUAL_CATALOG.md) · [System Requirements](docs/SYSTEM_REQUIREMENTS.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 - [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md) · [Changelog](CHANGELOG.md) · [Third-Party Notices](THIRD_PARTY_NOTICES.md)
 

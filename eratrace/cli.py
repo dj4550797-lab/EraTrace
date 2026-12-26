@@ -230,6 +230,18 @@ def cmd_seo(args: argparse.Namespace) -> int:
 
 
 def cmd_studio(args: argparse.Namespace) -> int:
+    if args.find_style is not None:
+        from .engines.style_directory import find_styles
+
+        hits = find_styles(args.find_style, limit=args.limit)
+        if args.json:
+            _print_json({"query": args.find_style, "count": len(hits), "matches": hits})
+            return 0
+        print(f"EraTrace Style Search ({len(hits)} matches for '{args.find_style}'):")
+        for h in hits:
+            print(f"  {h['code']}  {h['display_name']:34s} | {h['suite_name']} | {h['status']}")
+            print(f"            cli: {h['exact_cli']}")
+        return 0
     if args.check:
         from .engines.upstream_locator import check_upstream_readiness
 
@@ -291,13 +303,28 @@ def cmd_studio(args: argparse.Namespace) -> int:
             flag = "OK" if v.get("available") else "NOT INSTALLED"
             print(f"    - {k:22s}: {flag} ({v.get('license', 'external')})")
         return 0
-    if not args.engine or not args.out:
-        print("error: --engine and --out are required unless --list, --list-upstream, or --check is passed", file=sys.stderr)
+    resolved_engine = args.engine
+    resolved_style = args.style
+    if args.style_name:
+        from .engines.style_directory import find_styles, resolve_style_by_name
+
+        hit = resolve_style_by_name(args.style_name)
+        if not hit:
+            cands = find_styles(args.style_name, limit=5)
+            msg = f"error: unknown unique EraTrace style '{args.style_name}'."
+            if cands:
+                msg += " Did you mean: " + ", ".join(f"{c['code']} ({c['display_name']})" for c in cands)
+            print(msg, file=sys.stderr)
+            return 2
+        resolved_engine = hit["cli_engine"]
+        resolved_style = hit["cli_style"]
+    if not resolved_engine or not args.out:
+        print("error: (--engine or --style-name) and --out are required unless --list, --list-upstream, --find-style, or --check is passed", file=sys.stderr)
         return 2
-    default_style = STUDIO_ENGINES[args.engine]["styles"][0]
+    default_style = STUDIO_ENGINES[resolved_engine]["styles"][0]
     res = run_studio_render(
-        engine=args.engine,
-        style=args.style or default_style,
+        engine=resolved_engine,
+        style=resolved_style or default_style,
         out_mp4=args.out,
         width=args.width,
         height=args.height,
@@ -412,10 +439,13 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--thumb-at", type=float, default=1.0)
     sp.set_defaults(func=cmd_seo)
 
-    sp = sub.add_parser("studio", help="Run any EraTrace Studio engine (incl. batch3, blender, manim, and isolated MIT upstream ev:*/lo:*)")
+    sp = sub.add_parser("studio", help="Run any EraTrace Studio engine by engine flag or unique EraTrace --style-name / code")
     sp.add_argument("--list", action="store_true", help="List all engines, styles, and honest local availability")
-    sp.add_argument("--check", action="store_true", help="Check all 5 named upstream repos, npm runtimes, and host tools")
-    sp.add_argument("--list-upstream", action="store_true", help="List all 230 audited explainer-video & lemo-opuscar upstream entries")
+    sp.add_argument("--check", action="store_true", help="Check all 5 named EraTrace suites, npm runtimes, and host tools")
+    sp.add_argument("--find-style", nargs="?", const="", help="Search all 254 unique EraTrace visual styles by name, code, or keyword")
+    sp.add_argument("--limit", type=int, default=25, help="Max results returned by --find-style")
+    sp.add_argument("--style-name", help="Render directly by unique EraTrace style name (e.g. 'Atlantic Data Globe') or code (e.g. 'ET-EX-001')")
+    sp.add_argument("--list-upstream", action="store_true", help="List all 230 audited Explainer & Cinema entries")
     sp.add_argument("--pure-code-only", action="store_true", help="Filter --list-upstream to pure_code_webgl_or_canvas entries")
     sp.add_argument("--json", action="store_true")
     sp.add_argument("--engine", choices=list(STUDIO_ENGINES.keys()))

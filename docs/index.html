@@ -463,7 +463,8 @@ python3 -m eratrace studio --engine code_cartoon    --style comic --duration 12 
 
 <script>
 let REELS = [], FIVE_40S = [], CAS_ITEMS = [], CC_ITEMS = [], UP_VIDEOS = [], LIVE_THUMBS = [];
-let STYLES = [], CATALOG = null;
+let STYLES = [], CATALOG = null, STYLE_DIR = null, DIR_BY_ID = {};
+function dirFor(id) { return DIR_BY_ID[id] || null; }
 let activeCat = 'All', indFilter = 'all', modalQueue = [], modalIdx = -1;
 
 const STATUS = {
@@ -572,10 +573,12 @@ function openModalItem(item, queue, idx) {
     ${media}
     <div class="meta-row" style="margin:12px 0 6px;">${(item.chips||[]).map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div>
     <div class="modal-actions">
-      ${item.cmd ? `<button class="btn btn-primary" onclick="copyText(${JSON.stringify(item.cmd).replace(/"/g,'&quot;')}, this)">⧉ Copy CLI Command</button>` : ''}
+      ${item.prompt ? `<button class="btn btn-primary" onclick="copyText(${JSON.stringify(item.prompt).replace(/"/g,'&quot;')}, this)">✦ Copy AI Prompt</button>` : ''}
+      ${item.cmd ? `<button class="btn ${item.prompt?'':'btn-primary'}" onclick="copyText(${JSON.stringify(item.cmd).replace(/"/g,'&quot;')}, this)">⧉ Copy CLI Command</button>` : ''}
       ${item.video ? `<a class="btn btn-teal" href="${esc(item.video)}" download>↓ Download MP4</a>` : ''}
       ${item.qa ? `<a class="btn" href="${esc(item.qa)}" target="_blank">Open QA Sheet</a>` : ''}
     </div>
+    ${item.prompt ? `<pre style="margin-bottom:8px;color:#fde68a;">AI Prompt: ${esc(item.prompt)}</pre>` : ''}
     ${item.cmd ? `<pre>${esc(item.cmd)}</pre>` : ''}
   `;
   document.getElementById('modal').classList.add('open');
@@ -603,20 +606,24 @@ function renderReels() {
 }
 
 function renderFive40() {
+  const codeMap = {
+    'explainer-video': 'ET-EX-40S', 'lemo-opuscar': 'ET-CN-40S',
+    'stickman-video-director': 'ET-ST-40S', 'claude-animation-skills': 'ET-MO-40S', 'code-cartoon-skill': 'ET-CT-40S'
+  };
   const cliMap = {
-    'explainer-video': 'python3 -m eratrace studio --engine upstream --style ev:3d-globe-network --duration 20 --out ev_globe.mp4',
-    'lemo-opuscar': 'python3 -m eratrace studio --engine upstream --style lo:bauhaus-shapes --duration 40 --out lo_bauhaus.mp4',
-    'stickman-video-director': 'python3 -m eratrace studio --engine stickman_native --style showcase_40s --width 960 --height 540 --fps 8 --out stickman_40s.mp4',
+    'explainer-video': 'python3 -m eratrace studio --style-name "Atlantic Data Globe" --duration 20 --out ev_globe.mp4',
+    'lemo-opuscar': 'python3 -m eratrace studio --style-name "Bauhaus Geometric Motion" --duration 40 --out lo_bauhaus.mp4',
+    'stickman-video-director': 'python3 -m eratrace studio --style-name "Stickman Studio Anthology" --width 960 --height 540 --fps 8 --out stickman_40s.mp4',
     'claude-animation-skills': 'python3 -m eratrace studio --engine claude_anim --style showcase_40s --width 540 --height 960 --fps 8 --out motion_40s.mp4',
-    'code-cartoon-skill': 'python3 -m eratrace studio --engine code_cartoon --style comic --duration 12 --width 540 --height 960 --fps 6 --out cartoon_comic.mp4',
+    'code-cartoon-skill': 'python3 -m eratrace studio --style-name "Comic Halftone Chase" --duration 12 --width 540 --height 960 --fps 6 --out cartoon_comic.mp4',
   };
   const ok = FIVE_40S.filter(x=>x.ok);
-  const q = ok.map(v => { const wf=webPath(v.file), sl=wf.replace(/\.mp4$/,''); return { tag:'40.0s NATIVE ERATRACE SUITE', title:`${suiteLabel(v.repo)} — ${v.dur}`, video:wf, poster:sl+'.png', qa:sl+'_qa.jpg', chips:[v.dur, fmtMB(v.size_bytes), v.res, 'MIT local'], cmd:cliMap[v.repo] }; });
+  const q = ok.map(v => { const wf=webPath(v.file), sl=wf.replace(/\.mp4$/,''), sc=codeMap[v.repo]||''; return { tag:`40.0s SUITE SHOWCASE • ${sc}`, title:`${suiteLabel(v.repo)} — ${v.dur}`, video:wf, poster:sl+'.png', qa:sl+'_qa.jpg', chips:[sc, v.dur, fmtMB(v.size_bytes), v.res], prompt:`Make a 40s video using ${suiteLabel(v.repo)} (${sc})`, cmd:cliMap[v.repo] }; });
   document.getElementById('five40Grid').innerHTML = ok.map((v, i) => {
-    const wf = webPath(v.file), sl = wf.replace(/\.mp4$/,''), port = /^540x960/.test(v.res||'');
+    const wf = webPath(v.file), sl = wf.replace(/\.mp4$/,''), port = /^540x960/.test(v.res||''), sc=codeMap[v.repo]||'';
     return `<article class="card" style="animation-delay:${i*45}ms" data-five="${i}">
-      <div class="media-box ${port?'portrait':''}"><img src="${esc(sl)}.gif" onerror="this.src='${esc(sl)}.png'" alt="${esc(suiteLabel(v.repo))}" loading="lazy" /><span class="badge b-40">40.0s EXACT</span><div class="play-ov"><div class="play-circle">▶</div></div></div>
-      <div class="card-body"><span class="cat">ERATRACE SUITE</span><h3>${esc(suiteLabel(v.repo))}</h3><div class="meta-row"><span class="chip chip-ok">${esc(v.dur)}</span><span class="chip">${fmtMB(v.size_bytes)}</span><span class="chip">${esc(v.res)}</span></div></div>
+      <div class="media-box ${port?'portrait':''}"><img src="${esc(sl)}.gif" onerror="this.src='${esc(sl)}.png'" alt="${esc(suiteLabel(v.repo))}" loading="lazy" /><span class="badge b-40">${esc(sc)}</span><div class="play-ov"><div class="play-circle">▶</div></div></div>
+      <div class="card-body"><span class="cat">40s SHOWCASE</span><h3>${esc(suiteLabel(v.repo))}</h3><div class="meta-row"><span class="chip chip-ok">${esc(v.dur)}</span><span class="chip">${fmtMB(v.size_bytes)}</span><span class="chip">${esc(v.res)}</span></div></div>
     </article>`;
   }).join('');
   document.querySelectorAll('[data-five]').forEach(el => el.onclick = () => openModalItem(q[+el.dataset.five], q, +el.dataset.five));
@@ -630,23 +637,35 @@ function setIndFilter(val, btn) {
 }
 function renderIndivMp4s() {
   const all = [...CAS_ITEMS, ...CC_ITEMS].filter(x => indFilter==='all' || x.repo===indFilter);
-  const q = all.map(v => ({ tag: `${suiteLabel(v.repo)} • PLAYABLE MP4`, title: v.slug, video: webPath(v.file), poster: webPath(v.thumb), chips: ['MIT local', v.dur, fmtMB(v.size_bytes), '0 errors'], cmd: v.cmd }));
-  document.getElementById('indivMp4Grid').innerHTML = all.map((v, i) => `
-    <article class="card" data-ind="${i}">
-      <div class="media-box portrait"><img src="${esc(webPath(v.thumb))}" alt="${esc(v.slug)}" loading="lazy" /><span class="badge b-mp4">MP4 • ${esc(v.dur)}</span><div class="play-ov"><div class="play-circle">▶</div></div></div>
-      <div class="card-body"><span class="cat">${esc(suiteLabel(v.repo))}</span><h3>${esc(v.slug)}</h3><div class="meta-row"><span class="chip chip-ok">0 errors</span><span class="chip">${fmtMB(v.size_bytes)}</span></div></div>
-    </article>`).join('');
+  const q = all.map(v => {
+    const d = dirFor(v.id);
+    const title = d ? d.display_name : v.slug;
+    const code = d ? d.code : v.id;
+    return { tag: `${suiteLabel(v.repo)} • ${code}`, title, video: webPath(v.file), poster: webPath(v.thumb), chips: [code, v.dur, fmtMB(v.size_bytes), '0 errors'], prompt: d ? d.ai_prompt : '', cmd: d ? d.exact_cli : v.cmd };
+  });
+  document.getElementById('indivMp4Grid').innerHTML = all.map((v, i) => {
+    const d = dirFor(v.id);
+    return `<article class="card" data-ind="${i}">
+      <div class="media-box portrait"><img src="${esc(webPath(v.thumb))}" alt="${esc(d?d.display_name:v.slug)}" loading="lazy" /><span class="badge b-mp4">${esc(d?d.code:v.dur)}</span><div class="play-ov"><div class="play-circle">▶</div></div></div>
+      <div class="card-body"><span class="cat">${esc(suiteLabel(v.repo))}</span><h3>${esc(d?d.display_name:v.slug)}</h3><div class="meta-row"><span class="chip chip-ok">MP4 • ${esc(v.dur)}</span><span class="chip">${fmtMB(v.size_bytes)}</span></div></div>
+    </article>`;
+  }).join('');
   document.querySelectorAll('[data-ind]').forEach(el => el.onclick = () => openModalItem(q[+el.dataset.ind], q, +el.dataset.ind));
 }
 
 function renderAuditMp4s() {
   const ok = UP_VIDEOS.filter(v=>v.ok);
-  const q = ok.map(v => { const wf=webPath(v.file), sl=wf.replace(/\.mp4$/,''); return { tag:'SHORT AUDIT MP4 • ERATRACE', title:v.entry_id, video:wf, poster:sl+'.png', qa:sl+'_qa.jpg', chips:['MIT local', v.res||'960x540', fmtMB(v.size_bytes)], cmd:`python3 -m eratrace studio --engine upstream --style ${v.entry_id} --duration 30 --out out.mp4` }; });
+  const q = ok.map(v => {
+    const wf=webPath(v.file), sl=wf.replace(/\.mp4$/,''), d=dirFor(v.entry_id);
+    const title = d ? d.display_name : v.entry_id;
+    const code = d ? d.code : v.entry_id;
+    return { tag:`SHORT AUDIT MP4 • ${code}`, title, video:wf, poster:sl+'.png', qa:sl+'_qa.jpg', chips:[code, v.res||'960x540', fmtMB(v.size_bytes)], prompt: d ? d.ai_prompt : '', cmd: d ? d.exact_cli : `python3 -m eratrace studio --engine upstream --style ${v.entry_id} --duration 30 --out out.mp4` };
+  });
   document.getElementById('auditMp4Grid').innerHTML = ok.map((v, i) => {
-    const wf = webPath(v.file), sl = wf.replace(/\.mp4$/,'');
+    const wf = webPath(v.file), sl = wf.replace(/\.mp4$/,''), d=dirFor(v.entry_id);
     return `<article class="card" data-aud="${i}">
-      <div class="media-box"><img src="${esc(sl)}.gif" onerror="this.src='${esc(sl)}.png'" alt="${esc(v.entry_id)}" loading="lazy" /><span class="badge b-mp4">MP4 • ${esc(v.dur||'4s')}</span><div class="play-ov"><div class="play-circle">▶</div></div></div>
-      <div class="card-body"><span class="cat">ERATRACE ${v.entry_id.startsWith('ev:')?'EXPLAINER':'CINEMA'}</span><h3>${esc(v.entry_id)}</h3><div class="meta-row"><span class="chip">${fmtMB(v.size_bytes)}</span><span class="chip">${esc(v.res||'960x540')}</span></div></div>
+      <div class="media-box"><img src="${esc(sl)}.gif" onerror="this.src='${esc(sl)}.png'" alt="${esc(d?d.display_name:v.entry_id)}" loading="lazy" /><span class="badge b-mp4">${esc(d?d.code:'MP4')}</span><div class="play-ov"><div class="play-circle">▶</div></div></div>
+      <div class="card-body"><span class="cat">ERATRACE ${v.entry_id.startsWith('ev:')?'EXPLAINER':'CINEMA'}</span><h3>${esc(d?d.display_name:v.entry_id)}</h3><div class="meta-row"><span class="chip">${fmtMB(v.size_bytes)}</span><span class="chip">${esc(v.res||'960x540')}</span></div></div>
     </article>`;
   }).join('');
   document.querySelectorAll('[data-aud]').forEach(el => el.onclick = () => openModalItem(q[+el.dataset.aud], q, +el.dataset.aud));
@@ -656,18 +675,25 @@ function renderLiveGrid() {
   const qStr = document.getElementById('liveSearch').value.toLowerCase();
   const suite = document.getElementById('liveSuite').value;
   const tech = document.getElementById('liveTech').value;
-  const list = LIVE_THUMBS.filter(x =>
-    (suite==='all'||x.suite===suite) &&
-    (tech==='all'||(tech==='3d'?x.uses_three:!x.uses_three)) &&
-    (!qStr || `${x.id} ${x.slug} ${suiteLabel(x.suite)}`.toLowerCase().includes(qStr))
-  );
-  const q = list.map(x => ({ tag:`${suiteLabel(x.suite)} • LIVE FRAME`, title:x.slug, imgOnly:x.thumb, chips:[x.uses_three?'Three.js / WebGL':'Canvas 2D','pure_code'], cmd:`python3 -m eratrace studio --engine upstream --style ${x.id} --duration 30 --width 960 --height 540 --fps 8 --out ${x.slug}_30s.mp4` }));
-  document.getElementById('liveCount').textContent = `Showing ${list.length} of ${LIVE_THUMBS.length} live frames`;
-  document.getElementById('liveGrid').innerHTML = list.map((x, i) => `
-    <article class="card" data-live="${i}">
-      <div class="media-box"><img src="${esc(x.thumb)}" alt="${esc(x.slug)}" loading="lazy" /><span class="badge b-live">${x.uses_three?'3D':'2D'} LIVE</span></div>
-      <div class="card-body"><span class="cat">${esc(suiteLabel(x.suite))}</span><h3>${esc(x.slug)}</h3></div>
-    </article>`).join('');
+  const list = LIVE_THUMBS.filter(x => {
+    const d = dirFor(x.id);
+    const hay = `${x.id} ${x.slug} ${d?d.display_name:''} ${d?d.code:''} ${suiteLabel(x.suite)}`.toLowerCase();
+    return (suite==='all'||x.suite===suite) &&
+      (tech==='all'||(tech==='3d'?x.uses_three:!x.uses_three)) &&
+      (!qStr || hay.includes(qStr));
+  });
+  const q = list.map(x => {
+    const d = dirFor(x.id);
+    return { tag:`${suiteLabel(x.suite)} • ${d?d.code:'LIVE FRAME'}`, title:d?d.display_name:x.slug, imgOnly:x.thumb, chips:[d?d.code:'', x.uses_three?'Three.js / WebGL':'Canvas 2D','pure_code'].filter(Boolean), prompt: d ? d.ai_prompt : '', cmd: d ? d.exact_cli : `python3 -m eratrace studio --engine upstream --style ${x.id} --duration 30 --width 960 --height 540 --fps 8 --out ${x.slug}_30s.mp4` };
+  });
+  document.getElementById('liveCount').textContent = `Showing ${list.length} of ${LIVE_THUMBS.length} uniquely named live styles`;
+  document.getElementById('liveGrid').innerHTML = list.map((x, i) => {
+    const d = dirFor(x.id);
+    return `<article class="card" data-live="${i}">
+      <div class="media-box"><img src="${esc(x.thumb)}" alt="${esc(d?d.display_name:x.slug)}" loading="lazy" /><span class="badge b-live">${esc(d?d.code:(x.uses_three?'3D':'2D'))}</span></div>
+      <div class="card-body"><span class="cat">${esc(suiteLabel(x.suite))}</span><h3>${esc(d?d.display_name:x.slug)}</h3><div class="meta-row"><span class="chip">${x.uses_three?'3D WebGL':'2D Canvas'}</span></div></div>
+    </article>`;
+  }).join('');
   document.querySelectorAll('[data-live]').forEach(el => el.onclick = () => openModalItem(q[+el.dataset.live], q, +el.dataset.live));
 }
 
@@ -704,6 +730,11 @@ function renderCams() {
 
 async function init() {
   renderCams();
+  try {
+    STYLE_DIR = await (await fetch('gallery/data/style_directory.json')).json();
+    DIR_BY_ID = {};
+    (STYLE_DIR.styles || []).forEach(s => { DIR_BY_ID[s.id] = s; });
+  } catch {}
   try { REELS = await (await fetch('gallery/reels/reels_index.json')).json(); } catch {}
   try { FIVE_40S = await (await fetch('gallery/five_repos_40s/showcase_40s.json')).json(); } catch {}
   try { CAS_ITEMS = await (await fetch('gallery/five_repos_all/cas_index.json')).json(); } catch {}

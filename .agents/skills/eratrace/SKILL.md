@@ -71,30 +71,28 @@ python3 -m eratrace topics --project my_project --menu  # 10 trending / 10 everg
 python3 -m eratrace plan --project my_project/project.json
 python3 -m eratrace preview --project my_project/project.json
 python3 -m eratrace render --project my_project/project.json --resume
-python3 -m eratrace studio --check                      # Verify all 5 named upstream repos, npm runtimes, and host tools
+python3 -m eratrace studio --check                      # Verify all 5 built-in EraTrace suites, npm runtimes, and host tools
+python3 -m eratrace studio --find-style "Atlantic Data Globe"  # Search 254 unique EraTrace Style Names / Codes
+python3 -m eratrace studio --style-name "Atlantic Data Globe" --duration 30 --out out/globe.mp4
+python3 -m eratrace studio --style-name "ET-MO-006" --duration 12 --width 540 --height 960 --fps 8 --out out/city.mp4
 python3 -m eratrace studio --list                       # List all 14 studio engines & host runtime availability
-python3 -m eratrace studio --list-upstream --pure-code-only  # List 214 audited pure-code MIT upstream engines (ev:*/lo:*)
-python3 -m eratrace studio --engine upstream --style ev:3d-globe-network --duration 20 --out out/globe.mp4
-python3 -m eratrace studio --engine upstream --style lo:bauhaus-shapes --duration 40 --out out/bauhaus.mp4
-python3 -m eratrace studio --engine code_cartoon --style balloon_40s --duration 40 --width 540 --height 960 --fps 8 --out out/balloon.mp4
-python3 -m eratrace studio --engine claude_anim --style showcase_40s --width 540 --height 960 --fps 8 --out out/cas.mp4
-python3 -m eratrace studio --engine stickman_native --style showcase_40s --width 960 --height 540 --fps 8 --out out/stickman.mp4
-python3 scripts/render_all_266_40s.py --dry-run        # Plan resumable 40s batch across all pure-code upstream styles
+python3 -m eratrace studio --list-upstream --pure-code-only  # List 214 audited pure-code Explainer & Cinema styles
+python3 scripts/render_all_266_40s.py --dry-run        # Plan resumable 40s batch across all pure-code styles
 python3 -m eratrace qa --video my_project/out.mp4 --project my_project/project.json
 python3 -m eratrace seo --project my_project/project.json --video my_project/out.mp4
 ```
 
-## 5 Built-In EraTrace Native Visual Suites
+## 5 Built-In EraTrace Native Visual Suites (254 Unique Named Styles)
 
-Always read `references/five-repo-engines.md` and run `python3 -m eratrace studio --check` when a user asks for exact visuals from any EraTrace native suite (never silently substitute Cairo):
+Every visual has its own **unique EraTrace Style Name & Code** in `references/style-directory.md` and `presets/style_directory.json` (zero duplicates). Always recognize user requests by name or code and run `python3 -m eratrace studio --style-name "<name or code>"` so the output matches the exact native visual (never silently substitute Cairo):
 
-| EraTrace Suite | CLI Engine | Exact Style Access | Verified Pure-Code / Status |
+| EraTrace Suite | CLI Engine | Example Unique Names (Codes) | Verified Pure-Code / Status |
 | --- | --- | --- | --- |
-| **EraTrace Explainer Suite** | `--engine upstream --style ev:<slug>` | `3d-globe-network`, `battle-map-tactics`, `satire-punch-explainer`, `rich-vs-broke-cashflow`… | `127/132` pure-code (`5` embedded raster); native `16:9` & `9:16` `ExplainerStage` |
-| **EraTrace Stickman Suite** | `--engine stickman_native` | `showcase_40s`, `b10-window`, `b5-causal-interruption`, `b5-mei-event-relay` | Verified (`@napi-rs/canvas` + SVG) |
-| **EraTrace Motion Suite** | `--engine claude_anim` | `kurzgesagt`, `anthropic`, `dan-koe`, `graph`, `ps2`, `map-route`, `minecraft`, `roblox`, `sims`… | `12/13` verified (`vox` offline asset; runtime `gsap` + `three@0.170.0`) |
-| **EraTrace Cinema Suite** | `--engine upstream --style lo:<slug>` | `bauhaus-shapes`, `art-deco`, `crayon-world`, `cel-anime-80s`… | `87/98` pure-code MIT code (`8` local img, `2` HDR, `1` no HTML) |
-| **EraTrace Cartoon Suite** | `--engine code_cartoon` | `comic`, `pixel`, `bauhaus`, `flow`, `ascii`, `lowpoly`, `drawing`, `end` | `8/16` CPU-fast scenes (`book`/`chrome` need GPU; `three@0.159.0`) |
+| **EraTrace Explainer Suite** | `--engine upstream --style ev:<slug>` | `Atlantic Data Globe` (`ET-EX-001`), `Split Paycheck Cashflow` (`ET-EX-105`) | `127/132` pure-code (`5` embedded raster); native `16:9` & `9:16` `ExplainerStage` |
+| **EraTrace Stickman Suite** | `--engine stickman_native` | `Stickman Studio Anthology` (`ET-ST-001`), `Night Window Stickman` (`ET-ST-002`) | Verified (`@napi-rs/canvas` + SVG) |
+| **EraTrace Motion Suite** | `--engine claude_anim` | `Vector Orbit Explainer` (`ET-MO-001`), `Retro Night City Drive` (`ET-MO-006`) | `12/13` verified (`vox` offline asset; runtime `gsap` + `three@0.170.0`) |
+| **EraTrace Cinema Suite** | `--engine upstream --style lo:<slug>` | `Bauhaus Geometric Motion` (`ET-CN-006`), `Art Deco Gold Cinema` (`ET-CN-002`) | `87/98` pure-code MIT code (`8` local img, `2` HDR, `1` no HTML) |
+| **EraTrace Cartoon Suite** | `--engine code_cartoon` | `Comic Halftone Chase` (`ET-CT-001`), `Sunset Pixel Balloon` (`ET-CT-002`) | `8/16` CPU-fast scenes (`book`/`chrome` need GPU; `three@0.159.0`) |
 
 > All third-party MIT copyright and license notices remain preserved in `THIRD_PARTY_NOTICES.md` and inside each isolated suite directory.
 
@@ -102,7 +100,8 @@ Always read `references/five-repo-engines.md` and run `python3 -m eratrace studi
 
 ## Progressive Reference Index
 
-- `references/five-repo-engines.md` — All 5 named MIT upstream engines, exact CLI, custom authoring, honest limits & runtime setup
+- `references/style-directory.md` — **All 254 unique EraTrace Style Names & Codes** mapped to exact CLI targets
+- `references/five-repo-engines.md` — All 5 built-in EraTrace suites, exact CLI, custom authoring, honest limits & runtime setup
 - `references/workflow.md` — 11-stage conversation pacing & state resumption rules
 - `references/channel-intelligence.md` — Onboarding fields, audit, anti-fabrication, topic rubric
 - `references/storytelling-and-research.md` — Fact-checking, narrative arcs, duration scaling
